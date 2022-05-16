@@ -166,10 +166,24 @@ Followed is one running example:
 
 ## 5. Spatially resolved cell-cell interaction
 We take the mouse brain hippocampus as examp
+
 ```{r}
 #### get cells within each spot based on cellular coordinates and spot coordinates
 
+ref_1nm = spot_radius*2/55/args$x_scale
 
+cell_dist = calculate_cell_dist(cells_on_spot = result$cells_on_spot, 
+                                dist_type="boundary", 
+                                dist_cutoff=3*ref_1nm,
+                                axis="Major" )
+
+cell_dist$d_nm = cell_dist$d/ref_1nm
+
+#### 
+cellchat <- get_STcellchat(STIE_result, ST_expr, database="mouse", db_category=NULL, max_reps=NULL )
+
+selectK(cellchat, pattern = "outgoing")
+selectK(cellchat, pattern = "incoming")
 
 
 
