@@ -45,48 +45,31 @@ STIE takes the followings as input:
 > [Back to above](https://github.com/zhushijia/STAR2bSMRT/wiki#contents)
 
 
-## 4. Running example
+## 3. Single cell deconvolution
 The testing datasets could be downloaded from the GEO [GSE137127](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE137127) (NRXN1-alpha target short read Illumina RNAseq), and SRA [PRJNA563972](https://www.ncbi.nlm.nih.gov/sra/PRJNA563972) (NRXN1-alpha targeted long read Isoseq).
 
 Followed is one running example:
 
 ```{r}
 ########################################################################
-######## set required information for STAR2bSMRT
+# run STIE
 ########################################################################
-genomeDir="/hg19/genomeDir"             # STAR mapper genome index
-genomeFasta = "/hg19/hg19.fa"           # genome reference fasta file  
-chrom = "chr2"                          # NRXN1-alpha located chromosome
-s = 50147488                            # 
-e = 51259537                            # NRXN1-alpha rough genomic ranges (s, e), to cover reads falling in
-thresSR=c(1:100)                        # searching range of short read support 
-thresDis=c(0:30)                        # searching range of distance of short-read and long-read junctions
-adjustNCjunc=TRUE                       # to minimize the number of non-canonical junction sites
-fixedMatchedLS=FALSE                    # repeatedly update 
-useSJout=FALSE                          # 
-fuzzyMatch=100                          # allow fuzzy matching
-outputDir="/NRXN1_alpha/Cont1_2607"     # the output saving directory 
-system( paste("mkdir -p", outputDir) )
 
-########################################################################
-# The long read and short read input
-########################################################################
-# the polished high-quality isoforms used as input
-LRphqv="/Isoseq/2607/polished_high_qv_consensus_isoforms.fasta"
+#### calculate spot radius: fct = spot_radius / spot_center_distance
+fct <- (55/2)/100 
+spot_radius <- calculate_spot_radius(spot_coordinates, fct)
 
-# the paired-end short reads as input 
-SR1="/Illumina/2607/2607.R1.fastq.gz"
-SR2="/Illumina/2607/2607.R2.fastq.gz"
+#### here, we use two morphological features
+features = c("Area", "Round")
 
-########################################################################
-# run STAR2bSMRT_NRXN, specially designed for 
-# NRXN1-alpha splicing isoform detection
-########################################################################
-STAR2bSMRT_NRXN( genomeDir=genomeDir, genomeFasta=genomeFasta, LRphqv=LRphqv, LRflnc=NULL, LRnfl=NULL,
-                 SR1=SR1, SR2=SR2, useSJout=useSJout,  adjustNCjunc=adjustNCjunc, 
-                 thresSR=thresSR, thresDis=thresDis, outputDir=outputDir, 
-                 fixedMatchedLS=fixedMatchedLS, fuzzyMatch=fuzzyMatch, 
-                 chrom=chrom , s=s , e=e , cores=10 )
-    
+#### get cells within each spot based on cellular coordinates and spot coordinates
+cells_on_spot <- get_cells_on_spot( cell_coordinates=morphology_fts, spot_coordinates, 2.3*spot_radius)
+
+#### run STIE
+result <- STIE(ST_expr, Signature, 
+               cells_on_spot, features, 
+               lambda=0, steps=30, 
+               known_signature=TRUE, known_cell_types=FALSE)
+
 ```
 > [Back to above](https://github.com/zhushijia/STAR2bSMRT/wiki#contents)
