@@ -46,15 +46,11 @@ STIE takes the followings as input:
 
 
 ## 3. Single cell deconvolution
-The testing datasets could be downloaded from the GEO [GSE137127](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE137127) (NRXN1-alpha target short read Illumina RNAseq), and SRA [PRJNA563972](https://www.ncbi.nlm.nih.gov/sra/PRJNA563972) (NRXN1-alpha targeted long read Isoseq).
+We take the mouse brain hippocampus as example. The data is downloaded from the [10X public data](https://github.com/zhushijia/STAR2bSMRT/wiki#contents). 
 
 Followed is one running example:
 
 ```{r}
-########################################################################
-# run STIE
-########################################################################
-
 #### calculate spot radius: fct = spot_radius / spot_center_distance
 fct <- (55/2)/100 
 spot_radius <- calculate_spot_radius(spot_coordinates, fct)
@@ -65,6 +61,39 @@ features = c("Area", "Round")
 #### get cells within each spot based on cellular coordinates and spot coordinates
 cells_on_spot <- get_cells_on_spot( cell_coordinates=morphology_fts, spot_coordinates, 2.3*spot_radius)
 
+```
+
+Run STIE and plot the result
+
+```{r}
+#### run STIE
+result <- STIE(ST_expr, Signature, 
+               cells_on_spot, features, 
+               lambda=0, steps=30, 
+               known_signature=TRUE, known_cell_types=FALSE)
+
+cell_types = result$cell_types
+contour2 = cell_contour[ match(names(cell_types), names(cell_contour)) ]
+colors = c("magenta", "blue", "green", "black", "orange", "cyan")
+plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200, 
+               x_scale=0.2, spot_coordinates=spot_coordinates, 
+               contour=contour2, cell_types=cell_types, color_use=colors, plot_spot=F, plot_cell=T, 
+               axis_tick=0, axis_col='grey'  )
+
+
+```
+> [Back to above](https://github.com/zhushijia/STAR2bSMRT/wiki#contents)
+
+
+
+
+
+
+
+
+
+
+
 #### run STIE
 result <- STIE(ST_expr, Signature, 
                cells_on_spot, features, 
@@ -73,3 +102,25 @@ result <- STIE(ST_expr, Signature,
 
 ```
 > [Back to above](https://github.com/zhushijia/STAR2bSMRT/wiki#contents)
+
+## 3. Single cell clustering
+We take the mouse brain hippocampus as example. The data is downloaded from the [10X public data](https://github.com/zhushijia/STAR2bSMRT/wiki#contents). 
+
+Followed is one running example:
+
+```{r}
+#### get cells within each spot based on cellular coordinates and spot coordinates
+cells_on_spot <- get_cells_on_spot( cell_coordinates=morphology_fts, spot_coordinates, 2.3*spot_radius)
+
+#### run STIE
+result <- STIE(ST_expr, Signature, 
+               cells_on_spot, features, 
+               lambda=0, steps=30, 
+               known_signature=FALSE, known_cell_types=FALSE)
+
+```
+> [Back to above](https://github.com/zhushijia/STAR2bSMRT/wiki#contents)
+
+
+
+
