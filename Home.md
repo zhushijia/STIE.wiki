@@ -45,7 +45,7 @@ STIE takes the followings as input:
 > [Back to above](https://github.com/zhushijia/STAR2bSMRT/wiki#contents)
 
 
-## 3. Single cell deconvolution
+## 3. Spatial transcriptome deconvolution at single-cell level
 We take the mouse brain hippocampus as example. The data is downloaded from the [10X public data](https://github.com/zhushijia/STAR2bSMRT/wiki#contents). 
 
 Followed is one running example:
@@ -60,7 +60,24 @@ features = c("Area", "Round")
 
 #### get cells within each spot based on cellular coordinates and spot coordinates
 cells_on_spot <- get_cells_on_spot( cell_coordinates=morphology_fts, spot_coordinates, 2.3*spot_radius)
+head(cells_on_spot, 3)
 
+#>    cell_id X.1 Area    Mean StdDev Mode Min Max        X        Y      XM       YM  Perim.  BX   BY
+#>       11  14  927 126.937 28.306  116  25 194 12959.00 13145.35 957.906 1144.535 108.398 941 1126
+#>      125 133 1124 153.386 42.652  126  11 255 12947.88 13217.61 946.545 1216.193 120.115 928 1197
+#>      190 201 1112 137.353 35.501  111  46 246 12913.31 13107.49 912.127 1106.683 121.201 894 1085
+    Width Height  Major  Minor   Angle Circ.  Feret IntDen Median   Skew   Kurt X.Area RawIntDen Ch
+#>     34     37 35.154 33.575  78.837 0.991 35.430 117671    128 -0.715  1.234    100    117671  1
+#>     38     40 40.422 35.405 128.347 0.979 41.253 172406    148  0.253  0.540    100    172406  1
+#>     37     41 42.685 33.169 120.040 0.951 43.462 152737    137  0.135 -0.528    100    152737  1
+    FeretX  FeretY FeretAngle MinFeret    AR Round Solidity Eccentricity  pixel_x  pixel_y
+#>  958.50 1126.68      90.00   33.012 1.047 0.955    1.004    0.2963373 283.3187 287.3928
+#>  931.86 1201.86     135.00   35.530 1.142 0.876    0.997    0.4825210 283.0757 288.9726
+#>  900.40 1088.90     128.93   33.317 1.287 0.777    0.991    0.6294209 282.3199 286.5651
+                  spot     dist
+#>  ACTGTCCAGGATTATA-1 2.559744
+#>  ACTGTCCAGGATTATA-1 3.263561
+#>  ACTGTCCAGGATTATA-1 3.631476
 ```
 
 Run STIE and plot the result
@@ -71,7 +88,13 @@ result <- STIE(ST_expr, Signature,
                cells_on_spot, features, 
                lambda=0, steps=30, 
                known_signature=TRUE, known_cell_types=FALSE)
+names(result)
+#> [1] "lambda"         "mu"             "sigma"          "PE_on_spot"     "PM_on_cell"    
+#> [6] "PME_uni_cell"   "cell_types"     "uni_cell_types" "Signature"      "cells_on_spot" 
+```
 
+
+```{r}
 cell_types = result$cell_types
 contour2 = cell_contour[ match(names(cell_types), names(cell_contour)) ]
 colors = c("magenta", "blue", "green", "black", "orange", "cyan")
@@ -80,47 +103,76 @@ plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200,
                contour=contour2, cell_types=cell_types, color_use=colors, plot_spot=F, plot_cell=T, 
                axis_tick=0, axis_col='grey'  )
 
-
 ```
+
+![Figure2_deconvolution1](https://user-images.githubusercontent.com/5418417/168560146-0465be9c-d36a-4406-8c8d-f163823898f6.jpg)
+
+
 > [Back to above](https://github.com/zhushijia/STAR2bSMRT/wiki#contents)
 
+```{r}
 
+#### plot cells inside spots
+cells_inside <- get_cells_on_spot( cell_coordinates=morphology_fts, spot_coordinates, spot_radius)
+cell_types_inside <- cell_types[ match(cells_inside$cell_id, names(cell_types)) ]
+contour_inside = contour2[ match(names(cell_types_inside), names(contour2)) ]
 
+plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200, 
+               x_scale=0.2, spot_coordinates=spot_coordinates, 
+               contour=contour_inside, cell_types=cell_types_inside, 
+               color_use=colors, plot_spot=T, plot_cell=T )
 
+#### plot cells outside spots
+cells_outside <- cells_on_spot[ !cells_on_spot$cell_id%in%cells_inside$cell_id,  ]
+cell_types_outside <- cell_types[ match(cells_outside$cell_id, names(cell_types)) ]
+contour_outside = contour2[ match(names(cell_types_outside), names(contour2)) ]
 
-
-
-
-
-
-
-#### run STIE
-result <- STIE(ST_expr, Signature, 
-               cells_on_spot, features, 
-               lambda=0, steps=30, 
-               known_signature=TRUE, known_cell_types=FALSE)
+plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200, 
+               x_scale=0.2, spot_coordinates=spot_coordinates, 
+               contour=contour_outside, cell_types=cell_types_outside, 
+               color_use=colors, plot_spot=T, plot_cell=T )
 
 ```
-> [Back to above](https://github.com/zhushijia/STAR2bSMRT/wiki#contents)
+![Figure2_deconvolution2](https://user-images.githubusercontent.com/5418417/168570280-827f853b-5710-4b9a-80f7-837c4d2496ec.jpg)
 
-## 3. Single cell clustering
+```{r}
+library(vioplot)
+fs = c("Area", "Solidity", "Circ.", "Skew", "Kurt", "Round", "Eccentricity","IntDen","Feret")
+par( mfrow=c(3,3) )
+par(mar = c(2, 2, 2, 2))
+lapply( fs, function(f) {
+    x = split( cells_on_spot[,f], result$cell_types )
+    vioplot(cells_on_spot[,f]~result$cell_types, col=colors, main=f, xlab=f, rectCol="darkgrey")
+})
+```
+![morphology_features](https://user-images.githubusercontent.com/5418417/168573333-66015147-5467-452e-a1cb-79b573110fca.jpg)
+
+
+## 4. Spatial transcriptome clustering at single-cell level
 We take the mouse brain hippocampus as example. The data is downloaded from the [10X public data](https://github.com/zhushijia/STAR2bSMRT/wiki#contents). 
 
 Followed is one running example:
 
 ```{r}
 #### get cells within each spot based on cellular coordinates and spot coordinates
-cells_on_spot <- get_cells_on_spot( cell_coordinates=morphology_fts, spot_coordinates, 2.3*spot_radius)
 
-#### run STIE
-result <- STIE(ST_expr, Signature, 
-               cells_on_spot, features, 
-               lambda=0, steps=30, 
-               known_signature=FALSE, known_cell_types=FALSE)
+
+
+
 
 ```
 > [Back to above](https://github.com/zhushijia/STAR2bSMRT/wiki#contents)
 
 
+## 5. Spatially resolved cell-cell interaction
+We take the mouse brain hippocampus as examp
+```{r}
+#### get cells within each spot based on cellular coordinates and spot coordinates
 
+
+
+
+
+```
+> [Back to above](https://github.com/zhushijia/STAR2bSMRT/wiki#contents)
 
