@@ -262,9 +262,5 @@ selectK(cellchat, pattern = "incoming")
 ```
 
 
-
-![7](https://user-images.githubusercontent.com/5418417/168799186-af48c00b-f968-47df-8a67-653b033a4eac.jpg)
-
-
-
+![7](https://user-images.githubusercontent.com/5418417/168799451-2f7228df-f757-49c9-a9d5-62112855c5b2.jpg)
 
