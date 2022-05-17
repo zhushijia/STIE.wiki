@@ -190,3 +190,28 @@ selectK(cellchat, pattern = "incoming")
 ```
 > [Back to above](https://github.com/zhushijia/STAR2bSMRT/wiki#contents)
 
+![1 1](https://user-images.githubusercontent.com/5418417/168784470-2fe131e3-5994-4d07-ba9d-abb08127cf8c.jpg)
+
+![1 2](https://user-images.githubusercontent.com/5418417/168784477-502de0a8-af98-47bb-a756-bed1a245d0f5.jpg)
+
+![2](https://user-images.githubusercontent.com/5418417/168784486-a6ef9f26-3ca8-4614-a64b-83937eb7cd65.jpg)
+
+![3](https://user-images.githubusercontent.com/5418417/168784497-b005596f-efc5-447b-96e7-4762f752110a.jpg)
+
+![4](https://user-images.githubusercontent.com/5418417/168784506-a2be2183-aeef-46c2-beca-9580f4871b19.jpg)
+
+![5](https://user-images.githubusercontent.com/5418417/168784513-66b62855-eeca-40ea-a025-0169d33bd46c.jpg)
+
+![6](https://user-images.githubusercontent.com/5418417/168784527-3f9f9370-6abf-490f-aea0-149e2175e215.jpg)
+
+![7](https://user-images.githubusercontent.com/5418417/168784541-c6cc3d34-b7d1-4c28-bec7-15c97e8df87c.jpg)
+
+
+
+
+
+
+
+
+
+
