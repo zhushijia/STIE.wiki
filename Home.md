@@ -105,7 +105,8 @@ plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200,
 
 ```
 
-![1 1](https://user-images.githubusercontent.com/5418417/168784470-2fe131e3-5994-4d07-ba9d-abb08127cf8c.jpg)
+![1 1](https://user-images.githubusercontent.com/5418417/168798841-745e00cb-63e7-45cc-8850-c73abe7660c5.jpg)
+
 
 
 > [Back to above](https://github.com/zhushijia/STAR2bSMRT/wiki#contents)
@@ -133,7 +134,8 @@ plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200,
                color_use=colors, plot_spot=T, plot_cell=T )
 
 ```
-![1 2](https://user-images.githubusercontent.com/5418417/168784477-502de0a8-af98-47bb-a756-bed1a245d0f5.jpg)
+![1 2](https://user-images.githubusercontent.com/5418417/168798870-1aca30f7-a398-4958-8095-cdd2c7628fa3.jpg)
+
 
 ```{r}
 library(vioplot)
@@ -197,6 +199,24 @@ selectK(cellchat, pattern = "incoming")
 ```
 
 ![2](https://user-images.githubusercontent.com/5418417/168784486-a6ef9f26-3ca8-4614-a64b-83937eb7cd65.jpg)
+
+```{r}
+
+selectK(cellchat, pattern = "outgoing")
+selectK(cellchat, pattern = "incoming")
+
+```
+
+![Cop1](https://user-images.githubusercontent.com/5418417/168798921-25d0f3d5-0bc0-4a95-ba30-5022f1bd828e.jpg)
+
+```{r}
+
+selectK(cellchat, pattern = "outgoing")
+selectK(cellchat, pattern = "incoming")
+
+```
+![Cop2](https://user-images.githubusercontent.com/5418417/168798956-3cc29143-72fe-44f0-892b-3cb9e801eda4.jpg)
+
 
 ```{r}
 
