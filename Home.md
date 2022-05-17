@@ -46,7 +46,7 @@ STIE takes the followings as input:
 
 
 ## 3. Spatial transcriptome deconvolution at single-cell level
-We take the mouse brain hippocampus as example. The data is downloaded from the [10X public data](https://github.com/zhushijia/STAR2bSMRT/wiki#contents). 
+We take the mouse brain hippocampus as example. The data is downloaded from the [10x Genomics public dataset](https://www.10xgenomics.com/resources/datasets/adult-mouse-brain-ffpe-1-standard-1-3-0). 
 
 Followed is one running example:
 
@@ -66,15 +66,15 @@ head(cells_on_spot, 3)
 #>       11  14  927 126.937 28.306  116  25 194 12959.00 13145.35 957.906 1144.535 108.398 941 1126
 #>      125 133 1124 153.386 42.652  126  11 255 12947.88 13217.61 946.545 1216.193 120.115 928 1197
 #>      190 201 1112 137.353 35.501  111  46 246 12913.31 13107.49 912.127 1106.683 121.201 894 1085
-    Width Height  Major  Minor   Angle Circ.  Feret IntDen Median   Skew   Kurt X.Area RawIntDen Ch
+#>  Width Height  Major  Minor   Angle Circ.  Feret IntDen Median   Skew   Kurt X.Area RawIntDen Ch
 #>     34     37 35.154 33.575  78.837 0.991 35.430 117671    128 -0.715  1.234    100    117671  1
 #>     38     40 40.422 35.405 128.347 0.979 41.253 172406    148  0.253  0.540    100    172406  1
 #>     37     41 42.685 33.169 120.040 0.951 43.462 152737    137  0.135 -0.528    100    152737  1
-    FeretX  FeretY FeretAngle MinFeret    AR Round Solidity Eccentricity  pixel_x  pixel_y
+#>  FeretX  FeretY FeretAngle MinFeret    AR Round Solidity Eccentricity  pixel_x  pixel_y
 #>  958.50 1126.68      90.00   33.012 1.047 0.955    1.004    0.2963373 283.3187 287.3928
 #>  931.86 1201.86     135.00   35.530 1.142 0.876    0.997    0.4825210 283.0757 288.9726
 #>  900.40 1088.90     128.93   33.317 1.287 0.777    0.991    0.6294209 282.3199 286.5651
-                  spot     dist
+#>                spot     dist
 #>  ACTGTCCAGGATTATA-1 2.559744
 #>  ACTGTCCAGGATTATA-1 3.263561
 #>  ACTGTCCAGGATTATA-1 3.631476
@@ -111,6 +111,9 @@ plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200,
 
 > [Back to above](https://github.com/zhushijia/STAR2bSMRT/wiki#contents)
 
+
+The cells comprise two parts: cells inside and outside the spot. The cells outside the spot are recovered based on the neighborhood information by enlarging the bona file spot size.
+ 
 ```{r}
 
 #### plot cells inside spots
@@ -184,18 +187,11 @@ cell_dist$d_nm = cell_dist$d/ref_1nm
 #### 
 cellchat <- get_STcellchat(STIE_result, ST_expr, database="mouse", db_category=NULL, max_reps=NULL )
 
-selectK(cellchat, pattern = "outgoing")
-selectK(cellchat, pattern = "incoming")
-
-
-
 ```
 
 ```{r}
-
 selectK(cellchat, pattern = "outgoing")
 selectK(cellchat, pattern = "incoming")
-
 ```
 
 ![2](https://user-images.githubusercontent.com/5418417/168784486-a6ef9f26-3ca8-4614-a64b-83937eb7cd65.jpg)
