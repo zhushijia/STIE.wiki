@@ -187,6 +187,7 @@ Users can use the 'plot_sub_image()' function to overlay the single cells along 
 * `xoff` a numeric value representing the x-axis offset for image cropping
 * `yoff` a numeric value representing the y-axis offset for image cropping
 * `plot_cell` a boolean value representing whether to plot the cell contour
+* `color_use` a vector of character values representing the colors to plot the cell contour
 * `plot_spot` a boolean value representing whether to plot the spot
 * `spot_cols` a vector of character values representing the colors of spots
 * `fill_spot`  a boolean value representing whether to fill in the spot
