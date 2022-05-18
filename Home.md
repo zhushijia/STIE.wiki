@@ -310,57 +310,59 @@ ht1[1:30,] + ht2[1:30,]
 
 ![2](https://user-images.githubusercontent.com/5418417/168784486-a6ef9f26-3ca8-4614-a64b-83937eb7cd65.jpg)
 
-To simplify the interpretation of complex intercellular interactions, we used non-negative matrix factorization (NMF) implemented by CellChat to identify the global interaction patterns beyond only exploring individual pathways. 
-
 ```{r}
-
-selectK(cellchat, pattern = "outgoing")
-selectK(cellchat, pattern = "incoming")
-
-```
-
-![Cop1](https://user-images.githubusercontent.com/5418417/168798921-25d0f3d5-0bc0-4a95-ba30-5022f1bd828e.jpg)
-
-```{r}
-
-selectK(cellchat, pattern = "outgoing")
-selectK(cellchat, pattern = "incoming")
-
-```
-![Cop2](https://user-images.githubusercontent.com/5418417/168798956-3cc29143-72fe-44f0-892b-3cb9e801eda4.jpg)
-
-
-```{r}
-
-selectK(cellchat, pattern = "outgoing")
-selectK(cellchat, pattern = "incoming")
-
+## draw the Circos plot of static cell-cell interaction weights/strength 
+## and spatially resolved cell-cell interaction weights/strength
+netVisual_STcellchat(cellchat, cell_dist, STIE_result$cell_types, color_use=colors)
 ```
 
 ![3](https://user-images.githubusercontent.com/5418417/168784497-b005596f-efc5-447b-96e7-4762f752110a.jpg)
 
-```{r}
+To simplify the interpretation of complex intercellular interactions, we used non-negative matrix factorization (NMF) implemented by CellChat to identify the global interaction patterns beyond only exploring individual pathways. Both Cophenetic and Silhouette metrics begin to drop suddenly when the number of sending and receiving patterns are 5, suggesting the suitable number of patterns .
 
+```{r}
+## plot Cophenetic and Silhouette metrics to select the suitable number of patterns
 selectK(cellchat, pattern = "outgoing")
 selectK(cellchat, pattern = "incoming")
+```
 
+![Cop1](https://user-images.githubusercontent.com/5418417/168798921-25d0f3d5-0bc0-4a95-ba30-5022f1bd828e.jpg)
+![Cop2](https://user-images.githubusercontent.com/5418417/168798956-3cc29143-72fe-44f0-892b-3cb9e801eda4.jpg)
+
+The heatmap of contribution of pathways (up) and cell types (bottom) to the pattern of sender and receiver. 
+
+```{r}
+## The sending patterns at k=5
+plot.new()
+cellchat <- identifyCommunicationPatterns(cellchat, pattern = "outgoing", k = nPatterns_out, color.use=colors)
 ```
 
 ![4](https://user-images.githubusercontent.com/5418417/168784506-a2be2183-aeef-46c2-beca-9580f4871b19.jpg)
 
 ```{r}
-
-selectK(cellchat, pattern = "outgoing")
-selectK(cellchat, pattern = "incoming")
-
+## The receiving patterns at k=5
+plot.new()
+cellchat <- identifyCommunicationPatterns(cellchat, pattern = "incoming", k = nPatterns_in, color.use=colors)
 ```
 
 ![5](https://user-images.githubusercontent.com/5418417/168784513-66b62855-eeca-40ea-a025-0169d33bd46c.jpg)
 
-```{r}
+We plot the global sending and receiving patterns. Of note, 
 
-selectK(cellchat, pattern = "outgoing")
-selectK(cellchat, pattern = "incoming")
+```{r}
+for(i in 1:c(4,1,3,5,2))
+{
+    plot_STcellchat(cellchat, cell_dist, 
+                    im, x_scale=0.1, plot_object=paste0("Pattern ",i), 
+                    direction="outgoing", color_use=colors )
+}
+
+for(i in 1:c(4,3,2,1,5))
+{
+    plot_STcellchat(cellchat, cell_dist, 
+                    im, x_scale=0.1, plot_object=paste0("Pattern ",i), 
+                    direction="incoming", color_use=colors )
+}
 
 ```
 
