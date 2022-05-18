@@ -46,8 +46,33 @@ STIE takes the followings as input:
 
 
 ## 3. Spatial transcriptome deconvolution at single-cell level
-We take the mouse brain hippocampus as an example. The 10X spatial transcriptome FFPE data is downloaded from the [10x Genomics public dataset](https://www.10xgenomics.com/resources/datasets/adult-mouse-brain-ffpe-1-standard-1-3-0). The raw data is processed using spaceranger (>=1.3.0)
+We take the mouse brain hippocampus as an example. The 10X spatial transcriptome FFPE data is downloaded from the [10x Genomics public dataset](https://www.10xgenomics.com/resources/datasets/adult-mouse-brain-ffpe-1-standard-1-3-0). 
+The raw data 10X Visium FFPE is preprocessed using [spaceranger (>=1.3.0)](https://support.10xgenomics.com/spatial-gene-expression/software/pipelines/latest/using/count). The preprocessed data will be generated in the count/sample/outs directory. We used the following code to load the spot gene expression and spot coordinates. 
 
+```{r}
+library(Seurat)
+library(rjson)
+
+### the location of spot coordinates and spot gene expression
+spotfile <- "outs/spatial/tissue_positions_list.csv"
+matrix_paths <- "outs/filtered_feature_bc_matrix.h5"
+
+spot_coordinates <- read.csv(file = spotfile, header = FALSE,
+                             col.names=c("barcode","tissue","row","col","imagerow","imagecol"))
+
+ST_expr <- as.data.frame(t(Read10X_h5(matrix_paths)))
+
+spot_coordinates <- subset(spot_coordinates, barcode%in%rownames(ST_expr) )
+ST_expr = count[match( as.character(spot_coordinates$barcode), rownames(ST_expr) ),]
+
+head(spot_coordiantes)
+
+dim(ST_expr)
+
+
+```
+
+Based on the cell spatial location and the spot coordinates, we can find the cells covered by each spot. In the data frame `cells_on_spot`, each row is a single cells. You can find the nuclear spatial location, the values of nuclear morphological features, and the spot id covering the cell. 
 
 ```{r}
 #### calculate spot radius: fct = spot_radius / spot_center_distance
