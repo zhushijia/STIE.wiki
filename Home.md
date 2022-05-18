@@ -281,6 +281,8 @@ Followed is one running example:
 ## 5. Spatially resolved cell-cell interaction
 Given the STIE-obtained single cells with spatial information retained, we further investigated the spatially resolved cell-cell interaction on the tissue. We adapted CellChat, a toolkit and a database of interactions among ligands, receptors, and their cofactors, to quantitatively infer the cell-cell interaction, and meanwhile, take into account the cell spatial information.
 
+We first calculate the distance between cells. Here, we use 3nm as a cutoff of cell cell distance to determine the potential cell-cell interaction. Users can specify other cutoffs depending on the specific biological mechanism.
+
 ```{r}
 #### get cells within each spot based on cellular coordinates and spot coordinates
 
@@ -293,19 +295,24 @@ cell_dist = calculate_cell_dist(cells_on_spot = result$cells_on_spot,
 
 cell_dist$d_nm = cell_dist$d/ref_1nm
 
-#### 
-cellchat <- get_STcellchat(STIE_result, ST_expr, database="mouse", db_category=NULL, max_reps=NULL )
 
 ```
-
-To simplify the interpretation of complex intercellular interactions, we used non-negative matrix factorization (NMF) implemented by CellChat to identify the global interaction patterns beyond only exploring individual pathways. 
+Next, we run the cellchat on the spatial 
 
 ```{r}
-selectK(cellchat, pattern = "outgoing")
-selectK(cellchat, pattern = "incoming")
+#### run cellchat on the resolved single-cell level spatial transcriptome data
+cellchat <- get_STcellchat(STIE_result, ST_expr, database="mouse", db_category=NULL, max_reps=NULL )
+
+#### show the top pathways through which the cell types communicate
+ht1 <- netAnalysis_signalingRole_heatmap(cellchat, color.use=colors, pattern = "outgoing")
+ht2 <- netAnalysis_signalingRole_heatmap(cellchat, color.use=colors, pattern = "incoming")
+ht1[1:30,] + ht2[1:30,]
+
 ```
 
 ![2](https://user-images.githubusercontent.com/5418417/168784486-a6ef9f26-3ca8-4614-a64b-83937eb7cd65.jpg)
+
+To simplify the interpretation of complex intercellular interactions, we used non-negative matrix factorization (NMF) implemented by CellChat to identify the global interaction patterns beyond only exploring individual pathways. 
 
 ```{r}
 
