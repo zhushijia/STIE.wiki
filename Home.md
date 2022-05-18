@@ -281,33 +281,31 @@ Followed is one running example:
 ## 5. Spatially resolved cell-cell interaction
 Given the STIE-obtained single cells with spatial information retained, we further investigated the spatially resolved cell-cell interaction on the tissue. We adapted CellChat, a toolkit and a database of interactions among ligands, receptors, and their cofactors, to quantitatively infer the cell-cell interaction, and meanwhile, take into account the cell spatial information.
 
-We first calculate the distance between cells. Here, we use 3nm as a cutoff of cell cell distance to determine the potential cell-cell interaction. Users can specify other cutoffs depending on the specific biological mechanism.
+We first calculate the distance between cells. Here, we use 3nm as a cutoff of cell-cell distance to determine the potential cell-cell interaction. Users can specify other cutoffs depending on the specific biological mechanism.
 
 ```{r}
 #### get cells within each spot based on cellular coordinates and spot coordinates
-
 ref_1nm = spot_radius*2/55
 
+#### calculate cell-cell distance
 cell_dist = calculate_cell_dist(cells_on_spot = result$cells_on_spot, 
                                 dist_type="boundary", 
                                 dist_cutoff=3*ref_1nm,
                                 axis="Major" )
 
+#### convert the distance into the unit of nm
 cell_dist$d_nm = cell_dist$d/ref_1nm
-
-
 ```
-Next, we run the cellchat on the spatial 
+We adapt the cellchat to fit the spatial transcriptomics data to determine the spatially resolved cell type interaction. Here, we set `database="mouse"`, to specify both mouse STRINGdb protein-protein interaction database and mouse CellChat ligand-receptor database.
 
 ```{r}
 #### run cellchat on the resolved single-cell level spatial transcriptome data
-cellchat <- get_STcellchat(STIE_result, ST_expr, database="mouse", db_category=NULL, max_reps=NULL )
+cellchat <- get_STcellchat(STIE_result=result, ST_expr, database="mouse", db_category=NULL, max_reps=NULL )
 
-#### show the top pathways through which the cell types communicate
+#### show the top sending and receiving pathways, through which the cell types communicate
 ht1 <- netAnalysis_signalingRole_heatmap(cellchat, color.use=colors, pattern = "outgoing")
 ht2 <- netAnalysis_signalingRole_heatmap(cellchat, color.use=colors, pattern = "incoming")
 ht1[1:30,] + ht2[1:30,]
-
 ```
 
 ![2](https://user-images.githubusercontent.com/5418417/168784486-a6ef9f26-3ca8-4614-a64b-83937eb7cd65.jpg)
