@@ -225,7 +225,6 @@ plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200,
 The cells comprise two parts: cells inside and outside the spot. The cells outside the spot are recovered based on the neighborhood information by enlarging the bona file spot size.
  
 ```{r}
-
 #### plot cells inside spots
 cells_inside <- get_cells_on_spot( cell_coordinates=morphology_fts, spot_coordinates, spot_radius)
 cell_types_inside <- cell_types[ match(cells_inside$cell_id, names(cell_types)) ]
@@ -245,7 +244,6 @@ plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200,
                x_scale=0.2, spot_coordinates=spot_coordinates, 
                contour=contour_outside, cell_types=cell_types_outside, 
                color_use=colors, plot_spot=T, plot_cell=T )
-
 ```
 ![1 2](https://user-images.githubusercontent.com/5418417/168798870-1aca30f7-a398-4958-8095-cdd2c7628fa3.jpg)
 
@@ -281,7 +279,7 @@ Followed is one running example:
 
 
 ## 5. Spatially resolved cell-cell interaction
-Given the deconvoluted single cells with spatial location retained, we can investigate the cell-cell interaction. 
+Given the STIE-obtained single cells with spatial information retained, we further investigated the spatially resolved cell-cell interaction on the tissue. We adapted CellChat, a toolkit and a database of interactions among ligands, receptors, and their cofactors, to quantitatively infer the cell-cell interaction, and meanwhile, take into account the cell spatial information.
 
 ```{r}
 #### get cells within each spot based on cellular coordinates and spot coordinates
