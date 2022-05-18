@@ -134,7 +134,7 @@ dim(ST_expr)
 #>[1]   151 19465
 ```
 
-Based on the cell spatial location and the spot coordinates, we can find the cells covered by each spot. Each row in the In the data frame `cells_on_spot` is a single cell, where you can find its nuclear spatial location, the values of nuclear morphological features, and the spot id covering that cell. 
+Based on the cell spatial location and the spot coordinates, we can find the cells covered by each spot. Each row in the data frame `cells_on_spot` is a single cell, where you can find its nuclear spatial location, the values of nuclear morphological features, and the spot id covering that cell. 
 
 ```{r}
 #### calculate spot radius based on fct = spot_radius / spot_center_distance
@@ -179,7 +179,7 @@ names(result)
 #> [6] "PME_uni_cell"   "cell_types"     "uni_cell_types" "Signature"      "cells_on_spot" 
 ```
 
-Users can use the 'plot_sub_image()' function to overlay the single cells along with their cell types onto the image (downloaded from XXX). Some of the useful visualization parameters are listed as following: 
+Users can use the 'plot_sub_image()' function to overlay the single cells along with their cell types onto the image (downloaded from [10x Genomic public dataset](https://www.10xgenomics.com/resources/datasets/adult-mouse-brain-ffpe-1-standard-1-3-0)). Some of the useful visualization parameters are listed as following: 
 
 * `x_scale` a numeric value from 0 to 1, representing the scaling factor for resizing image
 * `w` a numeric value representing the width for image cropping
@@ -264,7 +264,7 @@ lapply( fs, function(f) {
 
 
 ## 4. Spatial transcriptome clustering at single-cell level
-We take the mouse brain hippocampus as example. The data is downloaded from the [10X public data](https://github.com/zhushijia/STAR2bSMRT/wiki#contents). 
+We take the mouse brain hippocampus as example. The data is downloaded from the [10X public data](https://www.10xgenomics.com/resources/datasets/adult-mouse-brain-ffpe-1-standard-1-3-0). 
 
 Followed is one running example:
 
