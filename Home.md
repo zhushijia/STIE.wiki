@@ -44,8 +44,15 @@ STIE takes the followings as input:
 
 > [Back to above](https://github.com/zhushijia/STAR2bSMRT/wiki#contents)
 
-## 3. nucleus segmentation based on H&E image
+## 3. Nucleus segmentation based on H&E image
+STIE took as input (but not limited to) the nucleus segmentation implemented in the DeepImageJ, called “Multi-Organ Nucleus Segmentation model”. It is proposed by “Multi-Organ Nucleus Segmentation Challenge”, to train the generalized nucleus segmentation model in H&E stained tissue images. Following up, the nucleus location along with the nucleus morphological features were extracted for every single nucleus. 
 
+# 3.1 Installation of “Multi-Organ Nucleus Segmentation model”
+download and install [imageJ](https://imagej.nih.gov/ij/download.html)
+install [deepImageJ](https://deepimagej.github.io/deepimagej/download.html)
+install [starDist](https://imagej.net/plugins/stardist), if not yet
+
+# 3.2 Nucleus segmentation
 ```{r}
 ########## split image & run imageJ plugin
 split_image(image=args$image, split_dir=args$feature_dir, 
