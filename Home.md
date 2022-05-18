@@ -44,6 +44,29 @@ STIE takes the followings as input:
 
 > [Back to above](https://github.com/zhushijia/STAR2bSMRT/wiki#contents)
 
+## 3. nucleus segmentation based on H&E image
+
+```{r}
+########## split image & run imageJ plugin
+split_image(image=args$image, split_dir=args$feature_dir, 
+            w=3000, h=3000, margin=100, x_scale=1 )
+run_imageJ_plugin(
+        imageJ = "/archive/SCCC/Hoshida_lab/s184554/Code/github/ImageJ/Fiji.app/ImageJ-linux64",
+        plugin_macro = NULL,
+        split_image_dir = feature_dir, 
+        pattern="jpg$" )
+
+
+```{r}
+
+cell_info <- merge_feature( args$feature_dir )
+morphology_fts = cell_info$cell_feature
+contour = cell_info$cell_contour
+morphology_fts$pixel_x = morphology_fts$X
+morphology_fts$pixel_y = morphology_fts$Y
+
+```
+
 
 ## 3. Spatial transcriptome deconvolution at single-cell level
 We take the mouse brain hippocampus as an example. The 10X spatial transcriptome FFPE data is downloaded from the [10x Genomics public dataset](https://www.10xgenomics.com/resources/datasets/adult-mouse-brain-ffpe-1-standard-1-3-0). 
@@ -59,6 +82,7 @@ matrix_paths <- "outs/filtered_feature_bc_matrix.h5"
 
 spot_coordinates <- read.csv(file = spotfile, header = FALSE,
                              col.names=c("barcode","tissue","row","col","imagerow","imagecol"))
+spot_coordinates <- data.frame(spot_coordinates, pixel_x=spot_coordinates$imagerow, pixel_y=spot_coordinates$imagecol)
 
 ST_expr <- as.data.frame(t(Read10X_h5(matrix_paths)))
 
@@ -126,7 +150,7 @@ library(magic)
 library(EBImage)
 
 #### read image
-im = read.XXX("")
+im <- image_read(args$image, args$croparea, args$x_scale)
 
 #### the STIE-obtained cell types
 cell_types = result$cell_types
