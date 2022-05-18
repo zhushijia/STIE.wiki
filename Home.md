@@ -47,25 +47,27 @@ STIE takes the followings as input:
 ## 3. Nucleus segmentation based on H&E image
 STIE took as input (but not limited to) the nucleus segmentation implemented in the DeepImageJ, called “Multi-Organ Nucleus Segmentation model”. It is proposed by “Multi-Organ Nucleus Segmentation Challenge”, to train the generalized nucleus segmentation model in H&E stained tissue images. Following up, the nucleus location along with the nucleus morphological features were extracted for every single nucleus. 
 
-# 3.1 Installation of “Multi-Organ Nucleus Segmentation model”
+### 3.1 Installation of “Multi-Organ Nucleus Segmentation model”
 Please follow the following steps to install
 1. download and install [imageJ](https://imagej.nih.gov/ij/download.html)
 1. install imageJ plugin [deepImageJ](https://deepimagej.github.io/deepimagej/download.html)
 1. install imageJ plugin [starDist](https://imagej.net/plugins/stardist), if not yet
 1. install "Multi-Organ Nucleus Segmentation model" in deepImageJ
 
-# 3.2 Nucleus segmentation in STIE
+### 3.2 Nucleus segmentation in STIE
 
 To reduce memory consumption, we run `split_image()` function to split the large H&E images into small images of 3000x3000 pixels. To avoid that cells are split on the image boundary, each split image has four 100-pixel margins overlapping with its adjacent ones. The overlapped cells were checked from the four 100-pixel margins based on their location distance and cell diameter. The larger cell among overlapped cells was kept for the following analysis. 
 Following-up, the the “Multi-Organ Nucleus Segmentation model” was run for each split image. The cell location and morphology features were extracted for every single cell using ImageJ ROI Manager. The imageJ macro was incorporated into `run_imageJ_plugin()` function to run the above nucleus segmentation. User should specify a folder `feature_dir` to save the intermediate results. 
 
 ```{r}
+library(magic)
+library(EBImage)
 
-########## split image & run imageJ plugin
+## split image & run imageJ plugin
 split_image(image=image_path, split_dir=feature_dir, 
             w=3000, h=3000, margin=100, x_scale=1 )
 
-########## if spot_coordinates specified, then only split image covered by the spots
+## if spot_coordinates specified, then only split image covered by the spots
 # split_image(image=image_path, split_dir=feature_dir, 
 #             spot_coordinates = spot_coordinates,
 #             w=3000, h=3000, margin=100, x_scale=1 )
@@ -90,10 +92,9 @@ contour = cell_info$cell_contour
 morphology_fts$pixel_x = morphology_fts$X
 morphology_fts$pixel_y = morphology_fts$Y
 
-#### merge_feature may take some time, so, it is recommended to save it,
-#### and load it once the users rerun the STIE later on
+## merge_feature may take some time, so, it is recommended to save it,
+## and load it once the users rerun the STIE later on
 save(cell_info, file=paste0(feature_dir,"/cell_info.RData"))
-
 ```
 
 
@@ -107,22 +108,25 @@ library(rjson)
 
 ### the location of spot coordinates and spot gene expression
 spotfile <- "outs/spatial/tissue_positions_list.csv"
-matrix_paths <- "outs/filtered_feature_bc_matrix.h5"
+matrix_path <- "outs/filtered_feature_bc_matrix.h5"
 
 spot_coordinates <- read.csv(file = spotfile, header = FALSE,
                              col.names=c("barcode","tissue","row","col","imagerow","imagecol"))
 spot_coordinates <- data.frame(spot_coordinates, pixel_x=spot_coordinates$imagerow, pixel_y=spot_coordinates$imagecol)
 
-ST_expr <- as.data.frame(t(Read10X_h5(matrix_paths)))
+ST_expr <- as.data.frame(t(Read10X_h5(matrix_path)))
 
 spot_coordinates <- subset(spot_coordinates, barcode%in%rownames(ST_expr) )
 ST_expr = count[match( as.character(spot_coordinates$barcode), rownames(ST_expr) ),]
 
-head(spot_coordiantes)
+head(spot_coordinates,3)
+#>            barcode tissue row col imagerow imagecol pixel_x pixel_y
+#> ACTGTCCAGGATTATA-1      1  33  55    13141    13076   13141   13076
+#> TTGCTGATCATGTTCG-1      1  33  57    13430    13075   13430   13075
+#> CACTAAAGTTGCCTAT-1      1  35  51    12560    12574   12560   12574
 
 dim(ST_expr)
-
-
+#>[1]   151 19465
 ```
 
 Based on the cell spatial location and the spot coordinates, we can find the cells covered by each spot. Each row in the In the data frame `cells_on_spot` is a single cell, where you can find its nuclear spatial location, the values of nuclear morphological features, and the spot id covering that cell. 
@@ -175,8 +179,6 @@ Users can use the plot_sub_image function to overlay the single cells along with
                axis_tick=0, axis_col='grey'
 
 ```{r}
-library(magic)
-library(EBImage)
 
 #### read image
 im <- image_read(args$image, args$croparea, args$x_scale)
