@@ -46,9 +46,8 @@ STIE takes the followings as input:
 
 
 ## 3. Spatial transcriptome deconvolution at single-cell level
-We take the mouse brain hippocampus as example. The data is downloaded from the [10x Genomics public dataset](https://www.10xgenomics.com/resources/datasets/adult-mouse-brain-ffpe-1-standard-1-3-0). 
+We take the mouse brain hippocampus as an example. The 10X spatial transcriptome FFPE data is downloaded from the [10x Genomics public dataset](https://www.10xgenomics.com/resources/datasets/adult-mouse-brain-ffpe-1-standard-1-3-0). The raw data is processed using spaceranger (>=1.3.0)
 
-Followed is one running example:
 
 ```{r}
 #### calculate spot radius: fct = spot_radius / spot_center_distance
