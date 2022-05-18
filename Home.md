@@ -72,15 +72,12 @@ dim(ST_expr)
 
 ```
 
-Based on the cell spatial location and the spot coordinates, we can find the cells covered by each spot. In the data frame `cells_on_spot`, each row is a single cells. You can find the nuclear spatial location, the values of nuclear morphological features, and the spot id covering the cell. 
+Based on the cell spatial location and the spot coordinates, we can find the cells covered by each spot. Each row in the In the data frame `cells_on_spot` is a single cell, where you can find its nuclear spatial location, the values of nuclear morphological features, and the spot id covering that cell. 
 
 ```{r}
-#### calculate spot radius: fct = spot_radius / spot_center_distance
+#### calculate spot radius based on fct = spot_radius / spot_center_distance
 fct <- (55/2)/100 
 spot_radius <- calculate_spot_radius(spot_coordinates, fct)
-
-#### here, we use two morphological features
-features = c("Area", "Round")
 
 #### get cells within each spot based on cellular coordinates and spot coordinates
 cells_on_spot <- get_cells_on_spot( cell_coordinates=morphology_fts, spot_coordinates, 2.3*spot_radius)
@@ -104,9 +101,12 @@ head(cells_on_spot, 3)
 #>  ACTGTCCAGGATTATA-1 3.631476
 ```
 
-Run STIE and plot the result
+Load mouse brain hippocampus scRNA-seq derived cell type transcriptomic signatures. We run STIE deconvolution by setting known_signature as TRUE and known_cell_types as FALSE. We set lambda=1000 and steps=30 for EM iteration. 
 
 ```{r}
+#### here, we use two morphological features
+features = c("Area", "Round")
+
 #### run STIE
 result <- STIE(ST_expr, Signature, 
                cells_on_spot, features, 
@@ -117,10 +117,24 @@ names(result)
 #> [6] "PME_uni_cell"   "cell_types"     "uni_cell_types" "Signature"      "cells_on_spot" 
 ```
 
+Users can use the plot_sub_image function to overlay the single cells along with their cell types onto the image (downloaded from XXX). Users can also x_scale=0.2, spot_coordinates=spot_coordinates, 
+               contour=contour2, cell_types=cell_types, color_use=colors, plot_spot=F, plot_cell=T, 
+               axis_tick=0, axis_col='grey'
 
 ```{r}
+library(magic)
+library(EBImage)
+
+#### read image
+im = read.XXX("")
+
+#### the STIE-obtained cell types
 cell_types = result$cell_types
+
+#### subset the cell contour 
 contour2 = cell_contour[ match(names(cell_types), names(cell_contour)) ]
+
+#### plot the single cells along with their cell types onto the image
 colors = c("magenta", "blue", "green", "black", "orange", "cyan")
 plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200, 
                x_scale=0.2, spot_coordinates=spot_coordinates, 
@@ -163,10 +177,11 @@ plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200,
 ```
 ![1 2](https://user-images.githubusercontent.com/5418417/168798870-1aca30f7-a398-4958-8095-cdd2c7628fa3.jpg)
 
+We can investigate the nuclear morphological feature distribution for each cell type.
 
 ```{r}
 library(vioplot)
-fs = c("Area", "Solidity", "Circ.", "Skew", "Kurt", "Round", "Eccentricity","IntDen","Feret")
+fs = c("Area", "Solidity", "Circ.", "Skew", "Kurt", "Round", "Eccentricity", "IntDen", "Feret")
 par( mfrow=c(3,3) )
 par(mar = c(2, 2, 2, 2))
 lapply( fs, function(f) {
@@ -194,7 +209,7 @@ Followed is one running example:
 
 
 ## 5. Spatially resolved cell-cell interaction
-We take the mouse brain hippocampus as examp
+Given the deconvoluted single cells with spatial location retained, we can investigate the cell-cell interaction. 
 
 ```{r}
 #### get cells within each spot based on cellular coordinates and spot coordinates
