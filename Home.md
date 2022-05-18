@@ -44,8 +44,13 @@ STIE takes the followings as input:
 
 > [Back to above](https://github.com/zhushijia/STAR2bSMRT/wiki#contents)
 
+***
+
+**Before running cell segmentation and spatial transcriptome data preprocessing, if users only want to test the code but have not installed imageJ or spaceranger yet, we have provided the testing data, and users can directly jump to section of deconvolution.**
+
+
 ## 3. Nucleus segmentation based on H&E image
-STIE took as input (but not limited to) the nucleus segmentation implemented in the DeepImageJ, called “Multi-Organ Nucleus Segmentation model”. It is proposed by “Multi-Organ Nucleus Segmentation Challenge”, to train the generalized nucleus segmentation model in H&E stained tissue images. Following up, the nucleus location along with the nucleus morphological features were extracted for every single nucleus. 
+STIE takes as input (but not limited to) the nucleus segmentation implemented in the DeepImageJ, called “Multi-Organ Nucleus Segmentation model”. It is proposed by “Multi-Organ Nucleus Segmentation Challenge”, to train the generalized nucleus segmentation model in H&E stained tissue images. Following up, the nucleus location along with the nucleus morphological features were extracted for every single nucleus. 
 
 ### 3.1 Installation of “Multi-Organ Nucleus Segmentation model”
 Please follow the following steps to install
@@ -57,10 +62,11 @@ Please follow the following steps to install
 ### 3.2 Nucleus segmentation in STIE
 
 To reduce memory consumption, we run `split_image()` function to split the large H&E images into small images of 3000x3000 pixels. To avoid that cells are split on the image boundary, each split image has four 100-pixel margins overlapping with its adjacent ones. The overlapped cells were checked from the four 100-pixel margins based on their location distance and cell diameter. The larger cell among overlapped cells was kept for the following analysis. 
-Following-up, the the “Multi-Organ Nucleus Segmentation model” was run for each split image. The cell location and morphology features were extracted for every single cell using ImageJ ROI Manager. The imageJ macro was incorporated into `run_imageJ_plugin()` function to run the above nucleus segmentation. User should specify a folder `feature_dir` to save the intermediate results. 
+Following-up, the the “Multi-Organ Nucleus Segmentation model” was run for each split image. The cell location and morphology features were extracted for every single cell using ImageJ ROI Manager. The imageJ macro was incorporated into `run_imageJ_plugin()` function to perform the above nucleus segmentation. 
+The installation location of `ImageJ/Fiji.app/ImageJ-linux64` in above steps will be used in the `run_imageJ_plugin()` function to run the imageJ macro. User should specify a folder `feature_dir` to save the intermediate results. 
 
 ```{r}
-library(magic)
+library(magick)
 library(EBImage)
 
 ## split image & run imageJ plugin
@@ -87,10 +93,10 @@ Next, we aggregate the results from the split images, and remove the redundancy 
 
 ```{r}
 cell_info <- merge_feature( feature_dir )
-morphology_fts = cell_info$cell_feature
-contour = cell_info$cell_contour
-morphology_fts$pixel_x = morphology_fts$X
-morphology_fts$pixel_y = morphology_fts$Y
+morphology_fts <- cell_info$cell_feature
+contour <- cell_info$cell_contour
+morphology_fts$pixel_x <- morphology_fts$X
+morphology_fts$pixel_y <- morphology_fts$Y
 
 ## merge_feature may take some time, so, it is recommended to save it,
 ## and load it once the users rerun the STIE later on
@@ -104,7 +110,6 @@ The raw data 10X Visium FFPE is preprocessed using [spaceranger (>=1.3.0)](https
 
 ```{r}
 library(Seurat)
-library(rjson)
 
 ### the location of spot coordinates and spot gene expression
 spotfile <- "outs/spatial/tissue_positions_list.csv"
@@ -117,9 +122,9 @@ spot_coordinates <- data.frame(spot_coordinates, pixel_x=spot_coordinates$imager
 ST_expr <- as.data.frame(t(Read10X_h5(matrix_path)))
 
 spot_coordinates <- subset(spot_coordinates, barcode%in%rownames(ST_expr) )
-ST_expr = count[match( as.character(spot_coordinates$barcode), rownames(ST_expr) ),]
+ST_expr <- count[match( as.character(spot_coordinates$barcode), rownames(ST_expr) ),]
 
-head(spot_coordinates,3)
+head(spot_coordinates, 3)
 #>            barcode tissue row col imagerow imagecol pixel_x pixel_y
 #> ACTGTCCAGGATTATA-1      1  33  55    13141    13076   13141   13076
 #> TTGCTGATCATGTTCG-1      1  33  57    13430    13075   13430   13075
@@ -158,7 +163,7 @@ head(cells_on_spot, 3)
 #>  ACTGTCCAGGATTATA-1 3.631476
 ```
 
-Load mouse brain hippocampus scRNA-seq derived cell type transcriptomic signatures. We run STIE deconvolution by setting known_signature as TRUE and known_cell_types as FALSE. We set lambda=1000 and steps=30 for EM iteration. 
+Load mouse brain hippocampus scRNA-seq derived cell type transcriptomic signatures. We run STIE deconvolution by setting `known_signature=TRUE` and `known_cell_types=FALSE`. We set `lambda=0` and `steps=30` for EM algorithm iteration. 
 
 ```{r}
 #### here, we use two morphological features
@@ -174,14 +179,25 @@ names(result)
 #> [6] "PME_uni_cell"   "cell_types"     "uni_cell_types" "Signature"      "cells_on_spot" 
 ```
 
-Users can use the plot_sub_image function to overlay the single cells along with their cell types onto the image (downloaded from XXX). Users can also x_scale=0.2, spot_coordinates=spot_coordinates, 
-               contour=contour2, cell_types=cell_types, color_use=colors, plot_spot=F, plot_cell=T, 
-               axis_tick=0, axis_col='grey'
+Users can use the 'plot_sub_image()' function to overlay the single cells along with their cell types onto the image (downloaded from XXX). Some of the useful visualization parameters are listed as following: 
+
+* `x_scale` a numeric value from 0 to 1, representing the scaling factor for resizing image
+* `w` a numeric value representing the width for image cropping
+* `h` a numeric value representing the height for image cropping
+* `xoff` a numeric value representing the x-axis offset for image cropping
+* `yoff` a numeric value representing the y-axis offset for image cropping
+* `plot_cell` a boolean value representing whether to plot the cell contour
+* `plot_spot` a boolean value representing whether to plot the spot
+* `spot_cols` a vector of character values representing the colors of spots
+* `fill_spot`  a boolean value representing whether to fill in the spot
+* `axis_tick` a numeric values representing the interval between two ticks
+* `axis_col` a character value representing the color of axis
+
 
 ```{r}
 
 #### read image
-im <- image_read(args$image, args$croparea, args$x_scale)
+im <- image_read(image_path)
 
 #### the STIE-obtained cell types
 cell_types = result$cell_types
@@ -269,7 +285,7 @@ Given the deconvoluted single cells with spatial location retained, we can inves
 ```{r}
 #### get cells within each spot based on cellular coordinates and spot coordinates
 
-ref_1nm = spot_radius*2/55/args$x_scale
+ref_1nm = spot_radius*2/55
 
 cell_dist = calculate_cell_dist(cells_on_spot = result$cells_on_spot, 
                                 dist_type="boundary", 
