@@ -298,6 +298,8 @@ cellchat <- get_STcellchat(STIE_result, ST_expr, database="mouse", db_category=N
 
 ```
 
+To simplify the interpretation of complex intercellular interactions, we used non-negative matrix factorization (NMF) implemented by CellChat to identify the global interaction patterns beyond only exploring individual pathways. 
+
 ```{r}
 selectK(cellchat, pattern = "outgoing")
 selectK(cellchat, pattern = "incoming")
