@@ -15,23 +15,11 @@ The 10X Visium spot-based spatial transcriptome profiling, due to its higher thr
 
 
 ## 1. Load STIE dependent tools and R packages
-STAR2bSMRT depends on STARlong, STARshort, samtools, bedtools, and kallisto (optional). 
+
 ```{r}
-STARlong_PATH="/STARlong/STAR/source/"
-STARshort_PATH="/STARshort/STAR/source/"
-samtools_PATH="/samtools/bin/"
-bedtools_PATH="/BEDTools/bin/"
-kallisto_PATH="/kallisto/bin/"
-export PATH=$PATH:$STARlong_PATH:$STARshort_PATH:$samtools_PATH:$bedtools_PATH:$kallisto_PATH
+
 ```
 
-Open R console, and import the STAR2bSMRT dependent R packages. 
-```{r}
-library( Biostrings )
-library( foreach )
-library( doMC )
-library( STAR2bSMRT )
-```
 > [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
 
 ## 2. STIE parameters
@@ -46,7 +34,7 @@ STIE takes the followings as input:
 * `spot-level gene expression` the gene expression on spots
 * `cell-type transcriptomic signature` the cell-type signature derived from scRNA-seq data
 
-> [Back to above](https://github.com/zhushijia/STAR2bSMRT/wiki#contents)
+> [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
 
 ***
 
@@ -106,7 +94,7 @@ morphology_fts$pixel_y <- morphology_fts$Y
 ## and load it once the users rerun the STIE later on
 save(cell_info, file=paste0(feature_dir,"/cell_info.RData"))
 ```
-> [Back to above](https://github.com/zhushijia/STAR2bSMRT/wiki#contents)
+> [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
 
 ## 4. Spatial transcriptome deconvolution at single-cell level
 We take the mouse brain hippocampus as an example. The 10X spatial transcriptome FFPE data is downloaded from the [10x Genomics public dataset](https://www.10xgenomics.com/resources/datasets/adult-mouse-brain-ffpe-1-standard-1-3-0). 
@@ -259,7 +247,7 @@ lapply( fs, function(f) {
 ```
 ![morphology_features](https://user-images.githubusercontent.com/5418417/168573333-66015147-5467-452e-a1cb-79b573110fca.jpg)
 
-> [Back to above](https://github.com/zhushijia/STAR2bSMRT/wiki#contents)
+> [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
 
 ## 5. Spatial transcriptome clustering at single-cell level
 We take the mouse brain hippocampus as example. The data is downloaded from the [10X public data](https://www.10xgenomics.com/resources/datasets/adult-mouse-brain-ffpe-1-standard-1-3-0). 
@@ -393,5 +381,5 @@ for(i in 1:length(pathway.show))
 ```
 
 ![7](https://user-images.githubusercontent.com/5418417/168799451-2f7228df-f757-49c9-a9d5-62112855c5b2.jpg)
-> [Back to above](https://github.com/zhushijia/STAR2bSMRT/wiki#contents)
+> [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
 
