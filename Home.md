@@ -4,8 +4,8 @@
 1. [STIE dependent packages](https://github.com/zhushijia/STIE/wiki#1-load-stie-dependent-tools-and-r-packages)
 1. [STIE parameters](https://github.com/zhushijia/STIE/wiki#2-stie-parameters)
 1. [Nucleus segmentation based on H&E image](https://github.com/zhushijia/STIE/wiki#3-nucleus-segmentation-based-on-he-image)
-2. [Installation of “Multi-Organ Nucleus Segmentation model”](https://github.com/zhushijia/STIE/wiki#31-installation-of-multi-organ-nucleus-segmentation-model)
-2. [Nucleus segmentation in STIE](https://github.com/zhushijia/STIE/wiki#32-nucleus-segmentation-in-stie)
+1. 2. [Installation of “Multi-Organ Nucleus Segmentation model”](https://github.com/zhushijia/STIE/wiki#31-installation-of-multi-organ-nucleus-segmentation-model)
+1. 2. [Nucleus segmentation in STIE](https://github.com/zhushijia/STIE/wiki#32-nucleus-segmentation-in-stie)
 1. [STIE running example](https://github.com/zhushijia/STAR2bSMRT/wiki#4-running-example)
 
 ## Description
@@ -30,7 +30,7 @@ library( foreach )
 library( doMC )
 library( STAR2bSMRT )
 ```
-> [Back to above](https://github.com/zhushijia/STAR2bSMRT/wiki#contents)
+> [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
 
 ## 2. STIE parameters
 
@@ -104,9 +104,9 @@ morphology_fts$pixel_y <- morphology_fts$Y
 ## and load it once the users rerun the STIE later on
 save(cell_info, file=paste0(feature_dir,"/cell_info.RData"))
 ```
+> [Back to above](https://github.com/zhushijia/STAR2bSMRT/wiki#contents)
 
-
-## 3. Spatial transcriptome deconvolution at single-cell level
+## 4. Spatial transcriptome deconvolution at single-cell level
 We take the mouse brain hippocampus as an example. The 10X spatial transcriptome FFPE data is downloaded from the [10x Genomics public dataset](https://www.10xgenomics.com/resources/datasets/adult-mouse-brain-ffpe-1-standard-1-3-0). 
 The raw data 10X Visium FFPE is preprocessed using [spaceranger (>=1.3.0)](https://support.10xgenomics.com/spatial-gene-expression/software/pipelines/latest/using/count). The preprocessed data will be generated in the count/sample/outs directory. We used the following code to load the spot gene expression and spot coordinates. 
 
@@ -218,10 +218,6 @@ plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200,
 ![1 1](https://user-images.githubusercontent.com/5418417/168798841-745e00cb-63e7-45cc-8850-c73abe7660c5.jpg)
 
 
-
-> [Back to above](https://github.com/zhushijia/STAR2bSMRT/wiki#contents)
-
-
 The cells comprise two parts: cells inside and outside the spot. The cells outside the spot are recovered based on the neighborhood information by enlarging the bona file spot size.
  
 ```{r}
@@ -261,8 +257,9 @@ lapply( fs, function(f) {
 ```
 ![morphology_features](https://user-images.githubusercontent.com/5418417/168573333-66015147-5467-452e-a1cb-79b573110fca.jpg)
 
+> [Back to above](https://github.com/zhushijia/STAR2bSMRT/wiki#contents)
 
-## 4. Spatial transcriptome clustering at single-cell level
+## 5. Spatial transcriptome clustering at single-cell level
 We take the mouse brain hippocampus as example. The data is downloaded from the [10X public data](https://www.10xgenomics.com/resources/datasets/adult-mouse-brain-ffpe-1-standard-1-3-0). 
 
 Followed is one running example:
@@ -275,10 +272,9 @@ Followed is one running example:
 
 
 ```
-> [Back to above](https://github.com/zhushijia/STAR2bSMRT/wiki#contents)
+> [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
 
-
-## 5. Spatially resolved cell-cell interaction
+## 6. Spatially resolved cell-cell interaction
 Given the STIE-obtained single cells with spatial information retained, we further investigated the spatially resolved cell-cell interaction on the tissue. We adapted CellChat, a toolkit and a database of interactions among ligands, receptors, and their cofactors, to quantitatively infer the cell-cell interaction, and meanwhile, take into account the cell spatial information.
 
 We first calculate the distance between cells. Here, we use 3nm as a cutoff of cell-cell distance to determine the potential cell-cell interaction. Users can specify other cutoffs depending on the specific biological mechanism.
@@ -395,4 +391,5 @@ for(i in 1:length(pathway.show))
 ```
 
 ![7](https://user-images.githubusercontent.com/5418417/168799451-2f7228df-f757-49c9-a9d5-62112855c5b2.jpg)
+> [Back to above](https://github.com/zhushijia/STAR2bSMRT/wiki#contents)
 
