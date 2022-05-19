@@ -49,7 +49,7 @@ Please follow the following steps to install
 1. download and install [imageJ](https://imagej.nih.gov/ij/download.html)
 1. install imageJ plugin [deepImageJ](https://deepimagej.github.io/deepimagej/download.html)
 1. install imageJ plugin [starDist](https://imagej.net/plugins/stardist), if not yet
-1. install "Multi-Organ Nucleus Segmentation model" in deepImageJ
+1. install ["Multi-Organ Nucleus Segmentation model"](https://bioimage.io/#/?type=all&tags=multi-organ) in deepImageJ
 
 ### 3.2 Nucleus segmentation in STIE
 
