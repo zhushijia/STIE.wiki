@@ -53,9 +53,9 @@ Please follow the following steps to install
 
 ### 3.2 Nucleus segmentation in STIE
 
-To reduce memory consumption, we run `split_image()` function to split the large H&E images into small images of 3000x3000 pixels. To avoid that cells are split on the image boundary, each split image has four 100-pixel margins overlapping with its adjacent ones. The overlapped cells were checked from the four 100-pixel margins based on their location distance and cell diameter. The larger cell among overlapped cells was kept for the following analysis. 
-Following-up, the the “Multi-Organ Nucleus Segmentation model” was run for each split image. The cell location and morphology features were extracted for every single cell using ImageJ ROI Manager. The imageJ macro was incorporated into `run_imageJ_plugin()` function to perform the above nucleus segmentation. 
-The installation location of `ImageJ/Fiji.app/ImageJ-linux64` in above steps will be used in the `run_imageJ_plugin()` function to run the imageJ macro. User should specify a folder `feature_dir` to save the intermediate results. 
+To reduce memory consumption, we run `split_image()` function to split the large H&E images into small images of 3000x3000 pixels. To avoid that cells are split on the image boundary, each split image has four 100-pixel margins overlapping with its adjacent ones. The overlapped cells are checked from the four 100-pixel margins based on their location distance and cell diameter. The larger cell among overlapped cells was kept for the following analysis. 
+Following-up, the deepImageJ “Multi-Organ Nucleus Segmentation model” is run for each split image. The cell location and morphology features were extracted for every single cell using ImageJ ROI Manager. The imageJ macro was incorporated into `run_imageJ_plugin()` function to perform the nucleus segmentation. 
+The installation location of `ImageJ/Fiji.app/ImageJ-linux64` in above steps will be used in the `run_imageJ_plugin()` function to run the imageJ macro. Moreover, user should specify a folder `feature_dir` to save the intermediate results. 
 
 ```{r}
 library(magick)
