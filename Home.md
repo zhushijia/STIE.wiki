@@ -1,9 +1,11 @@
 # STIE: Single cell level deconvolution, convolution and clustering by aligning spatial transcriptome to the nuclear morphology
 
 ## Contents
-1. [STIE dependent packages](https://github.com/zhushijia/STAR2bSMRT/wiki#1-load-star2bsmrt-dependent-tools-and-r-packages)
-1. [STIE input data](https://github.com/zhushijia/STAR2bSMRT/wiki#2-star2bsmrt-isoseq-long-read-input)
-1. [STIE parameter setting](https://github.com/zhushijia/STAR2bSMRT/wiki#3-star2bsmrt-parameter-setting)
+1. [STIE dependent packages](https://github.com/zhushijia/STIE/wiki#1-load-stie-dependent-tools-and-r-packages)
+1. [STIE parameters](https://github.com/zhushijia/STIE/wiki#2-stie-parameters)
+1. [Nucleus segmentation based on H&E image](https://github.com/zhushijia/STIE/wiki#3-nucleus-segmentation-based-on-he-image)
+2. [Installation of “Multi-Organ Nucleus Segmentation model”](https://github.com/zhushijia/STIE/wiki#31-installation-of-multi-organ-nucleus-segmentation-model)
+2. [Nucleus segmentation in STIE](https://github.com/zhushijia/STIE/wiki#32-nucleus-segmentation-in-stie)
 1. [STIE running example](https://github.com/zhushijia/STAR2bSMRT/wiki#4-running-example)
 
 ## Description
