@@ -196,7 +196,6 @@ Users can use the 'plot_sub_image()' function to overlay the single cells along 
 
 
 ```{r}
-
 #### read image
 im <- image_read(image_path)
 
@@ -212,7 +211,6 @@ plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200,
                x_scale=0.2, spot_coordinates=spot_coordinates, 
                contour=contour2, cell_types=cell_types, color_use=colors, plot_spot=F, plot_cell=T, 
                axis_tick=0, axis_col='grey'  )
-
 ```
 
 ![1 1](https://user-images.githubusercontent.com/5418417/168798841-745e00cb-63e7-45cc-8850-c73abe7660c5.jpg)
@@ -347,7 +345,7 @@ cellchat <- identifyCommunicationPatterns(cellchat, pattern = "incoming", k = nP
 
 ![5](https://user-images.githubusercontent.com/5418417/168784513-66b62855-eeca-40ea-a025-0169d33bd46c.jpg)
 
-We plot the global sending and receiving patterns. Of note, 
+We plot the global sending and receiving patterns. The sending patterns c(4,1,3,5,2) and receiving patterns c(4,3,2,1,5) correspond to the cell type, CA1, CA2, CA3, DG and Glia, respectively. Of note, 
 
 ```{r}
 for(i in 1:c(4,1,3,5,2))
@@ -368,13 +366,28 @@ for(i in 1:c(4,3,2,1,5))
 
 ![6](https://user-images.githubusercontent.com/5418417/168784527-3f9f9370-6abf-490f-aea0-149e2175e215.jpg)
 
+We plot the sending and receiving signals for specific pathways. 
+
 ```{r}
+pathway.show <- c("NRXN", "CNTN", "PSAP")
 
-selectK(cellchat, pattern = "outgoing")
-selectK(cellchat, pattern = "incoming")
+## sending pathway signal
+for(i in 1:length(pathway.show))
+{
+    plot_STcellchat(cellchat, cell_dist, 
+                    im, x_scale=0.1,
+                    plot_object=pathway.show[i], 
+                    direction="outgoing", color_use=colors)
 
+## receiving pathway signal
+for(i in 1:length(pathway.show))
+{    
+    plot_STcellchat(cellchat, cell_dist, 
+                    im, x_scale=0.1,
+                    plot_object=pathway.show[i], 
+                    direction="outgoing", color_use=colors)
+}
 ```
-
 
 ![7](https://user-images.githubusercontent.com/5418417/168799451-2f7228df-f757-49c9-a9d5-62112855c5b2.jpg)
 
