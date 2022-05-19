@@ -201,8 +201,11 @@ contour2 = cell_contour[ match(names(cell_types), names(cell_contour)) ]
 colors = c("magenta", "blue", "green", "black", "orange", "cyan")
 plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200, 
                x_scale=0.2, spot_coordinates=spot_coordinates, 
-               contour=contour2, cell_types=cell_types, color_use=colors, plot_spot=F, plot_cell=T, 
-               axis_tick=0, axis_col='grey'  )
+               plot_spot=F)
+plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200, 
+               x_scale=0.2, spot_coordinates=spot_coordinates, 
+               contour=contour2, cell_types=cell_types, color_use=colors, 
+               plot_spot=F, plot_cell=T)
 ```
 
 ![1 1](https://user-images.githubusercontent.com/5418417/168798841-745e00cb-63e7-45cc-8850-c73abe7660c5.jpg)
