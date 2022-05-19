@@ -345,9 +345,11 @@ cellchat <- identifyCommunicationPatterns(cellchat, pattern = "incoming", k = nP
 
 ![5](https://user-images.githubusercontent.com/5418417/168784513-66b62855-eeca-40ea-a025-0169d33bd46c.jpg)
 
-We plot the global sending and receiving patterns. The sending patterns c(4,1,3,5,2) and receiving patterns c(4,3,2,1,5) correspond to the cell type, CA1, CA2, CA3, DG and Glia, respectively. Of note, 
+We plot the global sending and receiving patterns. Of note, 
 
 ```{r}
+## plot the sending patterns, where patterns c(4,1,3,5,2) correspond 
+## to the cell type, CA1, CA2, CA3, DG and Glia, respectively
 for(i in 1:c(4,1,3,5,2))
 {
     plot_STcellchat(cellchat, cell_dist, 
@@ -355,20 +357,21 @@ for(i in 1:c(4,1,3,5,2))
                     direction="outgoing", color_use=colors )
 }
 
+## plot the receiving patterns, where patterns c(4,3,2,1,5) correspond 
+## to the cell type, CA1, CA2, CA3, DG and Glia, respectively
 for(i in 1:c(4,3,2,1,5))
 {
     plot_STcellchat(cellchat, cell_dist, 
                     im, x_scale=0.1, plot_object=paste0("Pattern ",i), 
                     direction="incoming", color_use=colors )
 }
-
 ```
 
 ![6](https://user-images.githubusercontent.com/5418417/168784527-3f9f9370-6abf-490f-aea0-149e2175e215.jpg)
 
-We plot the sending and receiving signals for specific pathways. 
 
 ```{r}
+## We plot the sending and receiving signals for specific pathways of interest. 
 pathway.show <- c("NRXN", "CNTN", "PSAP")
 
 ## sending pathway signal
