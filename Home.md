@@ -101,6 +101,11 @@ We take the mouse brain hippocampus as an example. The 10X spatial transcriptome
 The raw data 10X Visium FFPE is preprocessed using [spaceranger (>=1.3.0)](https://support.10xgenomics.com/spatial-gene-expression/software/pipelines/latest/using/count). The preprocessed data will be generated in the count/sample/outs directory. We used the following code to load the spot gene expression and spot coordinates. 
 
 ```{r}
+STIE.dir = system.file(package = "STIE")
+plugin_macro = paste0(STIE.dir , "/data/DeepImageJ_plugin_multi_organ_3000_3000.fiji.ijm")
+```
+
+```{r}
 library(Seurat)
 
 ### the location of spot coordinates and spot gene expression
