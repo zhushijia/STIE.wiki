@@ -102,8 +102,10 @@ The raw data 10X Visium FFPE is preprocessed using [spaceranger (>=1.3.0)](https
 
 ```{r}
 STIE.dir = system.file(package = "STIE")
-plugin_macro = paste0(STIE.dir , "/data/DeepImageJ_plugin_multi_organ_3000_3000.fiji.ijm")
+nn = load( paste0(STIE.dir,"/data/MouseBrainHippocampus_10xVisiumFFPE.RData") )
 ```
+
+Alternatively, users can load the data from the spaceranger output using the following code:
 
 ```{r}
 library(Seurat)
@@ -263,13 +265,36 @@ We take the mouse brain hippocampus as example. The data is downloaded from the 
 Followed is one running example:
 
 ```{r}
-#### get cells within each spot based on cellular coordinates and spot coordinates
+#### choose Kmeans (k=5) on spot level gene expression
+cluster = Kmeans[[5]]
 
+#### take the cluster average gene expression as the initial value of the cluster signature
+ST_expr3 = ST_expr[ match(as.character(cluster[,1]),rownames(ST_expr)), ]
+Signature = t(apply(ST_expr3, 2, function(x) tapply(x,cluster[,2],mean) ))
 
-
-
-
+#### run STIE using "Signature" as initial value and iteratively refine "Signature" 
+#### by setting both "known_signature=FALSE" and "known_cell_types=FALSE"
+result = STIE(ST_expr, Signature, cells_on_spot, features, lambda=0, steps=30, 
+              known_signature=FALSE, known_cell_types=FALSE)
 ```
+
+
+```{r}
+#### the STIE-obtained cell types
+cell_types = result$cell_types
+
+#### subset the cell contour 
+contour2 = cell_contour[ match(names(cell_types), names(cell_contour)) ]
+
+#### plot the single cells along with their cell types onto the image
+colors = c("magenta", "blue", "green", "black", "orange", "cyan")
+plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200, 
+               x_scale=0.2, spot_coordinates=spot_coordinates, 
+               contour=contour2, cell_types=cell_types, color_use=colors, 
+               plot_spot=F, plot_cell=T)
+```
+
+
 > [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
 
 ## 6. Spatially resolved cell-cell interaction
