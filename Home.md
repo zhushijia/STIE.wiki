@@ -86,7 +86,7 @@ Next, we aggregate the results from the split images, and remove the redundancy 
 ```{r}
 cell_info <- merge_feature( feature_dir )
 morphology_fts <- cell_info$cell_feature
-contour <- cell_info$cell_contour
+cell_contour <- cell_info$cell_contour
 morphology_fts$pixel_x <- morphology_fts$X
 morphology_fts$pixel_y <- morphology_fts$Y
 
@@ -103,6 +103,7 @@ The raw data 10X Visium FFPE is preprocessed using [spaceranger (>=1.3.0)](https
 ```{r}
 STIE.dir = system.file(package = "STIE")
 nn = load( paste0(STIE.dir,"/data/MouseBrainHippocampus_10xVisiumFFPE.RData") )
+nn
 ```
 
 Alternatively, users can load the data from the spaceranger output using the following code:
@@ -267,7 +268,15 @@ Followed is one running example:
 ```{r}
 #### choose Kmeans (k=5) on spot level gene expression
 cluster = Kmeans[[5]]
+head(cluster)
+colors = c("magenta", "blue", "green", "black", "orange", "cyan")
+plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200, 
+               x_scale=0.2, spot_coordinates=spot_coordinates, 
+               contour=contour2, cell_types=cell_types, color_use=colors, 
+               plot_spot=F, plot_cell=T)
+```
 
+```{r}
 #### take the cluster average gene expression as the initial value of the cluster signature
 ST_expr3 = ST_expr[ match(as.character(cluster[,1]),rownames(ST_expr)), ]
 Signature = t(apply(ST_expr3, 2, function(x) tapply(x,cluster[,2],mean) ))
@@ -287,7 +296,7 @@ cell_types = result$cell_types
 contour2 = cell_contour[ match(names(cell_types), names(cell_contour)) ]
 
 #### plot the single cells along with their cell types onto the image
-colors = c("magenta", "blue", "green", "black", "orange", "cyan")
+colors = c("orange", "green", "black", "magenta", "blue", "cyan")
 plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200, 
                x_scale=0.2, spot_coordinates=spot_coordinates, 
                contour=contour2, cell_types=cell_types, color_use=colors, 
