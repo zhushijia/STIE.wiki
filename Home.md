@@ -275,6 +275,16 @@ plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200,
                contour=contour2, cell_types=cell_types, color_use=colors, 
                plot_spot=F, plot_cell=T)
 ```
+```{r}
+#>              Barcode Cluster
+#> 1 AAATCGTGTACCACAA-1       3
+#> 2 AAATTAACGGGTAGCT-1       2
+#> 3 AATTAAAGGTCGGCGT-1       1
+#> 4 AATTAGCGCTGCAGCG-1       4
+#> 5 AATTCTAGAGTTAGGC-1       1
+#> 6 ACATCGATCGTTTACC-1       3
+```
+
 
 ```{r}
 #### take the cluster average gene expression as the initial value of the cluster signature
