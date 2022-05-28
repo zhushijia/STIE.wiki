@@ -263,7 +263,7 @@ lapply( fs, function(f) {
 ## 5. Spatial transcriptome clustering at single-cell level
 Given no cell type transcriptomic signature, STIE can perform cell type clustering at the single-cell level, and meanwhile, estimate the gene expression signature for clusters. 
 The initial values of clusters are first given using the spot level clustering, e.g., K-means and Louvain clustering, the cells within the spot are assigned the same initial cluster, and the initial value of cluster signature was set to be the average gene expression of spots belonging to the cluster. In each iteration, the cluster signature was re-estimated in the M-step, and the cluster of each single cell was re-assigned in the E-step. 
-In the following example, we take the spot level Kmeans k=5 as intitial value, and run STIE with by setting `known_signature` and `known_cell_types` as `FALSE`.
+In the following example, we take the spot level Kmeans cluster at k=5 as initial value, and run STIE with by setting `known_signature` and `known_cell_types` as `FALSE`.
 
 ```{r}
 #### choose Kmeans (k=5) on spot level gene expression
