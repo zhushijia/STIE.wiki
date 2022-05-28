@@ -25,8 +25,8 @@ The 10X Visium spot-based spatial transcriptome profiling, due to its higher thr
 ## 2. STIE parameters
 
 STIE has two hyperparameters, 𝝺 and 𝝲, representing the shrinkage penalty for nuclear morphology, and the area surrounding the center of the spot, respectively. 
-1. `𝝺` penalizes the difference between gene expression- and nuclear morphology-predicted cell type proportion, and accordingly, STIE chooses  to tweak the weights of contribution between gene expression and cellular morphology to the final model fitting. 
-1. `𝝲` by modulating 𝝲, STIE aims to find the group of cells, which are covered by the spot and can best fit the gene expression of the spot.
+1. `𝝺` this parameter penalizes the difference between gene expression- and nuclear morphology-predicted cell type proportion, and accordingly, STIE chooses  to tweak the weights of contribution between gene expression and cellular morphology to the final model fitting. 
+1. `𝝲` by modulating this parameter, STIE aims to find the group of cells, which are covered by the spot and can best fit the gene expression of the spot.
 
 STIE takes the followings as input:  
 * `nuclear morphology` the nuclear morphological features of nuclei
@@ -119,10 +119,10 @@ spot_coordinates <- read.csv(file = spotfile, header = FALSE,
                              col.names=c("barcode","tissue","row","col","imagerow","imagecol"))
 spot_coordinates <- data.frame(spot_coordinates, pixel_x=spot_coordinates$imagerow, pixel_y=spot_coordinates$imagecol)
 
-ST_expr <- as.data.frame(t(Read10X_h5(matrix_path)))
+ST_expr <- as.data.frame(t(as.matrix(Read10X_h5(matrix_path))))
 
 spot_coordinates <- subset(spot_coordinates, barcode%in%rownames(ST_expr) )
-ST_expr <- count[match( as.character(spot_coordinates$barcode), rownames(ST_expr) ),]
+ST_expr <- ST_expr[match( as.character(spot_coordinates$barcode), rownames(ST_expr) ),]
 
 head(spot_coordinates, 3)
 #>            barcode tissue row col imagerow imagecol pixel_x pixel_y
@@ -170,11 +170,12 @@ Load mouse brain hippocampus scRNA-seq derived cell type transcriptomic signatur
 features = c("Area", "Round")
 
 #### run STIE
-result <- STIE(ST_expr, Signature, 
+library("quadprog")
+result_deconv <- STIE(ST_expr, Signature, 
                cells_on_spot, features, 
                lambda=0, steps=30, 
                known_signature=TRUE, known_cell_types=FALSE)
-names(result)
+names(result_deconv)
 #> [1] "lambda"         "mu"             "sigma"          "PE_on_spot"     "PM_on_cell"    
 #> [6] "PME_uni_cell"   "cell_types"     "uni_cell_types" "Signature"      "cells_on_spot" 
 ```
@@ -196,23 +197,26 @@ Users can use the 'plot_sub_image()' function to overlay the single cells along 
 
 
 ```{r}
+library(EBImage)
+library(magick)
+
 #### read image
 im <- image_read(image_path)
 
 #### the STIE-obtained cell types
-cell_types = result$cell_types
+cell_types = result_deconv$cell_types
 
 #### subset the cell contour 
-contour2 = cell_contour[ match(names(cell_types), names(cell_contour)) ]
+contour = cell_contour[ match(names(cell_types), names(cell_contour)) ]
 
 #### plot the single cells along with their cell types onto the image
 colors = c("magenta", "blue", "green", "black", "orange", "cyan")
 plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200, 
                x_scale=0.2, spot_coordinates=spot_coordinates, 
-               plot_spot=F)
+               plot_spot=T, plot_cell=F)
 plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200, 
                x_scale=0.2, spot_coordinates=spot_coordinates, 
-               contour=contour2, cell_types=cell_types, color_use=colors, 
+               contour=contour, cell_types=cell_types, color_use=colors, 
                plot_spot=F, plot_cell=T)
 ```
 
@@ -225,7 +229,7 @@ The cells comprise two parts: cells inside and outside the spot. The cells outsi
 #### plot cells inside spots
 cells_inside <- get_cells_on_spot( cell_coordinates=morphology_fts, spot_coordinates, spot_radius)
 cell_types_inside <- cell_types[ match(cells_inside$cell_id, names(cell_types)) ]
-contour_inside = contour2[ match(names(cell_types_inside), names(contour2)) ]
+contour_inside = cell_contour[ match(names(cell_types_inside), names(cell_contour)) ]
 
 plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200, 
                x_scale=0.2, spot_coordinates=spot_coordinates, 
@@ -235,7 +239,7 @@ plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200,
 #### plot cells outside spots
 cells_outside <- cells_on_spot[ !cells_on_spot$cell_id%in%cells_inside$cell_id,  ]
 cell_types_outside <- cell_types[ match(cells_outside$cell_id, names(cell_types)) ]
-contour_outside = contour2[ match(names(cell_types_outside), names(contour2)) ]
+contour_outside = cell_contour[ match(names(cell_types_outside), names(cell_contour)) ]
 
 plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200, 
                x_scale=0.2, spot_coordinates=spot_coordinates, 
@@ -252,8 +256,8 @@ fs = c("Area", "Solidity", "Circ.", "Skew", "Kurt", "Round", "Eccentricity", "In
 par( mfrow=c(3,3) )
 par(mar = c(2, 2, 2, 2))
 lapply( fs, function(f) {
-    x = split( cells_on_spot[,f], result$cell_types )
-    vioplot(cells_on_spot[,f]~result$cell_types, col=colors, main=f, xlab=f, rectCol="darkgrey")
+    x = split( cells_on_spot[,f], result_deconv$cell_types )
+    vioplot(cells_on_spot[,f]~result_deconv$cell_types, col=colors, main=f, xlab=f, rectCol="darkgrey", las=3)
 })
 ```
 ![morphology_features](https://user-images.githubusercontent.com/5418417/168573333-66015147-5467-452e-a1cb-79b573110fca.jpg)
@@ -268,21 +272,24 @@ In the following example, we take the spot level Kmeans cluster at k=5 as initia
 ```{r}
 #### choose Kmeans (k=5) on spot level gene expression
 cluster = Kmeans[[5]]
+cluster = cluster[ match( as.character(spot_coordinates$barcode), as.character(cluster$Barcode)), ]
 head(cluster)
-colors = c("magenta", "blue", "green", "black", "orange", "cyan")
-plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200, 
-               x_scale=0.2, spot_coordinates=spot_coordinates, 
-               contour=contour2, cell_types=cell_types, color_use=colors, 
-               plot_spot=F, plot_cell=T)
+
+#### plot the Kmeans clustering on the spot
+colors2 = c("orange", "green", "black", "magenta", "blue")
+spot_cols = colors2[ cluster$Cluster ]
+plot_sub_image(im=im, w=6000, h=5000, xoff=8000, yoff=10500, 
+               x_scale=0.1, spot_coordinates=spot_coordinates, 
+               plot_spot=T, plot_cell=F, spot_cols=spot_cols, fill_spot=T  )
 ```
-```{r}
-#>              Barcode Cluster
-#> 1 AAATCGTGTACCACAA-1       3
-#> 2 AAATTAACGGGTAGCT-1       2
-#> 3 AATTAAAGGTCGGCGT-1       1
-#> 4 AATTAGCGCTGCAGCG-1       4
-#> 5 AATTCTAGAGTTAGGC-1       1
-#> 6 ACATCGATCGTTTACC-1       3
+```{r}              
+#>                Barcode Cluster
+#> 11  ACTGTCCAGGATTATA-1       2
+#> 147 TTGCTGATCATGTTCG-1       1
+#> 37  CACTAAAGTTGCCTAT-1       2
+#> 105 GTGCTCAAGTACTGTC-1       2
+#> 46  CCATGCCTGTTTAGTA-1       2
+#> 133 TCTAGTTATCAGAAGA-1       2
 ```
 
 
@@ -293,23 +300,22 @@ Signature = t(apply(ST_expr3, 2, function(x) tapply(x,cluster[,2],mean) ))
 
 #### run STIE using "Signature" as initial value and iteratively refine "Signature" 
 #### by setting both "known_signature=FALSE" and "known_cell_types=FALSE"
-result = STIE(ST_expr, Signature, cells_on_spot, features, lambda=0, steps=30, 
+result_cluster = STIE(ST_expr, Signature, cells_on_spot, features, lambda=0, steps=30, 
               known_signature=FALSE, known_cell_types=FALSE)
 ```
 
 
 ```{r}
 #### the STIE-obtained cell types
-cell_types = result$cell_types
+cell_types = result_cluster$cell_types
 
 #### subset the cell contour 
 contour2 = cell_contour[ match(names(cell_types), names(cell_contour)) ]
 
 #### plot the single cells along with their cell types onto the image
-colors = c("orange", "green", "black", "magenta", "blue", "cyan")
 plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200, 
                x_scale=0.2, spot_coordinates=spot_coordinates, 
-               contour=contour2, cell_types=cell_types, color_use=colors, 
+               contour=contour2, cell_types=cell_types, color_use=colors2, 
                plot_spot=F, plot_cell=T)
 ```
 
@@ -326,7 +332,7 @@ We first calculate the distance between cells. Here, we use 3nm as a cutoff of c
 ref_1nm = spot_radius*2/55
 
 #### calculate cell-cell distance
-cell_dist = calculate_cell_dist(cells_on_spot = result$cells_on_spot, 
+cell_dist = calculate_cell_dist(cells_on_spot = result_deconv$cells_on_spot, 
                                 dist_type="boundary", 
                                 dist_cutoff=3*ref_1nm,
                                 axis="Major" )
@@ -338,7 +344,7 @@ We adapt the cellchat to fit the spatial transcriptomics data to determine the s
 
 ```{r}
 #### run cellchat on the resolved single-cell level spatial transcriptome data
-cellchat <- get_STcellchat(STIE_result=result, ST_expr, database="mouse", db_category=NULL, max_reps=NULL )
+cellchat <- get_STcellchat(STIE_result=result_deconv, ST_expr, database="mouse", db_category=NULL, max_reps=NULL )
 
 #### show the top sending and receiving pathways, through which the cell types communicate
 ht1 <- netAnalysis_signalingRole_heatmap(cellchat, color.use=colors, pattern = "outgoing")
