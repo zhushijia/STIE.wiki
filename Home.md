@@ -29,6 +29,8 @@ library("quadprog")
 
 #### for spatially resolved cell-cell interaction
 library(CellChat)
+library(NMF)
+library(ggalluvial)
 ```
 
 > [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
@@ -307,12 +309,12 @@ plot_sub_image(im=im, w=6000, h=5000, xoff=8000, yoff=10500,
 
 ```{r}
 #### take the cluster average gene expression as the initial value of the cluster signature
-ST_expr3 = ST_expr[ match(as.character(cluster[,1]),rownames(ST_expr)), ]
-Signature = t(apply(ST_expr3, 2, function(x) tapply(x,cluster[,2],mean) ))
+ST_expr_ini = ST_expr[ match(as.character(cluster[,1]),rownames(ST_expr)), ]
+Signature_ini = t(apply(ST_expr_ini, 2, function(x) tapply(x,cluster[,2],mean) ))
 
-#### run STIE using "Signature" as initial value and iteratively refine "Signature" 
+#### run STIE using "Signature_ini" as initial value and iteratively refine "Signature" 
 #### by setting both "known_signature=FALSE" and "known_cell_types=FALSE"
-result_cluster = STIE(ST_expr, Signature, cells_on_spot, features, lambda=0, steps=30, 
+result_cluster = STIE(ST_expr, Signature_ini, cells_on_spot, features, lambda=0, steps=30, 
               known_signature=FALSE, known_cell_types=FALSE)
 ```
 
@@ -344,7 +346,8 @@ We first calculate the distance between cells. Here, we use 3nm as a cutoff of c
 ref_1nm = spot_radius*2/55
 
 #### calculate cell-cell distance
-cell_dist = calculate_cell_dist(cells_on_spot = result_deconv$cells_on_spot, 
+STIE_result = result_deconv
+cell_dist = calculate_cell_dist(cells_on_spot = STIE_result$cells_on_spot, 
                                 dist_type="boundary", 
                                 dist_cutoff=3*ref_1nm,
                                 axis="Major" )
@@ -355,6 +358,8 @@ cell_dist$d_nm = cell_dist$d/ref_1nm
 We adapt the cellchat to fit the spatial transcriptomics data to determine the spatially resolved cell type interaction. Here, we set `database="mouse"`, to specify both mouse STRINGdb protein-protein interaction database and mouse CellChat ligand-receptor database.
 
 ```{r}
+library(CellChat)
+
 #### run cellchat on the resolved single-cell level spatial transcriptome data
 cellchat <- get_STcellchat(STIE_result=result_deconv, ST_expr, database="mouse", db_category=NULL, max_reps=NULL )
 
@@ -377,6 +382,8 @@ netVisual_STcellchat(cellchat, cell_dist, STIE_result$cell_types, color_use=colo
 To simplify the interpretation of complex intercellular interactions, we used non-negative matrix factorization (NMF) implemented by CellChat to identify the global interaction patterns beyond only exploring individual pathways. Both Cophenetic and Silhouette metrics begin to drop suddenly when the number of sending and receiving patterns are 5, suggesting the suitable number of patterns .
 
 ```{r}
+library(NMF)
+library(ggalluvial)
 ## plot Cophenetic and Silhouette metrics to select the suitable number of patterns
 selectK(cellchat, pattern = "outgoing")
 selectK(cellchat, pattern = "incoming")
@@ -390,7 +397,7 @@ The heatmap of contribution of pathways (up) and cell types (bottom) to the patt
 ```{r}
 ## The sending patterns at k=5
 plot.new()
-cellchat <- identifyCommunicationPatterns(cellchat, pattern = "outgoing", k = nPatterns_out, color.use=colors)
+cellchat <- identifyCommunicationPatterns(cellchat, pattern = "outgoing", k = 5, color.use=colors)
 ```
 
 ![4](https://user-images.githubusercontent.com/5418417/168784506-a2be2183-aeef-46c2-beca-9580f4871b19.jpg)
@@ -398,7 +405,7 @@ cellchat <- identifyCommunicationPatterns(cellchat, pattern = "outgoing", k = nP
 ```{r}
 ## The receiving patterns at k=5
 plot.new()
-cellchat <- identifyCommunicationPatterns(cellchat, pattern = "incoming", k = nPatterns_in, color.use=colors)
+cellchat <- identifyCommunicationPatterns(cellchat, pattern = "incoming", k = 5, color.use=colors)
 ```
 
 ![5](https://user-images.githubusercontent.com/5418417/168784513-66b62855-eeca-40ea-a025-0169d33bd46c.jpg)
@@ -410,7 +417,7 @@ We plot the global sending and receiving patterns. Of note,
 ## to the cell type, CA1, CA2, CA3, DG and Glia, respectively
 for(i in 1:c(4,1,3,5,2))
 {
-    plot_STcellchat(cellchat, cell_dist, 
+    plot_STcellchat(cellchat, cell_dist, w=5400, h=4100, xoff=8200, yoff=11200, 
                     im, x_scale=0.1, plot_object=paste0("Pattern ",i), 
                     direction="outgoing", color_use=colors )
 }
@@ -419,7 +426,7 @@ for(i in 1:c(4,1,3,5,2))
 ## to the cell type, CA1, CA2, CA3, DG and Glia, respectively
 for(i in 1:c(4,3,2,1,5))
 {
-    plot_STcellchat(cellchat, cell_dist, 
+    plot_STcellchat(cellchat, cell_dist, w=5400, h=4100, xoff=8200, yoff=11200, 
                     im, x_scale=0.1, plot_object=paste0("Pattern ",i), 
                     direction="incoming", color_use=colors )
 }
@@ -436,6 +443,7 @@ pathway.show <- c("NRXN", "CNTN", "PSAP")
 for(i in 1:length(pathway.show))
 {
     plot_STcellchat(cellchat, cell_dist, 
+                    w=5400, h=4100, xoff=8200, yoff=11200, 
                     im, x_scale=0.1,
                     plot_object=pathway.show[i], 
                     direction="outgoing", color_use=colors)
@@ -444,6 +452,7 @@ for(i in 1:length(pathway.show))
 for(i in 1:length(pathway.show))
 {    
     plot_STcellchat(cellchat, cell_dist, 
+                    w=5400, h=4100, xoff=8200, yoff=11200, 
                     im, x_scale=0.1,
                     plot_object=pathway.show[i], 
                     direction="outgoing", color_use=colors)
