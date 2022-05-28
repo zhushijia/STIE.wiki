@@ -17,7 +17,18 @@ The 10X Visium spot-based spatial transcriptome profiling, due to its higher thr
 ## 1. Load STIE dependent tools and R packages
 
 ```{r}
+#### for manipulating images
+library(magick)
+library(EBImage)
 
+#### for manipulating ST gene expression 
+library(Seurat)
+
+#### for the quadratic programming 
+library("quadprog")
+
+#### for spatially resolved cell-cell interaction
+library(CellChat)
 ```
 
 > [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
