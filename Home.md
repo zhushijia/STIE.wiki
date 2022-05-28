@@ -274,7 +274,8 @@ lapply( fs, function(f) {
     vioplot(cells_on_spot[,f]~result_deconv$cell_types, col=colors, main=f, xlab=f, rectCol="darkgrey", las=3)
 })
 ```
-![morphology_features](https://user-images.githubusercontent.com/5418417/168573333-66015147-5467-452e-a1cb-79b573110fca.jpg)
+![wiki_figure2](https://user-images.githubusercontent.com/5418417/170846157-38d8b2a0-f5a1-488d-9b86-403914771522.jpg)
+
 
 > [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
 
@@ -305,6 +306,7 @@ plot_sub_image(im=im, w=6000, h=5000, xoff=8000, yoff=10500,
 #> 46  CCATGCCTGTTTAGTA-1       2
 #> 133 TCTAGTTATCAGAAGA-1       2
 ```
+![wiki_figure3_1](https://user-images.githubusercontent.com/5418417/170846222-152bd2a6-dc8b-4291-9f4a-d89f8d74117d.jpg)
 
 
 ```{r}
@@ -332,6 +334,7 @@ plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200,
                contour=contour2, cell_types=cell_types, color_use=colors2, 
                plot_spot=F, plot_cell=T)
 ```
+![wiki_figure3_2](https://user-images.githubusercontent.com/5418417/170846226-2de9d4c6-505c-4411-8648-d6d5aea601b5.jpg)
 
 
 > [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
