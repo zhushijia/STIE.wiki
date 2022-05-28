@@ -128,7 +128,8 @@ matrix_path <- "outs/filtered_feature_bc_matrix.h5"
 
 spot_coordinates <- read.csv(file = spotfile, header = FALSE,
                              col.names=c("barcode","tissue","row","col","imagerow","imagecol"))
-spot_coordinates <- data.frame(spot_coordinates, pixel_x=spot_coordinates$imagerow, pixel_y=spot_coordinates$imagecol)
+#### switch X and Y coordinates to match the direction of the image
+spot_coordinates <- data.frame(spot_coordinates, pixel_x=spot_coordinates$imagecol, pixel_y=spot_coordinates$imagerow)
 
 ST_expr <- as.data.frame(t(as.matrix(Read10X_h5(matrix_path))))
 
