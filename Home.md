@@ -295,7 +295,7 @@ head(cluster)
 #### plot the Kmeans clustering on the spot
 colors2 = c("orange", "green", "black", "magenta", "blue")
 spot_cols = colors2[ cluster$Cluster ]
-plot_sub_image(im=im, w=6000, h=5000, xoff=8000, yoff=10500, 
+plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200, 
                x_scale=0.1, spot_coordinates=spot_coordinates, 
                plot_spot=T, plot_cell=F, spot_cols=spot_cols, fill_spot=T  )
 ```
