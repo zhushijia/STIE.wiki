@@ -53,7 +53,7 @@ STIE takes the follows as input:
 
 ***
 
-**Before running cell segmentation and spatial transcriptome data preprocessing, if users only want to test the code but have not installed imageJ or spaceranger yet, we have provided the testing data, and users can directly jump to [section of deconvolution](https://github.com/zhushijia/STIE/wiki#4-single-cell-level-deconvolution-in-spatial-transcriptomics).**
+**Before running cell segmentation and spatial transcriptome data preprocessing, if users only want to test the code but have not installed imageJ or spaceranger yet, we have provided the testing data, and users can directly jump to [Section of deconvolution](https://github.com/zhushijia/STIE/wiki#4-single-cell-level-deconvolution-in-spatial-transcriptomics).**
 
 
 ## 3. Nucleus segmentation based on H&E image
