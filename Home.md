@@ -119,6 +119,8 @@ The raw data 10X Visium FFPE is preprocessed using [spaceranger (>=1.3.0)](https
 STIE.dir = system.file(package = "STIE")
 nn = load( paste0(STIE.dir,"/data/MouseBrainHippocampus_10xVisiumFFPE.RData") )
 nn
+#>  nn
+#>  [1] "ST_expr"          "spot_coordinates" "cell_contour"     "morphology_fts"   "Signature"        "Kmeans"
 ```
 
 Alternatively, users can load the data from the spaceranger output using the following code:
