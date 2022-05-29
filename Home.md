@@ -17,6 +17,8 @@ The 10X Visium spot-based spatial transcriptome profiling, due to its higher thr
 ## 1. Load STIE dependent tools and R packages
 
 ```{r}
+library(STIE)
+
 #### for manipulating images
 library(magick)
 library(EBImage)
