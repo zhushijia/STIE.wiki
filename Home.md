@@ -6,8 +6,8 @@
 1. [Nucleus segmentation based on H&E image](https://github.com/zhushijia/STIE/wiki#3-nucleus-segmentation-based-on-he-image)
 * 1. [Installation of “Multi-Organ Nucleus Segmentation model”](https://github.com/zhushijia/STIE/wiki#31-installation-of-multi-organ-nucleus-segmentation-model)
 * 1. [Nucleus segmentation in STIE](https://github.com/zhushijia/STIE/wiki#32-nucleus-segmentation-in-stie)
-4. [Single-cell level deconvolution in Spatial transcriptomics](https://github.com/zhushijia/STIE/wiki#4-spatial-transcriptome-deconvolution-at-single-cell-level)
-1. [Single-cell level clustering in Spatial transcriptomics](https://github.com/zhushijia/STIE/wiki#5-spatial-transcriptome-clustering-at-single-cell-level)
+4. [Single-cell level deconvolution in Spatial transcriptomics](https://github.com/zhushijia/STIE/wiki#4-single-cell-level-deconvolution-in-spatial-transcriptomics)
+1. [Single-cell level clustering in Spatial transcriptomics](https://github.com/zhushijia/STIE/wiki#5-single-cell-level-clustering-in-spatial-transcriptomics)
 1. [Spatially resolved cell-cell interaction](https://github.com/zhushijia/STIE/wiki#6-spatially-resolved-cell-cell-interaction)
 
 ## Description
@@ -53,7 +53,7 @@ STIE takes the follows as input:
 
 ***
 
-**Before running cell segmentation and spatial transcriptome data preprocessing, if users only want to test the code but have not installed imageJ or spaceranger yet, we have provided the testing data, and users can directly jump to [section of deconvolution](https://github.com/zhushijia/STIE/wiki#4-spatial-transcriptome-deconvolution-at-single-cell-level).**
+**Before running cell segmentation and spatial transcriptome data preprocessing, if users only want to test the code but have not installed imageJ or spaceranger yet, we have provided the testing data, and users can directly jump to [section of deconvolution](https://github.com/zhushijia/STIE/wiki#4-single-cell-level-deconvolution-in-spatial-transcriptomics).**
 
 
 ## 3. Nucleus segmentation based on H&E image
