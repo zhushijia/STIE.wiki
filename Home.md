@@ -306,7 +306,7 @@ plot_sub_image(im=im, w=6000, h=5000, xoff=8000, yoff=10500,
 #> 46  CCATGCCTGTTTAGTA-1       2
 #> 133 TCTAGTTATCAGAAGA-1       2
 ```
-![wiki_figure3_1](https://user-images.githubusercontent.com/5418417/170846222-152bd2a6-dc8b-4291-9f4a-d89f8d74117d.jpg)
+![wiki_figure3_1](https://user-images.githubusercontent.com/5418417/170846597-2fbef053-f0e7-4bdd-a215-db708357752b.jpg)
 
 
 ```{r}
@@ -334,7 +334,7 @@ plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200,
                contour=contour2, cell_types=cell_types, color_use=colors2, 
                plot_spot=F, plot_cell=T)
 ```
-![wiki_figure3_2](https://user-images.githubusercontent.com/5418417/170846226-2de9d4c6-505c-4411-8648-d6d5aea601b5.jpg)
+![wiki_figure3_2](https://user-images.githubusercontent.com/5418417/170846598-77dd5156-cd84-4a7b-87a1-1984520fafb8.jpg)
 
 
 > [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
