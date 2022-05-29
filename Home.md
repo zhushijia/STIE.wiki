@@ -291,15 +291,6 @@ In the following example, we take the spot level Kmeans cluster at k=5 as initia
 cluster = Kmeans[[5]]
 cluster = cluster[ match( as.character(spot_coordinates$barcode), as.character(cluster$Barcode)), ]
 head(cluster)
-
-#### plot the Kmeans clustering on the spot
-colors2 = c("orange", "green", "black", "magenta", "blue")
-spot_cols = colors2[ cluster$Cluster ]
-plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200, 
-               x_scale=0.1, spot_coordinates=spot_coordinates, 
-               plot_spot=T, plot_cell=F, spot_cols=spot_cols, fill_spot=T  )
-```
-```{r}              
 #>                Barcode Cluster
 #> 11  ACTGTCCAGGATTATA-1       2
 #> 147 TTGCTGATCATGTTCG-1       1
@@ -307,6 +298,14 @@ plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200,
 #> 105 GTGCTCAAGTACTGTC-1       2
 #> 46  CCATGCCTGTTTAGTA-1       2
 #> 133 TCTAGTTATCAGAAGA-1       2
+```
+```{r}              
+#### plot the Kmeans clustering on the spot
+colors2 = c("orange", "green", "black", "magenta", "blue")
+spot_cols = colors2[ cluster$Cluster ]
+plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200, 
+               x_scale=0.1, spot_coordinates=spot_coordinates, 
+               plot_spot=T, plot_cell=F, spot_cols=spot_cols, fill_spot=T  )
 ```
 ![wiki_figure3_1](https://user-images.githubusercontent.com/5418417/170846597-2fbef053-f0e7-4bdd-a215-db708357752b.jpg)
 
