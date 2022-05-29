@@ -37,15 +37,15 @@ library(ggalluvial)
 
 > [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
 
-## 2. STIE parameters
+## 2. STIE input
 
 STIE has two hyperparameters, 𝝺 and 𝝲, representing the shrinkage penalty for nuclear morphology, and the area surrounding the center of the spot, respectively. 
 1. `𝝺` this parameter penalizes the difference between gene expression- and nuclear morphology-predicted cell type proportion, and accordingly, STIE chooses  to tweak the weights of contribution between gene expression and cellular morphology to the final model fitting. 
 1. `𝝲` by modulating this parameter, STIE aims to find the group of cells, which are covered by the spot and can best fit the gene expression of the spot.
 
-STIE takes the followings as input:  
-* `nuclear morphology` the nuclear morphological features of nuclei
+STIE takes the follows as input:  
 * `nuclear coordinates` the spatial coordinates of nuclei
+* `nuclear morphology` the nuclear morphological features of nuclei
 * `spot-level gene expression` the gene expression on spots
 * `cell-type transcriptomic signature` the cell-type signature derived from scRNA-seq data
 
