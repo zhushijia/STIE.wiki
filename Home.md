@@ -2,7 +2,7 @@
 
 ## Contents
 1. [STIE dependent packages](https://github.com/zhushijia/STIE/wiki#1-load-stie-dependent-tools-and-r-packages)
-1. [STIE parameters](https://github.com/zhushijia/STIE/wiki#2-stie-parameters)
+1. [STIE input](https://github.com/zhushijia/STIE/wiki#2-stie-input)
 1. [Nucleus segmentation based on H&E image](https://github.com/zhushijia/STIE/wiki#3-nucleus-segmentation-based-on-he-image)
 * 1. [Installation of “Multi-Organ Nucleus Segmentation model”](https://github.com/zhushijia/STIE/wiki#31-installation-of-multi-organ-nucleus-segmentation-model)
 * 1. [Nucleus segmentation in STIE](https://github.com/zhushijia/STIE/wiki#32-nucleus-segmentation-in-stie)
