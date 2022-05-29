@@ -226,7 +226,7 @@ cell_types = result_deconv$cell_types
 contour = cell_contour[ match(names(cell_types), names(cell_contour)) ]
 
 #### plot the single cells along with their cell types onto the image
-colors = c("magenta", "blue", "green", "black", "orange", "cyan")
+colors = c("magenta", "blue", "green", "black", "orange")
 plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200, 
                x_scale=0.2, spot_coordinates=spot_coordinates, 
                plot_spot=T, plot_cell=F)
