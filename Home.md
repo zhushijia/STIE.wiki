@@ -1,4 +1,4 @@
-# STIE: Single cell level deconvolution, convolution and clustering by aligning spatial transcriptome to the nuclear morphology
+# STIE: Single-cell level deconvolution, convolution and clustering in spatial transcriptomics by aligning spatial transcriptome to the nuclear morphology
 
 ## Contents
 1. [STIE dependent packages](https://github.com/zhushijia/STIE/wiki#1-load-stie-dependent-tools-and-r-packages)
