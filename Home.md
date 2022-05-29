@@ -365,7 +365,7 @@ We adapt the cellchat to fit the spatial transcriptomics data to determine the s
 library(CellChat)
 
 #### run cellchat on the resolved single-cell level spatial transcriptome data
-cellchat <- get_STcellchat(STIE_result=result_deconv, ST_expr, database="mouse", db_category=NULL, max_reps=NULL )
+cellchat <- get_STcellchat(STIE_result, ST_expr, database="mouse", db_category=NULL, max_reps=NULL )
 
 #### show the top sending and receiving pathways, through which the cell types communicate
 ht1 <- netAnalysis_signalingRole_heatmap(cellchat, color.use=colors, pattern = "outgoing")
