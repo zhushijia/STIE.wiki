@@ -6,8 +6,8 @@
 1. [Nucleus segmentation based on H&E image](https://github.com/zhushijia/STIE/wiki#3-nucleus-segmentation-based-on-he-image)
 * 1. [Installation of “Multi-Organ Nucleus Segmentation model”](https://github.com/zhushijia/STIE/wiki#31-installation-of-multi-organ-nucleus-segmentation-model)
 * 1. [Nucleus segmentation in STIE](https://github.com/zhushijia/STIE/wiki#32-nucleus-segmentation-in-stie)
-4. [Spatial transcriptome deconvolution at single-cell level](https://github.com/zhushijia/STIE/wiki#4-spatial-transcriptome-deconvolution-at-single-cell-level)
-1. [Spatial transcriptome clustering at single-cell level](https://github.com/zhushijia/STIE/wiki#5-spatial-transcriptome-clustering-at-single-cell-level)
+4. [Single-cell level deconvolution in Spatial transcriptomics](https://github.com/zhushijia/STIE/wiki#4-spatial-transcriptome-deconvolution-at-single-cell-level)
+1. [Single-cell level clustering in Spatial transcriptomics](https://github.com/zhushijia/STIE/wiki#5-spatial-transcriptome-clustering-at-single-cell-level)
 1. [Spatially resolved cell-cell interaction](https://github.com/zhushijia/STIE/wiki#6-spatially-resolved-cell-cell-interaction)
 
 ## Description
@@ -111,7 +111,7 @@ save(cell_info, file=paste0(feature_dir,"/cell_info.RData"))
 ```
 > [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
 
-## 4. Spatial transcriptome deconvolution at single-cell level
+## 4. Single-cell level deconvolution in spatial transcriptomics
 We take the mouse brain hippocampus as an example. The 10X spatial transcriptome FFPE data is downloaded from the [10x Genomics public dataset](https://www.10xgenomics.com/resources/datasets/adult-mouse-brain-ffpe-1-standard-1-3-0). 
 The raw data 10X Visium FFPE is preprocessed using [spaceranger (>=1.3.0)](https://support.10xgenomics.com/spatial-gene-expression/software/pipelines/latest/using/count). The preprocessed data will be generated in the count/sample/outs directory. We used the following code to load the spot gene expression and spot coordinates. 
 
@@ -283,7 +283,7 @@ lapply( fs, function(f) {
 
 > [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
 
-## 5. Spatial transcriptome clustering at single-cell level
+## 5. Single-cell level clustering in spatial transcriptomics
 Given no cell type transcriptomic signature, STIE can perform cell type clustering at the single-cell level, and meanwhile, estimate the gene expression signature for clusters. 
 The initial values of clusters are first given using the spot level clustering, e.g., K-means and Louvain clustering, the cells within the spot are assigned the same initial cluster, and the initial value of cluster signature was set to be the average gene expression of spots belonging to the cluster. In each iteration, the cluster signature was re-estimated in the M-step, and the cluster of each single cell was re-assigned in the E-step. 
 In the following example, we take the spot level Kmeans cluster at k=5 as initial value, and run STIE with by setting `known_signature` and `known_cell_types` as `FALSE`.
