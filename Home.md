@@ -381,8 +381,8 @@ ht1[1:30,] + ht2[1:30,]
 ## and spatially resolved cell-cell interaction weights/strength
 netVisual_STcellchat(cellchat, cell_dist, STIE_result$cell_types, color_use=colors)
 ```
+![3](https://user-images.githubusercontent.com/5418417/170847285-b0b50e68-e77c-4c44-be75-fb63e1640231.jpg)
 
-![3](https://user-images.githubusercontent.com/5418417/168784497-b005596f-efc5-447b-96e7-4762f752110a.jpg)
 
 To simplify the interpretation of complex intercellular interactions, we used non-negative matrix factorization (NMF) implemented by CellChat to identify the global interaction patterns beyond only exploring individual pathways. Both Cophenetic and Silhouette metrics begin to drop suddenly when the number of sending and receiving patterns are 5, suggesting the suitable number of patterns .
 
