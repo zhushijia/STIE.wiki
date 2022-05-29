@@ -198,7 +198,7 @@ names(result_deconv)
 #> [6] "PME_uni_cell"   "cell_types"     "uni_cell_types" "Signature"      "cells_on_spot" 
 ```
 
-Users can use the 'plot_sub_image()' function to overlay the single cells along with their cell types onto the image (downloaded from [10x Genomic public dataset](https://www.10xgenomics.com/resources/datasets/adult-mouse-brain-ffpe-1-standard-1-3-0)). Some of the useful visualization parameters are listed as following: 
+Users can use the `plot_sub_image()` function to overlay the single cells along with their cell types onto the image (downloaded from [10x Genomic public dataset](https://www.10xgenomics.com/resources/datasets/adult-mouse-brain-ffpe-1-standard-1-3-0)). Some of the useful visualization parameters are listed as following: 
 
 * `x_scale` a numeric value from 0 to 1, representing the scaling factor for resizing image
 * `w` a numeric value representing the width for image cropping
