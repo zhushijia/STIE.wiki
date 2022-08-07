@@ -40,7 +40,7 @@ library(ggalluvial)
 ## 2. STIE input
 
 STIE has two hyperparameters, 𝝺 and 𝝲, representing the shrinkage penalty for nuclear morphology, and the area surrounding the center of the spot, respectively. 
-1. `𝝺` this parameter penalizes the difference between gene expression- and nuclear morphology-predicted cell type proportion, and accordingly, STIE chooses  to tweak the weights of contribution between gene expression and cellular morphology to the final model fitting. 
+1. `𝝺` this parameter penalizes the difference between gene expression- and nuclear morphology-predicted cell type proportion, and accordingly, STIE chooses 𝝺 to tweak the contribution of gene expression and cellular morphology to the final model fitting. 
 1. `𝝲` by modulating this parameter, STIE aims to find the group of cells, which are covered by the spot and can best fit the gene expression of the spot.
 
 STIE takes the follows as input:  
