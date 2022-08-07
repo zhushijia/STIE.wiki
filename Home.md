@@ -40,8 +40,8 @@ library(ggalluvial)
 ## 2. STIE input
 
 STIE has two hyperparameters, 𝝺 and 𝝲, representing the shrinkage penalty for nuclear morphology, and the area surrounding the center of the spot, respectively. 
-1. `𝝺` this parameter penalizes the difference between gene expression- and nuclear morphology-predicted cell type proportion, and accordingly, STIE chooses 𝝺 to tweak the contribution of gene expression and cellular morphology to the final model fitting. 
-1. `𝝲` by modulating this parameter, STIE aims to find the group of cells, which are covered by the spot and can best fit the gene expression of the spot.
+1. `𝝺` this parameter penalizes the difference between gene expression- and nuclear morphology-predicted cell type proportion. STIE chooses 𝝺 to tweak the contribution of gene expression and cellular morphology to the final model fitting. 
+1. `𝝲` by modulating this parameter, STIE aims to find the group of cells which are covered by the spot and can best fit the gene expression of the spot.
 
 STIE takes the follows as input:  
 * `nuclear coordinates` the spatial coordinates of nuclei
@@ -57,9 +57,9 @@ STIE takes the follows as input:
 
 
 ## 3. Nucleus segmentation based on H&E image
-STIE takes as input (but not limited to) the nucleus segmentation implemented in the DeepImageJ, called “Multi-Organ Nucleus Segmentation model”. It is proposed by “Multi-Organ Nucleus Segmentation Challenge”, to train the generalized nucleus segmentation model in H&E stained tissue images. Following up, the nucleus location along with the nucleus morphological features were extracted for every single nucleus. 
+STIE takes as input (but is not limited to) the nucleus segmentation implemented in the DeepImageJ, called “Multi-Organ Nucleus Segmentation model.” It is proposed by “Multi-Organ Nucleus Segmentation Challenge”, to train the generalized nucleus segmentation model in H&E stained tissue images. Following up, the nucleus location along with the nucleus morphological features were extracted for every single nucleus. 
 
-### 3.1 Installation of “Multi-Organ Nucleus Segmentation model”
+### 3.1 Installation of “Multi-Organ Nucleus Segmentation model.”
 Please follow the following steps to install
 1. download and install [imageJ](https://imagej.nih.gov/ij/download.html)
 1. install imageJ plugin [deepImageJ](https://deepimagej.github.io/deepimagej/download.html)
@@ -68,9 +68,9 @@ Please follow the following steps to install
 
 ### 3.2 Nucleus segmentation in STIE
 
-To reduce memory consumption, we run `split_image()` function to split the large H&E images into small images of 3000x3000 pixels. To avoid that cells are split on the image boundary, each split image has four 100-pixel margins overlapping with its adjacent ones. The overlapped cells are checked from the four 100-pixel margins based on their location distance and cell diameter. The larger cell among overlapped cells was kept for the following analysis. 
-Following-up, the deepImageJ “Multi-Organ Nucleus Segmentation model” is run for each split image. The cell location and morphology features were extracted for every single cell using ImageJ ROI Manager. The imageJ macro was incorporated into `run_imageJ_plugin()` function to perform the nucleus segmentation. 
-The installation location of `ImageJ/Fiji.app/ImageJ-linux64` in above steps will be used in the `run_imageJ_plugin()` function to run the imageJ macro. Moreover, user should specify a folder `feature_dir` to save the intermediate results. 
+To reduce memory consumption, we run the `split_image()` function to split the large H&E images into small images of 3000x3000 pixels. To avoid that cells are split on the image boundary, each split image has four 100-pixel margins overlapping with its adjacent ones. The overlapped cells are checked from the four 100-pixel margins based on their location distance and cell diameter. The larger cell among overlapped cells was kept for the following analysis. 
+Following up, the deepImageJ “Multi-Organ Nucleus Segmentation model” is run for each split image. The cell location and morphology features were extracted for every single cell using ImageJ ROI Manager. The imageJ macro was incorporated into `run_imageJ_plugin()` function to perform the nucleus segmentation. 
+The installation location of `ImageJ/Fiji.app/ImageJ-linux64` in above steps will be used in the `run_imageJ_plugin()` function to run the imageJ macro. Moreover, the user should specify a folder `feature_dir` to save the intermediate results. 
 
 ```{r}
 library(magick)
@@ -92,7 +92,7 @@ run_imageJ_plugin(
         pattern="jpg$" )
 ```
 
-After running the above codes, the segmentation results will be generated for each split image, including morphological values and masking image.
+After running the above codes, the segmentation results will be generated for each split image, including morphological values and masking images.
 
 ![split_image](https://user-images.githubusercontent.com/5418417/169028287-8543a548-a332-4850-be6f-f7deceb2bceb.jpg)
 
