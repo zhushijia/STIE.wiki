@@ -7,22 +7,50 @@
 
 <img width="690" alt="Screen Shot 2023-02-14 at 2 04 58 PM" src="https://user-images.githubusercontent.com/5418417/218849516-a596e475-84fd-449d-814e-d619736436d9.png">
 
+https://imagej.net/software/fiji/
+
 Currently, we only tested it in Linux, so, let us go through the corresponding installments in Linux.
  
 ```{r}
 # download the zip file, unzip, and go to the ImageJ directory
-wget --no-check-certificate  https://wsr.imagej.net/distros/linux/ij153-linux64-java8.zip
-unzip ij153-linux64-java8.zip
-cd ImageJ
+wget --no-check-certificate https://downloads.imagej.net/fiji/latest/fiji-linux64.zip
+unzip fiji-linux64.zip
 
 # run ImageJ
-./ImageJ
+.ImageJ/ImageJ
 ```
 
 <img width="840" alt="Screen Shot 2023-02-14 at 2 06 43 PM" src="https://user-images.githubusercontent.com/5418417/218850079-c80bdd1e-dc41-4f67-901f-4b2e77a33652.png">
 
 
 * 1. [Nucleus segmentation in STIE](https://github.com/zhushijia/STIE/wiki#32-nucleus-segmentation-in-stie)
+
+
+
+```{r}
+# download the zip file, unzip, and go to the ImageJ directory
+wget --no-check-certificate https://github.com/deepimagej/deepimagej-plugin/releases/download/2.1.15/DeepImageJ_-2.1.15.jar
+wget --no-check-certificate https://github.com/deepimagej/deepimagej-plugin/releases/download/2.1.15/dependencies_2115.zip
+unzip dependencies_2115.zip
+
+mv DeepImageJ_-2.1.15.jar Fiji.app/plugins/.
+mv dependencies_2115/dependencies_2.1.15/* Fiji.app/jars/.
+
+# run ImageJ
+./ImageJ
+
+```
+
+
+
+
+
+
+
+
+
+
+
 
 ## 3. Nucleus segmentation based on H&E image
 STIE takes as input (but is not limited to) the nucleus segmentation implemented in the DeepImageJ, called “Multi-Organ Nucleus Segmentation model.” It is proposed by “Multi-Organ Nucleus Segmentation Challenge”, to train the generalized nucleus segmentation model in H&E stained tissue images. Following up, the nucleus location along with the nucleus morphological features were extracted for every single nucleus. 
