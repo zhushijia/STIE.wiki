@@ -3,6 +3,25 @@
 ## Contents
 1. [Nucleus segmentation based on H&E image](https://github.com/zhushijia/STIE/wiki#3-nucleus-segmentation-based-on-he-image)
 * 1. [Installation of “Multi-Organ Nucleus Segmentation model”](https://github.com/zhushijia/STIE/wiki#31-installation-of-multi-organ-nucleus-segmentation-model)
+
+
+<img width="690" alt="Screen Shot 2023-02-14 at 2 04 58 PM" src="https://user-images.githubusercontent.com/5418417/218849516-a596e475-84fd-449d-814e-d619736436d9.png">
+
+Currently, we only tested it in Linux, so, let us go through the corresponding installments in Linux.
+ 
+```{r}
+# download the zip file, unzip, and go to the ImageJ directory
+wget --no-check-certificate  https://wsr.imagej.net/distros/linux/ij153-linux64-java8.zip
+unzip ij153-linux64-java8.zip
+cd ImageJ
+
+# run ImageJ
+./ImageJ
+```
+
+<img width="840" alt="Screen Shot 2023-02-14 at 2 06 43 PM" src="https://user-images.githubusercontent.com/5418417/218850079-c80bdd1e-dc41-4f67-901f-4b2e77a33652.png">
+
+
 * 1. [Nucleus segmentation in STIE](https://github.com/zhushijia/STIE/wiki#32-nucleus-segmentation-in-stie)
 
 ## 3. Nucleus segmentation based on H&E image
