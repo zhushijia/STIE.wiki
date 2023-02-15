@@ -73,4 +73,10 @@ morphology_fts$pixel_y <- morphology_fts$Y
 ## and load it once the users rerun the STIE later on
 save(cell_info, file=paste0(feature_dir,"/cell_info.RData"))
 ```
+
+
+<img width="1903" alt="Screen Shot 2023-02-14 at 22 17 54" src="https://user-images.githubusercontent.com/5418417/218928916-a42ca302-5fde-4d0f-834b-c05db18b14f8.png">
+
+
+
 > [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
