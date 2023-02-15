@@ -58,6 +58,8 @@ run_imageJ_plugin(
 
 After running the above codes, the segmentation results will be generated for each split image, including morphological values and masking images.
 
+<img width="1903" alt="Screen Shot 2023-02-14 at 22 17 54" src="https://user-images.githubusercontent.com/5418417/218928916-a42ca302-5fde-4d0f-834b-c05db18b14f8.png">
+
 ![split_image](https://user-images.githubusercontent.com/5418417/169028287-8543a548-a332-4850-be6f-f7deceb2bceb.jpg)
 
 Next, we aggregate the results from the split images, and remove the redundancy from the overlapping margins. 
@@ -75,7 +77,7 @@ save(cell_info, file=paste0(feature_dir,"/cell_info.RData"))
 ```
 
 
-<img width="1903" alt="Screen Shot 2023-02-14 at 22 17 54" src="https://user-images.githubusercontent.com/5418417/218928916-a42ca302-5fde-4d0f-834b-c05db18b14f8.png">
+
 
 
 
