@@ -1,74 +1,42 @@
-# STIE: Single-cell level deconvolution, convolution and clustering in spatial transcriptomics by aligning spatial transcriptome to the nuclear morphology
-
-## Contents
-1. [Nucleus segmentation based on H&E image](https://github.com/zhushijia/STIE/wiki#3-nucleus-segmentation-based-on-he-image)
-* 1. [Installation of “Multi-Organ Nucleus Segmentation model”](https://github.com/zhushijia/STIE/wiki#31-installation-of-multi-organ-nucleus-segmentation-model)
-
-
-<img width="690" alt="Screen Shot 2023-02-14 at 2 04 58 PM" src="https://user-images.githubusercontent.com/5418417/218849516-a596e475-84fd-449d-814e-d619736436d9.png">
-
-https://imagej.net/software/fiji/
-
-Currently, we only tested it in Linux, so, let us go through the corresponding installments in Linux.
- 
-```{r}
-# download the zip file, unzip, and go to the ImageJ directory
-wget --no-check-certificate https://downloads.imagej.net/fiji/latest/fiji-linux64.zip
-unzip fiji-linux64.zip
-
-# run ImageJ
-.ImageJ/ImageJ
-```
-
-<img width="840" alt="Screen Shot 2023-02-14 at 2 06 43 PM" src="https://user-images.githubusercontent.com/5418417/218850079-c80bdd1e-dc41-4f67-901f-4b2e77a33652.png">
-
-
-* 1. [Nucleus segmentation in STIE](https://github.com/zhushijia/STIE/wiki#32-nucleus-segmentation-in-stie)
-
-
-
-```{r}
-# download the zip file, unzip, and go to the ImageJ directory
-wget --no-check-certificate https://github.com/deepimagej/deepimagej-plugin/releases/download/2.1.15/DeepImageJ_-2.1.15.jar
-wget --no-check-certificate https://github.com/deepimagej/deepimagej-plugin/releases/download/2.1.15/dependencies_2115.zip
-unzip dependencies_2115.zip
-
-mv DeepImageJ_-2.1.15.jar Fiji.app/plugins/.
-mv dependencies_2115/dependencies_2.1.15/* Fiji.app/jars/.
-
-# run ImageJ
-./ImageJ
-
-```
-
-
-
-
-
-
-
-
-
-
-
 
 ## 3. Nucleus segmentation based on H&E image
 STIE takes as input (but is not limited to) the nucleus segmentation implemented in the DeepImageJ, called “Multi-Organ Nucleus Segmentation model.” It is proposed by “Multi-Organ Nucleus Segmentation Challenge”, to train the generalized nucleus segmentation model in H&E stained tissue images. Following up, the nucleus location along with the nucleus morphological features were extracted for every single nucleus. 
 
-### 3.1 Installation of “Multi-Organ Nucleus Segmentation model.”
-Please follow the following steps to install
-1. download and install [imageJ](https://imagej.nih.gov/ij/download.html)
+### 3.1 Installation of “Multi-Organ Nucleus Segmentation model by DeepImageJ”
+
+With no need to install, users only need to download and unzip [Fiji_MultiOrgan](https:xxx) in one step. 
+Of note, such installment file only works for Linux. 
+
+The above file has included the following installments:
+1. download and install [Fiji](https://imagej.net/software/fiji/)
 1. install imageJ plugin [deepImageJ](https://deepimagej.github.io/deepimagej/download.html)
 1. install imageJ plugin [starDist](https://imagej.net/plugins/stardist), if not yet
 1. install ["Multi-Organ Nucleus Segmentation model"](https://bioimage.io/#/?type=all&tags=multi-organ) in deepImageJ
 
-### 3.2 Nucleus segmentation in STIE
-
-To reduce memory consumption, we run the `split_image()` function to split the large H&E images into small images of 3000x3000 pixels. To avoid that cells are split on the image boundary, each split image has four 100-pixel margins overlapping with its adjacent ones. The overlapped cells are checked from the four 100-pixel margins based on their location distance and cell diameter. The larger cell among overlapped cells was kept for the following analysis. 
-Following up, the deepImageJ “Multi-Organ Nucleus Segmentation model” is run for each split image. The cell location and morphology features were extracted for every single cell using ImageJ ROI Manager. The imageJ macro was incorporated into `run_imageJ_plugin()` function to perform the nucleus segmentation. 
-The installation location of `ImageJ/Fiji.app/ImageJ-linux64` in above steps will be used in the `run_imageJ_plugin()` function to run the imageJ macro. Moreover, the user should specify a folder `feature_dir` to save the intermediate results. 
+Thus, users can go to the folder of "Fiji_MultiOrgan", and run Fiji as test.
 
 ```{r}
+cd Fiji_MultiOrgan
+./ImageJ-linux64
+```
+<img width="1913" alt="Screen Shot 2023-02-14 at 21 47 31" src="https://user-images.githubusercontent.com/5418417/218924174-fa865162-e4db-45b7-9174-eb29cfd442ea.png">
+* Figure run imageJ/Fiji with DeepImageJ "Multi-Organ Nucleus Segmentation" model.
+
+Users may also want to tweak the memory and threads for ImageJ, in case that the memory is insufficient when processing large images.
+Select `Edit > Options > Memory&Threads...` from the menu bar.
+
+<img width="1908" alt="Screen Shot 2023-02-14 at 22 02 15" src="https://user-images.githubusercontent.com/5418417/218926281-dad747b6-b145-4e93-a661-beb652e947d8.png">
+* Figure imageJ/Fiji memory and threads setting.
+
+
+### 3.2 Nucleus segmentation in STIE
+
+To reduce memory consumption, STIE run the `split_image()` function to split the large H&E images into small images of 3000x3000 pixels. To avoid that cells are split on the image boundary, each split image has four 100-pixel margins overlapping with its adjacent ones. The overlapped cells are checked from the four 100-pixel margins based on their location distance and cell diameter. The larger cell among overlapped cells was kept for the following analysis. 
+Following up, the deepImageJ “Multi-Organ Nucleus Segmentation model” is run for each split image. The cell location and morphology features were extracted for every single cell using ImageJ ROI Manager. The imageJ macro was incorporated into `run_imageJ_plugin()` function to perform the nucleus segmentation. 
+The installation location of `Fiji_MultiOrgan/ImageJ-linux64` in above steps will be used in the `run_imageJ_plugin()` function to run the imageJ macro. Moreover, the user should specify a folder `feature_dir` to save the intermediate results. 
+
+```{r}
+library(STIE)
 library(magick)
 library(EBImage)
 
@@ -82,7 +50,7 @@ split_image(image=image_path, split_dir=feature_dir,
 #             w=3000, h=3000, margin=100, x_scale=1 )
 
 run_imageJ_plugin(
-        imageJ = "/archive/SCCC/Hoshida_lab/s184554/Code/github/ImageJ/Fiji.app/ImageJ-linux64",
+        imageJ = "/archive/SCCC/Hoshida_lab/s184554/Code/github/ImageJ/Fiji_MultiOran/ImageJ-linux64",
         plugin_macro = NULL,
         split_image_dir = feature_dir, 
         pattern="jpg$" )
