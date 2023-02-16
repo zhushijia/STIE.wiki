@@ -90,15 +90,7 @@ run_imageJ_plugin(
         plugin_macro = NULL,
         split_image_dir = feature_dir, 
         pattern="jpg$" )
-```
 
-After running the above codes, the segmentation results will be generated for each split image, including morphological values and masking images.
-
-![split_image](https://user-images.githubusercontent.com/5418417/169028287-8543a548-a332-4850-be6f-f7deceb2bceb.jpg)
-
-Next, we aggregate the results from the split images, and remove the redundancy from the overlapping margins. 
-
-```{r}
 cell_info <- merge_feature( feature_dir )
 morphology_fts <- cell_info$cell_feature
 cell_contour <- cell_info$cell_contour
