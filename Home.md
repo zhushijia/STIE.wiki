@@ -57,7 +57,7 @@ STIE takes the follows as input:
 
 
 ## 3. Nucleus segmentation based on H&E image
-STIE takes as input (but is not limited to) the nucleus segmentation implemented in the DeepImageJ, called “Multi-Organ Nucleus Segmentation model.” Please see [here]() for the installation.
+STIE takes as input (but is not limited to) the nucleus segmentation implemented in the DeepImageJ, called “Multi-Organ Nucleus Segmentation model.” Please see [here](https://github.com/zhushijia/STIE/wiki/Nucleus-segmentation) for the installation.
 
 The installation location of `ImageJ/Fiji.app/ImageJ-linux64` in above steps will be used in the `run_imageJ_plugin()` function to run the imageJ macro. Moreover, the user should specify a folder `feature_dir` to save the intermediate results. 
 
