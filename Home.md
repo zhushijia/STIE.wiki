@@ -460,3 +460,23 @@ for(i in 1:length(pathway.show))
 ![7](https://user-images.githubusercontent.com/5418417/168799451-2f7228df-f757-49c9-a9d5-62112855c5b2.jpg)
 > [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
 
+## 6 Grid search for nuclear morphological features and `𝝺` 
+
+To reduce memory consumption, we run the `split_image()` function to split the large H&E images into small images of 3000x3000 pixels. To avoid that cells are split on the image boundary, each split image has four 100-pixel margins overlapping with its adjacent ones. The overlapped cells are checked from the four 100-pixel margins based on their location distance and cell diameter. The larger cell among overlapped cells was kept for the following analysis. 
+Following up, the deepImageJ “Multi-Organ Nucleus Segmentation model” is run for each split image. The cell location and morphology features were extracted for every single cell using ImageJ ROI Manager. The imageJ macro was incorporated into `run_imageJ_plugin()` function to perform the nucleus segmentation. 
+The installation location of `ImageJ/Fiji.app/ImageJ-linux64` in above steps will be used in the `run_imageJ_plugin()` function to run the imageJ macro. Moreover, the user should specify a folder `feature_dir` to save the intermediate results. 
+
+```{r}
+library(magick)
+library(EBImage)
+
+## split image & run imageJ plugin
+split_image(image=image_path, split_dir=feature_dir, 
+            w=3000, h=3000, margin=100, x_scale=1 )
+
+```
+> [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
+
+
+
+
