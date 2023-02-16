@@ -4,11 +4,11 @@ STIE takes as input (but is not limited to) the nucleus segmentation implemented
 
 ### 3.1 Installation of “Multi-Organ Nucleus Segmentation model by DeepImageJ”
 
-With no need to install, users only need to download and unzip [Fiji_MultiOrgan](https:xxx) in one step. 
+With no need to install, users only need to download and unzip [Fiji_MultiOrgan](https://www.dropbox.com/s/6mmix9l9i2cskww/Fiji_MultiOrgan.zip?dl=0) in one step. 
 Of note, such installment file only works for Linux. 
 
 The above file has included the following installments:
-1. download and install [Fiji](https://imagej.net/software/fiji/)
+1. download and install [ImageJ/Fiji](https://imagej.net/software/fiji/)
 1. install imageJ plugin [deepImageJ](https://deepimagej.github.io/deepimagej/download.html)
 1. install imageJ plugin [starDist](https://imagej.net/plugins/stardist), if not yet
 1. install ["Multi-Organ Nucleus Segmentation model"](https://bioimage.io/#/?type=all&tags=multi-organ) in deepImageJ
