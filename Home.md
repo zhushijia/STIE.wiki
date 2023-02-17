@@ -7,6 +7,9 @@
 1. [Single-cell level deconvolution in Spatial transcriptomics](https://github.com/zhushijia/STIE/wiki#4-single-cell-level-deconvolution-in-spatial-transcriptomics)
 1. [Single-cell level clustering in Spatial transcriptomics](https://github.com/zhushijia/STIE/wiki#5-single-cell-level-clustering-in-spatial-transcriptomics)
 1. [Spatially resolved cell-cell interaction](https://github.com/zhushijia/STIE/wiki#6-spatially-resolved-cell-cell-interaction)
+1. [Morphological feature selection](https://xxxx)
+1. [Bona fide spot size](https://xxxx)
+
 
 ***
 
