@@ -454,32 +454,83 @@ for(i in 1:length(pathway.show))
 
 ## 6 Bona fide spot size `𝝲`
 
-The hyperparameter `𝝲` aims to model the actual area covered by the spot, which may differ from the reported spot size. The difference might result from the sample leaking from the spot area to the surroundings. We select `𝝲` as the area giving the best concordance between the prediction and true spatial gene expression, which is measured by the RMSE. We evaluated `𝝲` on the 10X Visium V2 Chemistry CytAssist mouse brain hippocampus spatial transcriptomics, and observed the similar patterns across all different λ, all of which reach the minimum around γ=2.5x. 
+The hyperparameter `𝝲` aims to model the actual area covered by the spot, which may differ from the reported spot size. The difference might result from the sample leaking from the spot area to the surroundings. We select `𝝲` as the area giving the best concordance between the prediction and true spatial gene expression, which is measured by the RMSE. We evaluated `𝝲` on the 10X Visium V2 Chemistry CytAssist mouse brain hippocampus spatial transcriptomics, and observed the similar patterns across all different `λ`, all of which reach the minimum around γ=2.5x reported spot size (55 μm in diameter). 
 
 ```{r}
-library(magick)
-library(EBImage)
+ratios = seq(0.5,5,0.5) # range of 𝝲
+lambdas = c(0,1e3,1e6)  # range of λ
 
-## split image & run imageJ plugin
-split_image(image=image_path, split_dir=feature_dir, 
-            w=3000, h=3000, margin=100, x_scale=1 )
+scores_las = list()
+for(i in 1:length(lambdas)) 
+{
+    results = list()
+    for(j in 1:length(ratios))
+    {
+        lai = lambdas[i]
+        spotj = ratios[j]*spot_radius
+        # based on the bona fide spot size, we recalculate the cells on each spot
+        cells_on_spotj <- get_cells_on_spot( cell_coordinates=morphology_fts, spot_coordinates=spot_coordinates, spot_radius=spotj)
+        # run STIE deconvolution based on the new cells_on_spot
+        results[[j]]  <- STIE(ST_expr, Signature, cells_on_spotj, features=c('shape'), 
+                              lambda=lai, steps=30, known_signature=TRUE, known_cell_types=FALSE )
+    }
+    # recalculate the scores for each result
+    scores_las[[i]] = lapply( results, function(x) get_summary(x, ST_expr) )
+    names(scores_las[[i]]) = names(results) = ratios
+}
+mses = lapply(scores_las, function(scores) lapply(scores, function(s) sqrt(s$mse) ))
+
+############################################################
+##### Visualization
+############################################################
+errplot <- function(X, barx = c(1:length(X)), ylab="", line=T, ylim=NULL, col='black')
+{
+    m <- sapply(X,function(x) mean(x) )
+    se <- sapply(X,function(x) {
+        sd(x)/sqrt(length(x))
+    } )
+    
+    if( is.null(ylim) ) ylim=range( c( m-se, m+se) )
+    
+    if(line) {
+        plot( barx, m, type="b", ylim=ylim, xlim=range(barx)+c(0,1), axes=FALSE, ylab=ylab, col='white', cex=0.5, xlab='' )
+        axis(side=1,at=barx,label=names(X),las=3)
+        axis(side=2)
+    } 
+    
+    lines( barx, m, col=col, cex=0.5 )
+    points( barx, m, pch=1, cex=1, col=1 )
+    points( barx, m, pch=16, cex=1, col=col )
+    arrows(barx , m+se, barx , m, angle=0, code=3, length=0.05, col=col )
+    arrows(barx , m-se, barx , m, angle=0, code=3, length=0.05, col=col )
+    
+}
+
+cols = get_my_colors(length(scores_las), mode=2)
+barx = as.numeric(names(scores_las[[1]]))*2
+errplot(mses[[1]],barx=barx, col=cols[1], ylab="RMSE")
+lapply( 2:length(mses), function(i) errplot(mses[[i]],barx=barx+(i-1)*0.1, line=F, col=cols[i]) )
+legend( "topright", legend=lambdas, col=cols, pch=16 )
 
 ```
 > [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
 
 ## 7 Grid search for nuclear morphological features and `𝝺` 
 
-The hyperparameter γ aims to model the actual area covered by the spot, which may differ from the reported spot size. The difference might result from the sample leaking from the spot area to the surroundings. We select γ as the area giving the best concordance between the prediction and true spatial gene expression, which is measured by the RMSE. We evaluated γ on the 10X Visium mouse brain and 10X Visium human breast cancer FFPE spatial transcriptomics datasets (Fig. 5a-b), and observed the similar patterns across all different λ, all of which reach the minimum around γ=2.5x. Moreover, we evaluated γ on the new 10X Visium V2 Chemistry CytAssist datasets from two mouse brain replicates (Fig. 5c) and consistently observed the similar patterns, with the minimum RMSE around γ=2x~2.5x. These facts suggest that the selection of γ is independent of λ and stable in different 10X Visium datasets. 
+The strategy is that given λ, we rank the nuclear morphological features based on the RMSE by running STIE on each feature individually. Next, based on their ranking, we used a greedy strategy to gradually add more features to the model. Like the selection of λ, the best morphological features are selected by evaluating the gene expression and morphological fittings simultaneously. We investigated the morphological features over different λ.
+
+In the real datasets, the selection is a bit simpler, as we only focused on two categories of morphological features, shape and size. As shown above, we selected the morphological features and λ using the similar strategy by considering the fitting of gene expression and nuclear morphology, and therefore, we used that strategy to select the morphological feature and λ simultaneously via the grid search.
+In the real datasets, we extracted multiple morphological features for the nuclei, and observed that these features are highly correlated (Supplementary Fig. 7), which is consistent with their definition and mathematical calculation. These features can be grouped into three categories: size (Area, Major, Minor, Width, Height, Feret, and Perimeter), shape (Round and Circular) and angle (FeretAngle and Angle). To reduce the redundancy and improve the efficiency, we performed PCA for each category and took the 1st PC as the surrogate of each category. Further, we assume that the “angle” of nuclei does not contribute to the cell typing. Also, in case of overfitting to the irrelevant feature, we exclude ‘angle’, and only used two aggregated features, i.e., ‘size’ and ‘shape’. 
+In the mouse brain hippocampus deconvolution and clustering (Supplementary Fig. 8a-f), the feature ‘shape’ was ranked before ‘size’, and ‘shape’ gives the lower RMSE and higher morphological likelihood at small λ, so we used ‘shape’ as the morphological feature and λ=0 (red triangle). In the mouse/human brain cortex deconvolution and clustering (Supplementary Fig. 9a-d), the feature ‘shape’ was ranked before ‘size’. The RMSE at ‘shape’ is not the minimum. However, the RMSE does not change significantly at ‘shape+size’, while the morphological likelihood dropped more, so, we chose ‘shape’ as morphological feature and λ=0 due to higher morphological likelihood. In the human breast cancer clustering (Supplementary Fig. 10b), both RMSE and morphological likelihood were reduced when increasing features. We chose “shape+size” as morphological features and λ=1e4 (orange rectangle), to confer more reduction in RMSE with sacrificing morphological fitting. To be consistent with clustering, we also chose the same setting for the deconvolution (Supplementary Fig. 10a), which also gives the lowest RMSE.
 
 
 ```{r}
-library(magick)
-library(EBImage)
+criterion = "rmse"
+lambdas=c(0,1e1,1e2,1e3,1e4,1e5,1e6)
 
-## split image & run imageJ plugin
-split_image(image=image_path, split_dir=feature_dir, 
-            w=3000, h=3000, margin=100, x_scale=1 )
-
+paths = STIE_search(ST_expr, Signature, cells_on_spot, 
+                    steps=30, known_signature=TRUE, known_cell_types=FALSE, 
+                    lambdas=lambdas, min_cells=5, criterion = criterion )    
 ```
 > [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
 
