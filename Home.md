@@ -452,11 +452,25 @@ for(i in 1:length(pathway.show))
 ![7](https://user-images.githubusercontent.com/5418417/168799451-2f7228df-f757-49c9-a9d5-62112855c5b2.jpg)
 > [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
 
-## 6 Grid search for nuclear morphological features and `𝝺` 
+## 6 Bona fide spot size `𝝲`
 
-To reduce memory consumption, we run the `split_image()` function to split the large H&E images into small images of 3000x3000 pixels. To avoid that cells are split on the image boundary, each split image has four 100-pixel margins overlapping with its adjacent ones. The overlapped cells are checked from the four 100-pixel margins based on their location distance and cell diameter. The larger cell among overlapped cells was kept for the following analysis. 
-Following up, the deepImageJ “Multi-Organ Nucleus Segmentation model” is run for each split image. The cell location and morphology features were extracted for every single cell using ImageJ ROI Manager. The imageJ macro was incorporated into `run_imageJ_plugin()` function to perform the nucleus segmentation. 
-The installation location of `ImageJ/Fiji.app/ImageJ-linux64` in above steps will be used in the `run_imageJ_plugin()` function to run the imageJ macro. Moreover, the user should specify a folder `feature_dir` to save the intermediate results. 
+The hyperparameter `𝝲` aims to model the actual area covered by the spot, which may differ from the reported spot size. The difference might result from the sample leaking from the spot area to the surroundings. We select `𝝲` as the area giving the best concordance between the prediction and true spatial gene expression, which is measured by the RMSE. We evaluated `𝝲` on the 10X Visium V2 Chemistry CytAssist mouse brain hippocampus spatial transcriptomics, and observed the similar patterns across all different λ, all of which reach the minimum around γ=2.5x. 
+
+```{r}
+library(magick)
+library(EBImage)
+
+## split image & run imageJ plugin
+split_image(image=image_path, split_dir=feature_dir, 
+            w=3000, h=3000, margin=100, x_scale=1 )
+
+```
+> [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
+
+## 7 Grid search for nuclear morphological features and `𝝺` 
+
+The hyperparameter γ aims to model the actual area covered by the spot, which may differ from the reported spot size. The difference might result from the sample leaking from the spot area to the surroundings. We select γ as the area giving the best concordance between the prediction and true spatial gene expression, which is measured by the RMSE. We evaluated γ on the 10X Visium mouse brain and 10X Visium human breast cancer FFPE spatial transcriptomics datasets (Fig. 5a-b), and observed the similar patterns across all different λ, all of which reach the minimum around γ=2.5x. Moreover, we evaluated γ on the new 10X Visium V2 Chemistry CytAssist datasets from two mouse brain replicates (Fig. 5c) and consistently observed the similar patterns, with the minimum RMSE around γ=2x~2.5x. These facts suggest that the selection of γ is independent of λ and stable in different 10X Visium datasets. 
+
 
 ```{r}
 library(magick)
