@@ -318,21 +318,15 @@ cluster = kmeans(pc,5)$cluster
 cluster = data.frame( Barcode=names(cluster), Cluster=cluster )
 cluster = cluster[ match( as.character(spot_coordinates$barcode), as.character(cluster$Barcode)), ]
 
-
-k = 5
-pc = prcomp(ST_expr)$x[,1:10]
-set.seed(1234)
-cluster = kmeans(pc,k)$cluster
-cluster = cluster[ match( as.character(spot_coordinates$barcode), as.character(cluster$Barcode)), ]
-
 head(cluster)
 #>                Barcode Cluster
-#> 11  ACTGTCCAGGATTATA-1       2
-#> 147 TTGCTGATCATGTTCG-1       1
-#> 37  CACTAAAGTTGCCTAT-1       2
-#> 105 GTGCTCAAGTACTGTC-1       2
-#> 46  CCATGCCTGTTTAGTA-1       2
-#> 133 TCTAGTTATCAGAAGA-1       2
+                              Barcode Cluster
+CTGGTGATCGCCGTAG-1 CTGGTGATCGCCGTAG-1       3
+CACTCAATAAGCCGAA-1 CACTCAATAAGCCGAA-1       3
+GCTATGCGTGAACGGT-1 GCTATGCGTGAACGGT-1       3
+CAGTTGCTCACGTGTC-1 CAGTTGCTCACGTGTC-1       3
+TCAGTATGTAGGACAA-1 TCAGTATGTAGGACAA-1       3
+ACCAAGTGATGGTGAG-1 ACCAAGTGATGGTGAG-1       3
 ```
 ```{r}              
 #### plot the Kmeans clustering on the spot
@@ -342,7 +336,6 @@ plot_sub_image(im=im, w=9000, h=5000, xoff=15500, yoff=11500,
                x_scale=0.2, spot_coordinates=spot_coordinates, 
                plot_spot=T, plot_cell=F, spot_cols=spot_cols, fill_spot=T  )
 ```
-![wiki_figure3_1](https://user-images.githubusercontent.com/5418417/170846597-2fbef053-f0e7-4bdd-a215-db708357752b.jpg)
 
 
 ```{r}
@@ -355,7 +348,6 @@ Signature_ini = t(apply(ST_expr_ini, 2, function(x) tapply(x,cluster[,2],mean) )
 result_cluster = STIE(ST_expr, Signature_ini, cells_on_spot, features, lambda=0, steps=30, 
               known_signature=FALSE, known_cell_types=FALSE)
 ```
-
 
 ```{r}
 #### the STIE-obtained cell types
@@ -370,7 +362,9 @@ plot_sub_image(im=im, w=9000, h=5000, xoff=15500, yoff=11500,
                contour=contour2, cell_types=cell_types, color_use=colors2, 
                plot_spot=F, plot_cell=T)
 ```
-![wiki_figure3_2](https://user-images.githubusercontent.com/5418417/170846598-77dd5156-cd84-4a7b-87a1-1984520fafb8.jpg)
+
+
+<img width="886" alt="Screen Shot 2023-02-19 at 12 06 49 AM" src="https://user-images.githubusercontent.com/5418417/219932016-4a51f07f-4017-448b-9b1c-cd35cabdd543.png">
 
 
 > [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
