@@ -144,7 +144,7 @@ fct <- (55/2)/100
 spot_radius <- calculate_spot_radius(spot_coordinates, fct)
 
 #### get cells within each spot based on cellular coordinates and spot coordinates
-cells_on_spot <- get_cells_on_spot( cell_coordinates=morphology_fts, spot_coordinates, 2.3*spot_radius)
+cells_on_spot <- get_cells_on_spot( cell_coordinates=morphology_fts, spot_coordinates, 2.5*spot_radius)
 head(cells_on_spot, 3)
 
 #>  cell_id X.1 Area    Mean StdDev Mode Min Max        X        Y      XM       YM  Perim.  BX   BY
@@ -173,13 +173,13 @@ features = c("shape")
 
 #### run STIE
 library("quadprog")
-result_deconv1 <- STIE(ST_expr_s1, Signature, cells_on_spot_s1, features, 
+result_deconv <- STIE(ST_expr, Signature, cells_on_spot, features, 
                        lambda=0, steps=30, known_signature=TRUE, known_cell_types=FALSE)
 
 result_deconv2 <- STIE(ST_expr_s2, Signature, cells_on_spot_s2, features, 
                        lambda=0, steps=30, known_signature=TRUE, known_cell_types=FALSE)
 
-names(result_deconv1)
+names(result_deconv)
 #> [1] "lambda"         "mu"             "sigma"          "PE_on_spot"     "PM_on_cell"    
 #> [6] "PME_uni_cell"   "cell_types"     "uni_cell_types" "Signature"      "cells_on_spot" 
 
@@ -209,27 +209,43 @@ library(EBImage)
 library(magick)
 
 #### read image
-im_s1 <- image_read(image_path_s1)
-im_s2 <- image_read(image_path_s2)
+im <- image_read(image_path)[1]
 
 #### the STIE-obtained cell types
-cell_types_s1 = result_deconv1$cell_types
+cell_types = result_deconv$cell_types
+
+#### subset the cell contour 
+contour = cell_contour[ match(names(cell_types), names(cell_contour)) ]
+
+#### plot the single cells along with their cell types onto the image
+colors = c("magenta", "blue", "green", "black", "orange")
+
+plot_sub_image(im=im, w=9000, h=5000, xoff=15500, yoff=11500, x_scale=0.2, spot_coordinates=spot_coordinates,
+               contour=contour, cell_types=cell_types, color_use=colors, plot_spot=T, plot_cell=T)
+plot_sub_image(im=im, w=9000, h=5000, xoff=15500, yoff=11500, x_scale=0.2, spot_coordinates=spot_coordinates,
+               contour=contour, cell_types=cell_types, color_use=colors, plot_spot=F, plot_cell=T)
+
+```
+
+
+Plot the mouse brain consecutive section
+```{r}
+#### read image
+im_s2 <- image_read(image_path_s2)[1]
+
+#### the STIE-obtained cell types
 cell_types_s2 = result_deconv2$cell_types
 
 #### subset the cell contour 
-contour_s1 = cell_contour_s1[ match(names(cell_types_s1), names(cell_contour_s1)) ]
 contour_s2 = cell_contour_s2[ match(names(cell_types_s2), names(cell_contour_s2)) ]
 
 #### plot the single cells along with their cell types onto the image
 colors = c("magenta", "blue", "green", "black", "orange")
-plot_sub_image(im=im_s1, w=9000, h=5000, xoff=15500, yoff=11500, x_scale=0.2, spot_coordinates=spot_coordinates_s1, 
-               contour=contour_s1, cell_types=cell_types_s1, color_use=colors, plot_spot=T, plot_cell=T)
-plot_sub_image(im=im_s1, w=9000, h=5000, xoff=15500, yoff=11500, x_scale=0.2, spot_coordinates=spot_coordinates_s2, 
-               contour=contour2, cell_types=cell_types, color_use=colors, plot_spot=T, plot_cell=T)
 
-
-
-
+plot_sub_image(im=im_s2, w=8200, h=4500, xoff=11000, yoff=7300, x_scale=0.2, spot_coordinates=spot_coordinates_s2, 
+               contour=contour_s2, cell_types=cell_types_s2, color_use=colors, plot_spot=T, plot_cell=T)
+plot_sub_image(im=im_s2, w=8200, h=4500, xoff=11000, yoff=7300, x_scale=0.2, spot_coordinates=spot_coordinates, 
+               contour=contour_s2, cell_types=cell_types_s2, color_use=colors, plot_spot=F, plot_cell=T)
 ```
 
 ![1 1](https://user-images.githubusercontent.com/5418417/168798841-745e00cb-63e7-45cc-8850-c73abe7660c5.jpg)
@@ -243,7 +259,7 @@ cells_inside <- get_cells_on_spot( cell_coordinates=morphology_fts, spot_coordin
 cell_types_inside <- cell_types[ match(cells_inside$cell_id, names(cell_types)) ]
 contour_inside = cell_contour[ match(names(cell_types_inside), names(cell_contour)) ]
 
-plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200, 
+plot_sub_image(im=im, w=9000, h=5000, xoff=15500, yoff=11500, 
                x_scale=0.2, spot_coordinates=spot_coordinates, 
                contour=contour_inside, cell_types=cell_types_inside, 
                color_use=colors, plot_spot=T, plot_cell=T )
@@ -253,7 +269,7 @@ cells_outside <- cells_on_spot[ !cells_on_spot$cell_id%in%cells_inside$cell_id, 
 cell_types_outside <- cell_types[ match(cells_outside$cell_id, names(cell_types)) ]
 contour_outside = cell_contour[ match(names(cell_types_outside), names(cell_contour)) ]
 
-plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200, 
+plot_sub_image(im=im, w=9000, h=5000, xoff=15500, yoff=11500, 
                x_scale=0.2, spot_coordinates=spot_coordinates, 
                contour=contour_outside, cell_types=cell_types_outside, 
                color_use=colors, plot_spot=T, plot_cell=T )
@@ -264,7 +280,7 @@ We can investigate the nuclear morphological feature distribution for each cell 
 
 ```{r}
 library(vioplot)
-fs = c("Area", "Solidity", "Circ.", "Skew", "Kurt", "Round", "Eccentricity", "IntDen", "Feret")
+fs = c("Area", "Major", "Minor", "Width", "Height", "Feret", "Perim.", "Round", "Circ.")
 par( mfrow=c(3,3) )
 par(mar = c(2, 2, 2, 2))
 lapply( fs, function(f) {
@@ -284,8 +300,19 @@ In the following example, we take the spot level Kmeans cluster at k=5 as initia
 
 ```{r}
 #### choose Kmeans (k=5) on spot level gene expression
-cluster = Kmeans[[5]]
+pc = prcomp(ST_expr)$x[,1:10]
+set.seed(1234)
+cluster = kmeans(pc,5)$cluster
+cluster = data.frame( Barcode=names(cluster), Cluster=cluster )
 cluster = cluster[ match( as.character(spot_coordinates$barcode), as.character(cluster$Barcode)), ]
+
+
+k = 5
+pc = prcomp(ST_expr)$x[,1:10]
+set.seed(1234)
+cluster = kmeans(pc,k)$cluster
+cluster = cluster[ match( as.character(spot_coordinates$barcode), as.character(cluster$Barcode)), ]
+
 head(cluster)
 #>                Barcode Cluster
 #> 11  ACTGTCCAGGATTATA-1       2
@@ -297,10 +324,10 @@ head(cluster)
 ```
 ```{r}              
 #### plot the Kmeans clustering on the spot
-colors2 = c("orange", "green", "black", "magenta", "blue")
+colors2 = c("green", "black", "magenta", "orange", "blue")
 spot_cols = colors2[ cluster$Cluster ]
-plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200, 
-               x_scale=0.1, spot_coordinates=spot_coordinates, 
+plot_sub_image(im=im, w=9000, h=5000, xoff=15500, yoff=11500, 
+               x_scale=0.2, spot_coordinates=spot_coordinates, 
                plot_spot=T, plot_cell=F, spot_cols=spot_cols, fill_spot=T  )
 ```
 ![wiki_figure3_1](https://user-images.githubusercontent.com/5418417/170846597-2fbef053-f0e7-4bdd-a215-db708357752b.jpg)
@@ -326,7 +353,7 @@ cell_types = result_cluster$cell_types
 contour2 = cell_contour[ match(names(cell_types), names(cell_contour)) ]
 
 #### plot the single cells along with their cell types onto the image
-plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200, 
+plot_sub_image(im=im, w=9000, h=5000, xoff=15500, yoff=11500, 
                x_scale=0.2, spot_coordinates=spot_coordinates, 
                contour=contour2, cell_types=cell_types, color_use=colors2, 
                plot_spot=F, plot_cell=T)
@@ -527,20 +554,27 @@ legend( "topright", legend=lambdas, col=cols, pch=16 )
 
 ## 7 Grid search for nuclear morphological features and `𝝺` 
 
-The strategy is that given λ, we rank the nuclear morphological features based on the RMSE by running STIE on each feature individually. Next, based on their ranking, we used a greedy strategy to gradually add more features to the model. Like the selection of λ, the best morphological features are selected by evaluating the gene expression and morphological fittings simultaneously. We investigated the morphological features over different λ.
+The hyperparameter λ balances the information from gene expression and morphological features. On the one hand, given the morphological features, we used a heuristic strategy to select λ via evaluating the balance between two criteria: RMSE of the spatial gene expression fitting and log-likelihood of the morphological feature fitting. On the other hand, to select the morphological features, given λ, we rank the nuclear morphological features based on the RMSE by running STIE on each feature individually. Next, based on their ranking, we used a greedy strategy to gradually add more features to the model. Like the selection of λ, the best morphological features are selected by evaluating the gene expression and morphological fittings simultaneously. We investigated the morphological features over different λ.
 
-In the real datasets, the selection is a bit simpler, as we only focused on two categories of morphological features, shape and size. As shown above, we selected the morphological features and λ using the similar strategy by considering the fitting of gene expression and nuclear morphology, and therefore, we used that strategy to select the morphological feature and λ simultaneously via the grid search.
-In the real datasets, we extracted multiple morphological features for the nuclei, and observed that these features are highly correlated (Supplementary Fig. 7), which is consistent with their definition and mathematical calculation. These features can be grouped into three categories: size (Area, Major, Minor, Width, Height, Feret, and Perimeter), shape (Round and Circular) and angle (FeretAngle and Angle). To reduce the redundancy and improve the efficiency, we performed PCA for each category and took the 1st PC as the surrogate of each category. Further, we assume that the “angle” of nuclei does not contribute to the cell typing. Also, in case of overfitting to the irrelevant feature, we exclude ‘angle’, and only used two aggregated features, i.e., ‘size’ and ‘shape’. 
-In the mouse brain hippocampus deconvolution and clustering (Supplementary Fig. 8a-f), the feature ‘shape’ was ranked before ‘size’, and ‘shape’ gives the lower RMSE and higher morphological likelihood at small λ, so we used ‘shape’ as the morphological feature and λ=0 (red triangle). In the mouse/human brain cortex deconvolution and clustering (Supplementary Fig. 9a-d), the feature ‘shape’ was ranked before ‘size’. The RMSE at ‘shape’ is not the minimum. However, the RMSE does not change significantly at ‘shape+size’, while the morphological likelihood dropped more, so, we chose ‘shape’ as morphological feature and λ=0 due to higher morphological likelihood. In the human breast cancer clustering (Supplementary Fig. 10b), both RMSE and morphological likelihood were reduced when increasing features. We chose “shape+size” as morphological features and λ=1e4 (orange rectangle), to confer more reduction in RMSE with sacrificing morphological fitting. To be consistent with clustering, we also chose the same setting for the deconvolution (Supplementary Fig. 10a), which also gives the lowest RMSE.
+In the real datasets, we extracted multiple morphological features for the nuclei. These features are found to be highly correlated, which is consistent with their definition and mathematical calculation. We focused on two large categories: size (Area, Major, Minor, Width, Height, Feret, and Perimeter) and shape (Round and Circular). To reduce the redundancy and improve the efficiency, we performed PCA for each category and took the 1st PC as the surrogate of each category.
+
+We select the best combination of the morphological feature and λ simultaneously via the grid search, which is implemented using the R function `STIE_search()`. In the mouse brain hippocampus deconvolution and clustering, the feature ‘shape’ was ranked before ‘size’, and ‘shape’ gives the lower RMSE and higher morphological likelihood at small λ, so we used ‘shape’ as the morphological feature and λ=0 (red triangle). 
 
 
 ```{r}
+# set RMSE as criterion to rank the morphological features
 criterion = "rmse"
+
+# searching range 
 lambdas=c(0,1e1,1e2,1e3,1e4,1e5,1e6)
 
+# grid search for STIE deconvolution
 paths = STIE_search(ST_expr, Signature, cells_on_spot, 
                     steps=30, known_signature=TRUE, known_cell_types=FALSE, 
                     lambdas=lambdas, min_cells=5, criterion = criterion )    
+
+names(paths)
+
 ```
 > [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
 
