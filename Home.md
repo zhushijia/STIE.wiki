@@ -259,7 +259,7 @@ plot_sub_image(im=im_s2, w=8200, h=4500, xoff=11000, yoff=7300, x_scale=0.2, spo
 ```
 
 
-<img width="1651" alt="Screen Shot 2023-02-18 at 11 45 20 PM" src="https://user-images.githubusercontent.com/5418417/219930916-59c50640-0935-4d96-99cc-da4a652e50ca.png">
+<img width="913" alt="Screen Shot 2023-02-18 at 11 48 13 PM" src="https://user-images.githubusercontent.com/5418417/219931378-fbd26ca1-aa5c-417c-9194-d6d9bdf49232.png">
 
 
 The cells comprise two parts: cells inside and outside the spot. The cells outside the spot are recovered based on the neighborhood information by enlarging the bona file spot size.
@@ -285,7 +285,8 @@ plot_sub_image(im=im, w=9000, h=5000, xoff=15500, yoff=11500,
                contour=contour_outside, cell_types=cell_types_outside, 
                color_use=colors, plot_spot=T, plot_cell=T )
 ```
-![1 2](https://user-images.githubusercontent.com/5418417/168798870-1aca30f7-a398-4958-8095-cdd2c7628fa3.jpg)
+
+<img width="902" alt="Screen Shot 2023-02-18 at 11 57 48 PM" src="https://user-images.githubusercontent.com/5418417/219931681-f1924f70-6dae-4de6-8d20-0448075e6c3f.png">
 
 We can investigate the nuclear morphological feature distribution for each cell type.
 
