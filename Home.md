@@ -169,15 +169,21 @@ Load mouse brain hippocampus scRNA-seq derived cell type transcriptomic signatur
 
 ```{r}
 #### here, we use two morphological features
-features = c("Area", "Round")
+features = c("shape")
 
 #### run STIE
 library("quadprog")
-result_deconv <- STIE(ST_expr, Signature, 
-               cells_on_spot, features, 
-               lambda=0, steps=30, 
-               known_signature=TRUE, known_cell_types=FALSE)
-names(result_deconv)
+result_deconv1 <- STIE(ST_expr_s1, Signature, cells_on_spot_s1, features, 
+                       lambda=0, steps=30, known_signature=TRUE, known_cell_types=FALSE)
+
+result_deconv2 <- STIE(ST_expr_s2, Signature, cells_on_spot_s2, features, 
+                       lambda=0, steps=30, known_signature=TRUE, known_cell_types=FALSE)
+
+names(result_deconv1)
+#> [1] "lambda"         "mu"             "sigma"          "PE_on_spot"     "PM_on_cell"    
+#> [6] "PME_uni_cell"   "cell_types"     "uni_cell_types" "Signature"      "cells_on_spot" 
+
+names(result_deconv2)
 #> [1] "lambda"         "mu"             "sigma"          "PE_on_spot"     "PM_on_cell"    
 #> [6] "PME_uni_cell"   "cell_types"     "uni_cell_types" "Signature"      "cells_on_spot" 
 ```
@@ -203,23 +209,27 @@ library(EBImage)
 library(magick)
 
 #### read image
-im <- image_read(image_path)
+im_s1 <- image_read(image_path_s1)
+im_s2 <- image_read(image_path_s2)
 
 #### the STIE-obtained cell types
-cell_types = result_deconv$cell_types
+cell_types_s1 = result_deconv1$cell_types
+cell_types_s2 = result_deconv2$cell_types
 
 #### subset the cell contour 
-contour = cell_contour[ match(names(cell_types), names(cell_contour)) ]
+contour_s1 = cell_contour_s1[ match(names(cell_types_s1), names(cell_contour_s1)) ]
+contour_s2 = cell_contour_s2[ match(names(cell_types_s2), names(cell_contour_s2)) ]
 
 #### plot the single cells along with their cell types onto the image
 colors = c("magenta", "blue", "green", "black", "orange")
-plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200, 
-               x_scale=0.2, spot_coordinates=spot_coordinates, 
-               plot_spot=T, plot_cell=F)
-plot_sub_image(im=im, w=5400, h=4100, xoff=8200, yoff=11200, 
-               x_scale=0.2, spot_coordinates=spot_coordinates, 
-               contour=contour, cell_types=cell_types, color_use=colors, 
-               plot_spot=F, plot_cell=T)
+plot_sub_image(im=im_s1, w=9000, h=5000, xoff=15500, yoff=11500, x_scale=0.2, spot_coordinates=spot_coordinates_s1, 
+               contour=contour_s1, cell_types=cell_types_s1, color_use=colors, plot_spot=T, plot_cell=T)
+plot_sub_image(im=im_s1, w=9000, h=5000, xoff=15500, yoff=11500, x_scale=0.2, spot_coordinates=spot_coordinates_s2, 
+               contour=contour2, cell_types=cell_types, color_use=colors, plot_spot=T, plot_cell=T)
+
+
+
+
 ```
 
 ![1 1](https://user-images.githubusercontent.com/5418417/168798841-745e00cb-63e7-45cc-8850-c73abe7660c5.jpg)
