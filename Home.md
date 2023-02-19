@@ -101,10 +101,12 @@ The raw data 10X Visium FFPE is preprocessed using [spaceranger (>=1.3.0)](https
 
 ```{r}
 STIE.dir = system.file(package = "STIE")
-nn = load( paste0(STIE.dir,"/data/MouseBrainHippocampus_10xVisiumFFPE.RData") )
+nn = load( paste0(STIE.dir,"/data/MouseBrainHippocampus_10xV2ChemistryCytAssistFFPE_section1n2.RData") )
 nn
 #>  nn
-#>  [1] "ST_expr"          "spot_coordinates" "cell_contour"     "morphology_fts"   "Signature"        "Kmeans"
+#>  [1] "ST_expr" "spot_coordinates" "cell_contour" "morphology_fts" "cells_on_spot"                        # the data for the section1
+#>  [2] "ST_expr_s2" "spot_coordinates_s2" "cell_contour_s2"     "morphology_fts_s2" "cells_on_spot_s2"     # the data for the section2
+#>  [3] "Signature"                                                                                         # the transcriptomic signature
 ```
 
 Alternatively, users can load the data from the spaceranger output using the following code:
@@ -127,13 +129,13 @@ spot_coordinates <- subset(spot_coordinates, barcode%in%rownames(ST_expr) )
 ST_expr <- ST_expr[match( as.character(spot_coordinates$barcode), rownames(ST_expr) ),]
 
 head(spot_coordinates, 3)
-#>            barcode tissue row col imagerow imagecol pixel_x pixel_y
-#> ACTGTCCAGGATTATA-1      1  33  55    13141    13076   13141   13076
-#> TTGCTGATCATGTTCG-1      1  33  57    13430    13075   13430   13075
-#> CACTAAAGTTGCCTAT-1      1  35  51    12560    12574   12560   12574
+#>                  barcode tissue row col imagerow imagecol  pixel_x  pixel_y
+#>  1492 CTGGTGATCGCCGTAG-1      1  23  39    12468    21839 379.5887 216.7092
+#>  1493 CACTCAATAAGCCGAA-1      1  23  41    12469    21474 373.2445 216.7265
+#>  1494 GCTATGCGTGAACGGT-1      1  23  43    12469    21109 366.9004 216.7265
 
 dim(ST_expr)
-#>[1]   151 19465
+#>[1]   189 19465
 ```
 
 Based on the cell spatial location and the spot coordinates, we can find the cells covered by each spot. Each row in the data frame `cells_on_spot` is a single cell, where you can find its nuclear spatial location, the values of nuclear morphological features, and the spot id covering that cell. 
@@ -147,22 +149,26 @@ spot_radius <- calculate_spot_radius(spot_coordinates, fct)
 cells_on_spot <- get_cells_on_spot( cell_coordinates=morphology_fts, spot_coordinates, 2.5*spot_radius)
 head(cells_on_spot, 3)
 
-#>  cell_id X.1 Area    Mean StdDev Mode Min Max        X        Y      XM       YM  Perim.  BX   BY
-#>       11  14  927 126.937 28.306  116  25 194 12959.00 13145.35 957.906 1144.535 108.398 941 1126
-#>      125 133 1124 153.386 42.652  126  11 255 12947.88 13217.61 946.545 1216.193 120.115 928 1197
-#>      190 201 1112 137.353 35.501  111  46 246 12913.31 13107.49 912.127 1106.683 121.201 894 1085
-#>  Width Height  Major  Minor   Angle Circ.  Feret IntDen Median   Skew   Kurt X.Area RawIntDen Ch
-#>     34     37 35.154 33.575  78.837 0.991 35.430 117671    128 -0.715  1.234    100    117671  1
-#>     38     40 40.422 35.405 128.347 0.979 41.253 172406    148  0.253  0.540    100    172406  1
-#>     37     41 42.685 33.169 120.040 0.951 43.462 152737    137  0.135 -0.528    100    152737  1
-#>  FeretX  FeretY FeretAngle MinFeret    AR Round Solidity Eccentricity  pixel_x  pixel_y
-#>  958.50 1126.68      90.00   33.012 1.047 0.955    1.004    0.2963373 283.3187 287.3928
-#>  931.86 1201.86     135.00   35.530 1.142 0.876    0.997    0.4825210 283.0757 288.9726
-#>  900.40 1088.90     128.93   33.317 1.287 0.777    0.991    0.6294209 282.3199 286.5651
-#>                spot     dist
-#>  ACTGTCCAGGATTATA-1 2.559744
-#>  ACTGTCCAGGATTATA-1 3.263561
-#>  ACTGTCCAGGATTATA-1 3.631476
+#> cell_id X.1  Area    Mean StdDev Mode Min Max        X        Y    XM
+#>   24419   7 0.116 192.194 16.883  200  75 226 21760.58 12399.34 7.917
+#>   24434  22 0.113 185.348 19.670  195  36 216 21869.53 12456.56 9.054
+#>   24449  37 0.148 202.901 17.459  212 102 237 21737.52 12541.18 7.676
+#>    YM Perim.    BX    BY Width Height Major Minor  Angle Circ. Feret
+#> 4.156  1.221 7.719 3.958 0.396  0.385 0.410 0.360 36.679 0.977 0.418
+#> 4.746  1.219 8.865 4.531 0.375  0.417 0.414 0.349 58.532 0.959 0.426
+#> 5.629  1.383 7.469 5.385 0.427  0.469 0.459 0.410 70.572 0.973 0.471
+#> IntDen Median   Skew  Kurt X.Area RawIntDen Ch FeretX FeretY FeretAngle
+#> 22.252    196 -2.110 8.002    100    205071  1 745.14 412.86     45.000
+#> 21.017    189 -2.136 8.560    100    193689  1 857.63 473.27     61.655
+#> 30.030    205 -2.308 8.134    100    276757  1 724.64 559.74     61.770
+#> MinFeret    AR Round Solidity Eccentricity  pixel_x  pixel_y      size
+#>    0.364 1.139 0.878    0.988    0.4785711 378.2255 215.5158 -3.250686
+#>    0.350 1.186 0.843    1.005    0.5379211 380.1194 216.5104 -3.265909
+#>    0.407 1.119 0.893    1.005    0.4495678 377.8248 217.9812 -4.792136
+#>      shape     angle               spot      dist
+#> -1.1183285 1.3427841 CTGGTGATCGCCGTAG-1 1.8117090
+#> -0.8075642 0.8167307 CTGGTGATCGCCGTAG-1 0.5667226
+#> -1.1569367 0.6528751 CTGGTGATCGCCGTAG-1 2.1746697
 ```
 
 Load mouse brain hippocampus scRNA-seq derived cell type transcriptomic signatures. We run STIE deconvolution by setting `known_signature=TRUE` and `known_cell_types=FALSE`. We set `lambda=0` and `steps=30` for EM algorithm iteration. 
@@ -209,6 +215,8 @@ library(EBImage)
 library(magick)
 
 #### read image
+# setwd("/archive/SCCC/Hoshida_lab/shared/fastq/SpatialTranscriptome/10X_public_dataset/V2_MouseBrainCoronalSection1_FFPE/")
+image_path = 'CytAssist_FFPE_Mouse_Brain_Rep1_tissue_image.tif'
 im <- image_read(image_path)[1]
 
 #### the STIE-obtained cell types
@@ -221,7 +229,7 @@ contour = cell_contour[ match(names(cell_types), names(cell_contour)) ]
 colors = c("magenta", "blue", "green", "black", "orange")
 
 plot_sub_image(im=im, w=9000, h=5000, xoff=15500, yoff=11500, x_scale=0.2, spot_coordinates=spot_coordinates,
-               contour=contour, cell_types=cell_types, color_use=colors, plot_spot=T, plot_cell=T)
+               contour=contour, cell_types=cell_types, color_use=colors, plot_spot=T, plot_cell=F)
 plot_sub_image(im=im, w=9000, h=5000, xoff=15500, yoff=11500, x_scale=0.2, spot_coordinates=spot_coordinates,
                contour=contour, cell_types=cell_types, color_use=colors, plot_spot=F, plot_cell=T)
 
@@ -231,6 +239,8 @@ plot_sub_image(im=im, w=9000, h=5000, xoff=15500, yoff=11500, x_scale=0.2, spot_
 Plot the mouse brain consecutive section
 ```{r}
 #### read image
+# setwd("/archive/SCCC/Hoshida_lab/shared/fastq/SpatialTranscriptome/10X_public_dataset/V2_MouseBrainCoronalSection2_FFPE/")
+image_path_s2 = 'CytAssist_FFPE_Mouse_Brain_Rep2_tissue_image.tif'
 im_s2 <- image_read(image_path_s2)[1]
 
 #### the STIE-obtained cell types
@@ -243,12 +253,13 @@ contour_s2 = cell_contour_s2[ match(names(cell_types_s2), names(cell_contour_s2)
 colors = c("magenta", "blue", "green", "black", "orange")
 
 plot_sub_image(im=im_s2, w=8200, h=4500, xoff=11000, yoff=7300, x_scale=0.2, spot_coordinates=spot_coordinates_s2, 
-               contour=contour_s2, cell_types=cell_types_s2, color_use=colors, plot_spot=T, plot_cell=T)
+               contour=contour_s2, cell_types=cell_types_s2, color_use=colors, plot_spot=T, plot_cell=F)
 plot_sub_image(im=im_s2, w=8200, h=4500, xoff=11000, yoff=7300, x_scale=0.2, spot_coordinates=spot_coordinates, 
                contour=contour_s2, cell_types=cell_types_s2, color_use=colors, plot_spot=F, plot_cell=T)
 ```
 
-![1 1](https://user-images.githubusercontent.com/5418417/168798841-745e00cb-63e7-45cc-8850-c73abe7660c5.jpg)
+
+<img width="1651" alt="Screen Shot 2023-02-18 at 11 45 20 PM" src="https://user-images.githubusercontent.com/5418417/219930916-59c50640-0935-4d96-99cc-da4a652e50ca.png">
 
 
 The cells comprise two parts: cells inside and outside the spot. The cells outside the spot are recovered based on the neighborhood information by enlarging the bona file spot size.
