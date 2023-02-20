@@ -558,11 +558,14 @@ legend( "topright", legend=lambdas, col=cols, pch=16 )
 ```
 > [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
 
-## 7 Grid search for nuclear morphological features and `𝝺` 
+## 7 Grid search for `𝝺` and nuclear morphological features  
+The hyperparameter λ balances the information from gene expression and morphological features. 
+* Given the predefined morphological features, we select λ via evaluating the balance between two criteria: RMSE of the spatial gene expression fitting and log-likelihood of the morphological feature fitting. 
+* To select the morphological features, under a predefined λ, we rank the nuclear morphological features based on the RMSE by running STIE on each feature individually. Next, based on their ranking, we used a greedy strategy to gradually add more features to the model. Like the selection of λ, the best morphological features are selected by evaluating the gene expression and morphological fittings simultaneously. 
 
-The hyperparameter λ balances the information from gene expression and morphological features. On the one hand, given the morphological features, we used a heuristic strategy to select λ via evaluating the balance between two criteria: RMSE of the spatial gene expression fitting and log-likelihood of the morphological feature fitting. On the other hand, to select the morphological features, given λ, we rank the nuclear morphological features based on the RMSE by running STIE on each feature individually. Next, based on their ranking, we used a greedy strategy to gradually add more features to the model. Like the selection of λ, the best morphological features are selected by evaluating the gene expression and morphological fittings simultaneously. We investigated the morphological features over different λ.
+To select the best combination of morphological features and λ, we investigated the morphological features over different λ.
 
-In the real datasets, we extracted multiple morphological features for the nuclei. These features are found to be highly correlated, which is consistent with their definition and mathematical calculation. We focused on two large categories: size (Area, Major, Minor, Width, Height, Feret, and Perimeter) and shape (Round and Circular). To reduce the redundancy and improve the efficiency, we performed PCA for each category and took the 1st PC as the surrogate of each category.
+In the real datasets, we extracted multiple morphological features for the nuclei. These features are found to be highly correlated, which is consistent with their definition and mathematical calculation. We focused on two large categories: size (Area, Major, Minor, Width, Height, Feret, and Perimeter) and shape (Round and Circular). To reduce the redundancy and improve efficiency, we performed PCA for each category and took the 1st PC as the surrogate of each category.
 
 We select the best combination of the morphological feature and λ simultaneously via the grid search, which is implemented using the R function `STIE_search()`. In the mouse brain hippocampus deconvolution and clustering, the feature ‘shape’ was ranked before ‘size’, and ‘shape’ gives the lower RMSE and higher morphological likelihood at small λ, so we used ‘shape’ as the morphological feature and λ=0 (red triangle). 
 
