@@ -59,11 +59,11 @@ STIE takes the follows as input:
 
 
 ## 3. Nucleus segmentation based on H&E image
-STIE takes as input (but is not limited to) the nucleus segmentation implemented in the DeepImageJ, called “Multi-Organ Nucleus Segmentation model.” 
-* Please see [here](https://github.com/zhushijia/STIE/wiki/Nucleus-segmentation) for the installation. 
-* Two high-resolution images used as examples, `CytAssist_FFPE_Mouse_Brain_Rep1_tissue_image.tif` for the mouse brain [section 1](https://www.10xgenomics.com/resources/datasets/mouse-brain-coronal-section-1-ffpe-2-standard) and 'CytAssist_FFPE_Mouse_Brain_Rep2_tissue_image.tif' for the mouse brain [section 2](https://www.10xgenomics.com/resources/datasets/mouse-brain-coronal-section-2-ffpe-2-standard) are downloaded from the 10X Genomics public data. 
+STIE takes as input (but is not limited to) the nucleus segmentation implemented in the DeepImageJ, called “Multi-Organ Nucleus Segmentation model.” Please see [here](https://github.com/zhushijia/STIE/wiki/Nucleus-segmentation) for the installation. 
 
 The location of `ImageJ/Fiji.app/ImageJ-linux64` in the above installation will be used in the `run_imageJ_plugin()` function to run the imageJ macro. Moreover, the user should specify a folder `split_dir` to save the intermediate results. 
+
+Two high-resolution images used as examples, `CytAssist_FFPE_Mouse_Brain_Rep1_tissue_image.tif` and 'CytAssist_FFPE_Mouse_Brain_Rep2_tissue_image.tif' of two mouse brain consecutive sections are downloaded from the 10X Genomics public data: [section 1](https://www.10xgenomics.com/resources/datasets/mouse-brain-coronal-section-1-ffpe-2-standard) and  for the mouse brain [section 2](https://www.10xgenomics.com/resources/datasets/mouse-brain-coronal-section-2-ffpe-2-standard). 
 
 ```{r}
 library(magick)
