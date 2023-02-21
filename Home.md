@@ -381,17 +381,17 @@ We first calculate the distance between cells. Here, since the cells were detect
 
 ```{r}
 #### get cells within each spot based on cellular coordinates and spot coordinates
-ref_1nm = spot_radius*2/55
+ref_1um = spot_radius*2/55
 
 #### calculate cell-cell distance
 STIE_result = result_deconv
 cell_dist = calculate_cell_dist(cells_on_spot = STIE_result$cells_on_spot, 
                                 dist_type="boundary", 
-                                dist_cutoff=20*ref_1nm,
+                                dist_cutoff=20*ref_1um,
                                 axis="Major" )
 
 #### convert the distance into the unit of nm
-cell_dist$d_nm = cell_dist$d/ref_1nm
+cell_dist$d_nm = cell_dist$d/ref_1um
 ```
 We adapted the cellchat to fit the spatial transcriptomics data to determine the spatially resolved cell type interaction. Here, we set `database="mouse"`, to specify both the mouse STRINGdb protein-protein interaction database and the mouse CellChat ligand-receptor database.
 
