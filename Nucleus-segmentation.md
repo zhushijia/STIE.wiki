@@ -19,8 +19,8 @@ Thus, users can go to the folder of "Fiji_MultiOrgan", and run Fiji as a test. P
 cd Fiji_MultiOrgan
 ./ImageJ-linux64
 ```
-<img width="1913" alt="Screen Shot 2023-02-14 at 21 47 31" src="https://user-images.githubusercontent.com/5418417/218924174-fa865162-e4db-45b7-9174-eb29cfd442ea.png">
-* Figure run imageJ/Fiji with DeepImageJ "Multi-Organ Nucleus Segmentation" model.
+
+<img width="1218" alt="Screen Shot 2023-02-21 at 2 19 28 AM" src="https://user-images.githubusercontent.com/5418417/220287744-3e51baea-1444-45e1-b4b8-afea6b58bd1d.png">
 
 Users may also want to tweak the memory and threads for ImageJ, in case the memory is insufficient when processing large images.
 Select `Edit > Options > Memory&Threads...` from the menu bar.
