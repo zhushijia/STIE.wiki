@@ -447,7 +447,7 @@ cellchat <- identifyCommunicationPatterns(cellchat, pattern = "incoming", k = 5,
 
 <img width="1624" alt="Screen Shot 2023-02-20 at 7 19 01 PM 1" src="https://user-images.githubusercontent.com/5418417/220223824-ce1b974a-261e-47b4-b8af-36f4edb977c5.png">
 
-We plot the global sending and receiving patterns. Of note, 
+We plot the global sending and receiving patterns. 
 
 ```{r}
 ## plot the sending patterns, where patterns c(5,1,4,3,2) correspond 
@@ -498,7 +498,7 @@ for(i in 1:length(pathway.show))
 
 ## 7 Bona fide spot size `𝝲`
 
-The hyperparameter `𝝲` aims to model the actual area covered by the spot, which may differ from the reported spot size. The difference might result from the sample leaking from the spot area to the surroundings. We select `𝝲` as the area giving the best concordance between the prediction and true spatial gene expression, which is measured by the RMSE. We evaluated `𝝲` on the 10X Visium V2 Chemistry CytAssist mouse brain hippocampus spatial transcriptomics, and observed the similar patterns across all different `λ`, all of which reach the minimum around γ=2.5x reported spot size (55 μm in diameter). 
+The hyperparameter `𝝲` aims to model the actual area covered by the spot, which may differ from the reported spot size. The difference might result from the sample leaking from the spot area to the surroundings. We select `𝝲` as the area giving the best concordance between the prediction and true spatial gene expression, which is measured by the RMSE. We evaluated `𝝲` on the 10X Visium V2 Chemistry CytAssist mouse brain hippocampus spatial transcriptomics and observed similar patterns across different `λ`, all of which reach the minimum around γ=2.5x reported spot size (55 μm in diameter). 
 
 ```{r}
 ratios = seq(0.5,5,0.5)               # range of 𝝲
@@ -564,7 +564,7 @@ legend( "topright", legend=lambdas, col=cols, pch=16 )
 
 ## 8 Grid search for `𝝺` and nuclear morphological features  
 The hyperparameter λ balances the information from gene expression and morphological features. 
-* Given the predefined morphological features, we select λ via evaluating the balance between two criteria: RMSE of the spatial gene expression fitting and log-likelihood of the morphological feature fitting. 
+* Given the predefined morphological features, we select λ by evaluating the balance between two criteria: RMSE of the spatial gene expression fitting and log-likelihood of the morphological feature fitting. 
 * To select the morphological features, under a predefined λ, we rank the nuclear morphological features based on the RMSE by running STIE on each feature individually. Next, based on their ranking, we used a greedy strategy to gradually add more features to the model. Like the selection of λ, the best morphological features are selected by evaluating the gene expression and morphological fittings simultaneously. 
 
 To select the best combination of morphological features and λ, we investigated the morphological features over different λ.
@@ -575,7 +575,7 @@ We select the best combination of the morphological feature and λ simultaneousl
 
 
 ```{r}
-# set RMSE as criterion to rank the morphological features
+# set RMSE as the criterion to rank the morphological features
 criterion = "rmse"
 
 # searching range 
