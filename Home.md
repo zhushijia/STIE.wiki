@@ -175,7 +175,8 @@ head(cells_on_spot, 3)
 Load mouse brain hippocampus scRNA-seq-derived cell type transcriptomic signatures. We run STIE deconvolution by setting `known_signature=TRUE` and `known_cell_types=FALSE`. We set `lambda=0` and `steps=30` for EM algorithm iteration. 
 
 ```{r}
-#### here, we use two morphological features
+#### Users could define the morphological features based on specific prior knowledge
+#### In this example, we use "shape" as the morphological feature
 features = c("shape")
 
 #### run STIE
