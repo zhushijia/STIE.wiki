@@ -448,21 +448,21 @@ cellchat <- identifyCommunicationPatterns(cellchat, pattern = "incoming", k = 5,
 We plot the global sending and receiving patterns. Of note, 
 
 ```{r}
-## plot the sending patterns, where patterns c(4,1,3,5,2) correspond 
+## plot the sending patterns, where patterns c(5,1,4,3,2) correspond 
 ## to the cell type, CA1, CA2, CA3, DG and Glia, respectively
-for(i in 1:c(4,1,3,5,2))
+for(i in 1:c(5,1,4,3,2))
 {
-    plot_STcellchat(cellchat, cell_dist, w=5400, h=4100, xoff=8200, yoff=11200, 
-                    im, x_scale=0.1, plot_object=paste0("Pattern ",i), 
+    plot_STcellchat(cellchat, cell_dist, w=9000, h=5000, xoff=15500, yoff=11500, 
+                    im, x_scale=0.1, lwd=20, plot_object=paste0("Pattern ",i), 
                     direction="outgoing", color_use=colors )
 }
 
-## plot the receiving patterns, where patterns c(4,3,2,1,5) correspond 
+## plot the receiving patterns, where patterns c(4,1,5,3,2) correspond 
 ## to the cell type, CA1, CA2, CA3, DG and Glia, respectively
-for(i in 1:c(4,3,2,1,5))
+for(i in 1:c(4,1,5,3,2))
 {
-    plot_STcellchat(cellchat, cell_dist, w=5400, h=4100, xoff=8200, yoff=11200, 
-                    im, x_scale=0.1, plot_object=paste0("Pattern ",i), 
+    plot_STcellchat(cellchat, cell_dist, w=9000, h=5000, xoff=15500, yoff=11500, 
+                    im, x_scale=0.1, lwd=20, plot_object=paste0("Pattern ",i), 
                     direction="incoming", color_use=colors )
 }
 ```
@@ -477,8 +477,8 @@ pathway.show <- c("NRXN", "CADM", "PTN")
 for(i in 1:length(pathway.show))
 {
     plot_STcellchat(cellchat, cell_dist, 
-                    w=5400, h=4100, xoff=8200, yoff=11200, 
-                    im, x_scale=0.1,
+                    w=9000, h=5000, xoff=15500, yoff=11500,
+                    im, x_scale=0.1, lwd=20,
                     plot_object=pathway.show[i], 
                     direction="outgoing", color_use=colors)
 
@@ -486,8 +486,8 @@ for(i in 1:length(pathway.show))
 for(i in 1:length(pathway.show))
 {    
     plot_STcellchat(cellchat, cell_dist, 
-                    w=5400, h=4100, xoff=8200, yoff=11200, 
-                    im, x_scale=0.1,
+                    w=9000, h=5000, xoff=15500, yoff=11500,
+                    im, x_scale=0.1, lwd=20,
                     plot_object=pathway.show[i], 
                     direction="outgoing", color_use=colors)
 }
