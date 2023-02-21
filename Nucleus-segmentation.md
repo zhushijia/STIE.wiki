@@ -55,11 +55,13 @@ split_image(image=image_path, split_dir=split_dir,
 #             spot_coordinates = spot_coordinates,
 #             w=3000, h=3000, margin=100, x_scale=1 )
 
+
+## run imageJ macro on each split image in the split_dir
 run_imageJ_plugin(
         imageJ = "/archive/SCCC/Hoshida_lab/s184554/Code/github/ImageJ/Fiji_MultiOran/ImageJ-linux64",
         plugin_macro = NULL,
         split_image_dir = split_dir, 
-        pattern="jpg$" )
+        pattern="tif$" )
 ```
 
 After running the above codes, the segmentation results will be generated for each split image, including morphological values and masking images.
