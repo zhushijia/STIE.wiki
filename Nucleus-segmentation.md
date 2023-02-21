@@ -35,12 +35,16 @@ To reduce memory consumption, STIE runs the `split_image()` function to split th
 Following up, the deepImageJ “Multi-Organ Nucleus Segmentation model” is run for each split image. The cell location and morphology features were extracted for every single cell using ImageJ ROI Manager. The imageJ macro was incorporated into `run_imageJ_plugin()` function to perform the nucleus segmentation. 
 The absolute path of `Fiji_MultiOrgan/ImageJ-linux64` in the above installation will be used in the `run_imageJ_plugin()` function to run the imageJ macro. Moreover, the user should specify a folder `split_dir` to save the intermediate results. 
 
+
+Two high-resolution images used as examples, `CytAssist_FFPE_Mouse_Brain_Rep1_tissue_image.tif` and 'CytAssist_FFPE_Mouse_Brain_Rep2_tissue_image.tif' of two mouse brain consecutive sections are downloaded from the 10X Genomics public data: [section 1](https://www.10xgenomics.com/resources/datasets/mouse-brain-coronal-section-1-ffpe-2-standard) and  for the mouse brain [section 2](https://www.10xgenomics.com/resources/datasets/mouse-brain-coronal-section-2-ffpe-2-standard). 
+
 ```{r}
 library(STIE)
 library(magick)
 library(EBImage)
 
 ## split image & run imageJ plugin
+## image_path specifies the path to the high-resolution H&E image
 split_image(image=image_path, split_dir=split_dir, 
             w=3000, h=3000, margin=100, x_scale=1 )
 
