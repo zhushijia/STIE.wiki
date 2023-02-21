@@ -29,7 +29,7 @@ Select `Edit > Options > Memory&Threads...` from the menu bar.
 * Figure imageJ/Fiji memory and threads setting.
 
 
-### 3.2 Nucleus segmentation in STIE
+### 2 Split the large image and perform nucleus segmentation for split images
 
 To reduce memory consumption, STIE runs the `split_image()` function to split the large H&E images into small images of 3000x3000 pixels. To avoid cells being split on the image boundary, each split image has four 100-pixel margins overlapping with its adjacent ones. The overlapped cells are checked from the four 100-pixel margins based on their location distance and cell diameter. The larger cell among overlapped cells was kept for the following analysis. 
 Following up, the deepImageJ “Multi-Organ Nucleus Segmentation model” is run for each split image. The cell location and morphology features were extracted for every single cell using ImageJ ROI Manager. The imageJ macro was incorporated into `run_imageJ_plugin()` function to perform the nucleus segmentation. 
@@ -61,6 +61,8 @@ After running the above codes, the segmentation results will be generated for ea
 <img width="1903" alt="Screen Shot 2023-02-14 at 22 17 54" src="https://user-images.githubusercontent.com/5418417/218928916-a42ca302-5fde-4d0f-834b-c05db18b14f8.png">
 
 ![split_image](https://user-images.githubusercontent.com/5418417/169028287-8543a548-a332-4850-be6f-f7deceb2bceb.jpg)
+
+### 3 Aggregate information from split images
 
 Next, we aggregate the results from the split images and remove the redundancy from the overlapping margins. 
 
