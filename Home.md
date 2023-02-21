@@ -530,6 +530,8 @@ mses = lapply(scores_las, function(scores) lapply(scores, function(s) sqrt(s$mse
 ############################################################
 ##### Visualization
 ############################################################
+par(mfrow=c(1,1))
+par(mar=c(3,3,3,3))
 cols = get_my_colors(length(scores_las), mode=2)
 barx = as.numeric(names(scores_las[[1]]))*2
 errplot(mses[[1]],barx=barx, col=cols[1], xlab='bona file spot size (x55um)', ylab="RMSE")
