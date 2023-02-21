@@ -526,7 +526,7 @@ mses = lapply(scores_las, function(scores) lapply(scores, function(s) sqrt(s$mse
 ############################################################
 ##### Visualization
 ############################################################
-errplot <- function(X, barx = c(1:length(X)), ylab="", line=T, ylim=NULL, col='black')
+errplot <- function(X, barx = c(1:length(X)), xlab="", ylab="", line=T, ylim=NULL, col='black')
 {
     m <- sapply(X,function(x) mean(x) )
     se <- sapply(X,function(x) {
@@ -536,7 +536,7 @@ errplot <- function(X, barx = c(1:length(X)), ylab="", line=T, ylim=NULL, col='b
     if( is.null(ylim) ) ylim=range( c( m-se, m+se) )
     
     if(line) {
-        plot( barx, m, type="b", ylim=ylim, xlim=range(barx)+c(0,1), axes=FALSE, ylab=ylab, col='white', cex=0.5, xlab='' )
+        plot( barx, m, type="b", ylim=ylim, xlim=range(barx)+c(0,1), axes=FALSE, xlab=xlab, ylab=ylab, col='white', cex=0.5 )
         axis(side=1,at=barx,label=names(X),las=3)
         axis(side=2)
     } 
@@ -551,7 +551,7 @@ errplot <- function(X, barx = c(1:length(X)), ylab="", line=T, ylim=NULL, col='b
 
 cols = get_my_colors(length(scores_las), mode=2)
 barx = as.numeric(names(scores_las[[1]]))*2
-errplot(mses[[1]],barx=barx, col=cols[1], ylab="RMSE")
+errplot(mses[[1]],barx=barx, col=cols[1], xlab='bona file spot size', ylab="RMSE")
 lapply( 2:length(mses), function(i) errplot(mses[[i]],barx=barx+(i-1)*0.1, line=F, col=cols[i]) )
 legend( "topright", legend=lambdas, col=cols, pch=16 )
 
