@@ -61,10 +61,10 @@ run_imageJ_plugin(
 ```
 
 After running the above codes, the segmentation results will be generated for each split image, including morphological values and masking images.
+<img width="1606" alt="Screen Shot 2023-02-21 at 1 50 05 AM" src="https://user-images.githubusercontent.com/5418417/220281563-d426ca77-7076-41e1-a374-1452077e1095.png">
 
-<img width="1903" alt="Screen Shot 2023-02-14 at 22 17 54" src="https://user-images.githubusercontent.com/5418417/218928916-a42ca302-5fde-4d0f-834b-c05db18b14f8.png">
+<img width="1273" alt="Screen Shot 2023-02-21 at 1 50 11 AM" src="https://user-images.githubusercontent.com/5418417/220281576-e9848300-d523-43f6-9b80-8b4683108c69.png">
 
-![split_image](https://user-images.githubusercontent.com/5418417/169028287-8543a548-a332-4850-be6f-f7deceb2bceb.jpg)
 
 ### 3 Aggregate information from split images
 
