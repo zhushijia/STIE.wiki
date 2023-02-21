@@ -586,7 +586,11 @@ paths = STIE_search(ST_expr, Signature, cells_on_spot,
                     lambdas=lambdas, min_cells=5, criterion = criterion )    
 
 names(paths)
-
+#> [1] "0" "10" "100" "1000" "10000" "1e+05" "1e+06"
+names(paths[["0"]])
+#> [1] "ordered_features" "results" "scores" "results_ord1" "scores_ord1" "values" "logLik" "logLikMorph" "criterion"          
+paths[["0"]]$ordered_features
+#> [1] "shape" "size"
 ```
 
 <img width="1068" alt="Screen Shot 2023-02-21 at 12 12 44 AM" src="https://user-images.githubusercontent.com/5418417/220262242-2f83e60d-d78b-43dc-9415-b5eb08a13a3e.png">
