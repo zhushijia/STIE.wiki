@@ -1,11 +1,11 @@
 
-## 3. Nucleus segmentation based on H&E image
+## Nucleus segmentation based on H&E image
 STIE takes as input (but is not limited to) the nucleus segmentation implemented in the DeepImageJ, called “Multi-Organ Nucleus Segmentation model.” It is proposed by “Multi-Organ Nucleus Segmentation Challenge”, to train the generalized nucleus segmentation model in H&E stained tissue images. Following up, the nucleus location along with the nucleus morphological features were extracted for every single nucleus. 
 
-### 3.1 Installation of “Multi-Organ Nucleus Segmentation model by DeepImageJ”
+### 1. Installation of “Multi-Organ Nucleus Segmentation model by DeepImageJ”
 
-With no need to install, users only need to download and unzip [Fiji_MultiOrgan](https://www.dropbox.com/s/6mmix9l9i2cskww/Fiji_MultiOrgan.zip?dl=0) in one step. 
-Of note, such installment file only works for Linux. 
+With no need to install, users only need to download and unzip [Fiji_MultiOrgan](https://www.dropbox.com/s/6mmix9l9i2cskww/Fiji_MultiOrgan.zip?dl=0) in one step, 
+which works for Linux with X11. 
 
 The above file has included the following installments:
 1. download and install [ImageJ/Fiji](https://imagej.net/software/fiji/)
@@ -13,7 +13,7 @@ The above file has included the following installments:
 1. install imageJ plugin [starDist](https://imagej.net/plugins/stardist), if not yet
 1. install ["Multi-Organ Nucleus Segmentation model"](https://bioimage.io/#/?type=all&tags=multi-organ) in deepImageJ
 
-Thus, users can go to the folder of "Fiji_MultiOrgan", and run Fiji as test.
+Thus, users can go to the folder of "Fiji_MultiOrgan", and run Fiji as a test. Please keep in mind the location of `Fiji_MultiOrgan/ImageJ-linux64`, which will be used to run the imageJ macro below.
 
 ```{r}
 cd Fiji_MultiOrgan
@@ -22,8 +22,7 @@ cd Fiji_MultiOrgan
 <img width="1913" alt="Screen Shot 2023-02-14 at 21 47 31" src="https://user-images.githubusercontent.com/5418417/218924174-fa865162-e4db-45b7-9174-eb29cfd442ea.png">
 * Figure run imageJ/Fiji with DeepImageJ "Multi-Organ Nucleus Segmentation" model.
 
-
-Users may also want to tweak the memory and threads for ImageJ, in case that the memory is insufficient when processing large images.
+Users may also want to tweak the memory and threads for ImageJ, in case the memory is insufficient when processing large images.
 Select `Edit > Options > Memory&Threads...` from the menu bar.
 
 <img width="1908" alt="Screen Shot 2023-02-14 at 22 02 15" src="https://user-images.githubusercontent.com/5418417/218926281-dad747b6-b145-4e93-a661-beb652e947d8.png">
@@ -32,9 +31,9 @@ Select `Edit > Options > Memory&Threads...` from the menu bar.
 
 ### 3.2 Nucleus segmentation in STIE
 
-To reduce memory consumption, STIE run the `split_image()` function to split the large H&E images into small images of 3000x3000 pixels. To avoid that cells are split on the image boundary, each split image has four 100-pixel margins overlapping with its adjacent ones. The overlapped cells are checked from the four 100-pixel margins based on their location distance and cell diameter. The larger cell among overlapped cells was kept for the following analysis. 
+To reduce memory consumption, STIE runs the `split_image()` function to split the large H&E images into small images of 3000x3000 pixels. To avoid cells being split on the image boundary, each split image has four 100-pixel margins overlapping with its adjacent ones. The overlapped cells are checked from the four 100-pixel margins based on their location distance and cell diameter. The larger cell among overlapped cells was kept for the following analysis. 
 Following up, the deepImageJ “Multi-Organ Nucleus Segmentation model” is run for each split image. The cell location and morphology features were extracted for every single cell using ImageJ ROI Manager. The imageJ macro was incorporated into `run_imageJ_plugin()` function to perform the nucleus segmentation. 
-The installation location of `Fiji_MultiOrgan/ImageJ-linux64` in above steps will be used in the `run_imageJ_plugin()` function to run the imageJ macro. Moreover, the user should specify a folder `feature_dir` to save the intermediate results. 
+The absolute path of `Fiji_MultiOrgan/ImageJ-linux64` in the above installation will be used in the `run_imageJ_plugin()` function to run the imageJ macro. Moreover, the user should specify a folder `split_dir` to save the intermediate results. 
 
 ```{r}
 library(STIE)
@@ -42,18 +41,18 @@ library(magick)
 library(EBImage)
 
 ## split image & run imageJ plugin
-split_image(image=image_path, split_dir=feature_dir, 
+split_image(image=image_path, split_dir=split_dir, 
             w=3000, h=3000, margin=100, x_scale=1 )
 
 ## if spot_coordinates specified, then only split image covered by the spots
-# split_image(image=image_path, split_dir=feature_dir, 
+# split_image(image=image_path, split_dir=split_dir, 
 #             spot_coordinates = spot_coordinates,
 #             w=3000, h=3000, margin=100, x_scale=1 )
 
 run_imageJ_plugin(
         imageJ = "/archive/SCCC/Hoshida_lab/s184554/Code/github/ImageJ/Fiji_MultiOran/ImageJ-linux64",
         plugin_macro = NULL,
-        split_image_dir = feature_dir, 
+        split_image_dir = split_dir, 
         pattern="jpg$" )
 ```
 
@@ -63,10 +62,10 @@ After running the above codes, the segmentation results will be generated for ea
 
 ![split_image](https://user-images.githubusercontent.com/5418417/169028287-8543a548-a332-4850-be6f-f7deceb2bceb.jpg)
 
-Next, we aggregate the results from the split images, and remove the redundancy from the overlapping margins. 
+Next, we aggregate the results from the split images and remove the redundancy from the overlapping margins. 
 
 ```{r}
-cell_info <- merge_feature( feature_dir )
+cell_info <- merge_feature( split_dir )
 morphology_fts <- cell_info$cell_feature
 cell_contour <- cell_info$cell_contour
 morphology_fts$pixel_x <- morphology_fts$X
@@ -74,12 +73,7 @@ morphology_fts$pixel_y <- morphology_fts$Y
 
 ## merge_feature may take some time, so, it is recommended to save it,
 ## and load it once the users rerun the STIE later on
-save(cell_info, file=paste0(feature_dir,"/cell_info.RData"))
+save(cell_info, file=paste0(split_dir,"/cell_info.RData"))
 ```
-
-
-
-
-
 
 > [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
