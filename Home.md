@@ -551,11 +551,14 @@ errplot <- function(X, barx = c(1:length(X)), xlab="", ylab="", line=T, ylim=NUL
 
 cols = get_my_colors(length(scores_las), mode=2)
 barx = as.numeric(names(scores_las[[1]]))*2
-errplot(mses[[1]],barx=barx, col=cols[1], xlab='bona file spot size', ylab="RMSE")
+errplot(mses[[1]],barx=barx, col=cols[1], xlab='bona file spot size (x55um)', ylab="RMSE")
 lapply( 2:length(mses), function(i) errplot(mses[[i]],barx=barx+(i-1)*0.1, line=F, col=cols[i]) )
 legend( "topright", legend=lambdas, col=cols, pch=16 )
 
 ```
+<img width="1629" alt="Screen Shot 2023-02-20 at 8 51 57 PM" src="https://user-images.githubusercontent.com/5418417/220235529-3264d217-d8f4-4810-8048-b03fe8630355.png">
+
+
 > [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
 
 ## 8 Grid search for `𝝺` and nuclear morphological features  
