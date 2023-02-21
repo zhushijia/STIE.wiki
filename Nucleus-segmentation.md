@@ -13,7 +13,7 @@ The above file has included the following installments:
 1. install imageJ plugin [starDist](https://imagej.net/plugins/stardist)
 1. install ["Multi-Organ Nucleus Segmentation model"](https://bioimage.io/#/?type=all&tags=multi-organ) in deepImageJ
 
-Thus, users can go to the folder of "Fiji_MultiOrgan", and run Fiji as a test. Please keep in mind the location of `Fiji_MultiOrgan/ImageJ-linux64`, which will be used to run the imageJ macro below.
+Thus, users can go to the folder of "Fiji_MultiOrgan", and run Fiji as a test. Please keep in mind the absolute path of `Fiji_MultiOrgan/ImageJ-linux64`, which will be used to run the imageJ macro below.
 
 ```{r}
 cd Fiji_MultiOrgan
