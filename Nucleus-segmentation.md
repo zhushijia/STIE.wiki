@@ -1,5 +1,5 @@
 
-## Nucleus segmentation based on H&E image
+## Nucleus segmentation from the H&E image
 STIE takes as input (but is not limited to) the nucleus segmentation implemented in the DeepImageJ, called “Multi-Organ Nucleus Segmentation model.” It is proposed by “Multi-Organ Nucleus Segmentation Challenge”, to train the generalized nucleus segmentation model in H&E stained tissue images. Following up, the nucleus location along with the nucleus morphological features were extracted for every single nucleus. 
 
 ### 1. Installation of “Multi-Organ Nucleus Segmentation model by DeepImageJ”
@@ -29,7 +29,7 @@ Select `Edit > Options > Memory&Threads...` from the menu bar.
 * Figure imageJ/Fiji memory and threads setting.
 
 
-### 2 Split the large image and perform nucleus segmentation for split images
+### 2 Split the large image and segment the nucleus for split images
 
 To reduce memory consumption, STIE runs the `split_image()` function to split the large H&E images into small images of 3000x3000 pixels. To avoid cells being split on the image boundary, each split image has four 100-pixel margins overlapping with its adjacent ones. The overlapped cells are checked from the four 100-pixel margins based on their location distance and cell diameter. The larger cell among overlapped cells was kept for the following analysis. 
 Following up, the deepImageJ “Multi-Organ Nucleus Segmentation model” is run for each split image. The cell location and morphology features were extracted for every single cell using ImageJ ROI Manager. The imageJ macro was incorporated into `run_imageJ_plugin()` function to perform the nucleus segmentation. 
