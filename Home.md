@@ -556,7 +556,8 @@ lapply( 2:length(mses), function(i) errplot(mses[[i]],barx=barx+(i-1)*0.1, line=
 legend( "topright", legend=lambdas, col=cols, pch=16 )
 
 ```
-<img width="1629" alt="Screen Shot 2023-02-20 at 8 51 57 PM" src="https://user-images.githubusercontent.com/5418417/220235529-3264d217-d8f4-4810-8048-b03fe8630355.png">
+
+<img width="1121" alt="Screen Shot 2023-02-20 at 8 51 57 PM" src="https://user-images.githubusercontent.com/5418417/220235690-81bf2225-2097-42e6-b27b-6e1d790b7468.png">
 
 
 > [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
