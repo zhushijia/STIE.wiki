@@ -8,7 +8,7 @@
 1. [Single-cell level clustering in Spatial transcriptomics](https://github.com/zhushijia/STIE/wiki#5-single-cell-level-clustering-in-spatial-transcriptomics)
 1. [Spatially resolved cell-cell interaction](https://github.com/zhushijia/STIE/wiki#6-spatially-resolved-cell-cell-interaction)
 1. [Bona fide spot size `𝝲`](https://github.com/zhushijia/STIE/wiki#6-bona-fide-spot-size-%F0%9D%9D%B2)
-1. [Grid search for `𝝺` and nuclear morphological features](https://xxxx)
+1. [Grid search for `𝝺` and nuclear morphological features](https://github.com/zhushijia/STIE/wiki#7-grid-search-for-%F0%9D%9D%BA-and-nuclear-morphological-features)
 
 
 ***
