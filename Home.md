@@ -557,8 +557,7 @@ legend( "topright", legend=lambdas, col=cols, pch=16 )
 
 ```
 
-<img width="1121" alt="Screen Shot 2023-02-20 at 8 51 57 PM" src="https://user-images.githubusercontent.com/5418417/220235690-81bf2225-2097-42e6-b27b-6e1d790b7468.png">
-
+<img width="1173" alt="Screen Shot 2023-02-21 at 12 04 56 AM" src="https://user-images.githubusercontent.com/5418417/220261538-aa2f82e2-2fac-4d89-a104-28cc0846f6e8.png">
 
 > [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
 
@@ -589,6 +588,9 @@ paths = STIE_search(ST_expr, Signature, cells_on_spot,
 names(paths)
 
 ```
+
+<img width="1162" alt="Screen Shot 2023-02-21 at 12 04 59 AM" src="https://user-images.githubusercontent.com/5418417/220261518-1b880fc6-7065-48ae-a894-f7954009b304.png">
+
 > [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
 
 
