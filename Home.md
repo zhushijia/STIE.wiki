@@ -529,29 +529,6 @@ mses = lapply(scores_las, function(scores) lapply(scores, function(s) sqrt(s$mse
 ############################################################
 ##### Visualization
 ############################################################
-errplot <- function(X, barx = c(1:length(X)), xlab="", ylab="", line=T, ylim=NULL, col='black')
-{
-    m <- sapply(X,function(x) mean(x) )
-    se <- sapply(X,function(x) {
-        sd(x)/sqrt(length(x))
-    } )
-    
-    if( is.null(ylim) ) ylim=range( c( m-se, m+se) )
-    
-    if(line) {
-        plot( barx, m, type="b", ylim=ylim, xlim=range(barx)+c(0,1), axes=FALSE, xlab=xlab, ylab=ylab, col='white', cex=0.5 )
-        axis(side=1,at=barx,label=names(X),las=3)
-        axis(side=2)
-    } 
-    
-    lines( barx, m, col=col, cex=0.5 )
-    points( barx, m, pch=1, cex=1, col=1 )
-    points( barx, m, pch=16, cex=1, col=col )
-    arrows(barx , m+se, barx , m, angle=0, code=3, length=0.05, col=col )
-    arrows(barx , m-se, barx , m, angle=0, code=3, length=0.05, col=col )
-    
-}
-
 cols = get_my_colors(length(scores_las), mode=2)
 barx = as.numeric(names(scores_las[[1]]))*2
 errplot(mses[[1]],barx=barx, col=cols[1], xlab='bona file spot size (x55um)', ylab="RMSE")
