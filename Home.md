@@ -62,28 +62,28 @@ STIE takes the follows as input:
 ## 3. Nucleus segmentation based on H&E image
 STIE takes as input (but is not limited to) the nucleus segmentation implemented in the DeepImageJ, called “Multi-Organ Nucleus Segmentation model.” Please see [here](https://github.com/zhushijia/STIE/wiki/Nucleus-segmentation) for the installation.
 
-The installation location of `ImageJ/Fiji.app/ImageJ-linux64` in above steps will be used in the `run_imageJ_plugin()` function to run the imageJ macro. Moreover, the user should specify a folder `feature_dir` to save the intermediate results. 
+The installation location of `ImageJ/Fiji.app/ImageJ-linux64` in above steps will be used in the `run_imageJ_plugin()` function to run the imageJ macro. Moreover, the user should specify a folder `split_dir` to save the intermediate results. 
 
 ```{r}
 library(magick)
 library(EBImage)
 
 ## split image & run imageJ plugin
-split_image(image=image_path, split_dir=feature_dir, 
+split_image(image=image_path, split_dir=split_dir, 
             w=3000, h=3000, margin=100, x_scale=1 )
 
 ## if spot_coordinates specified, then only split image covered by the spots
-# split_image(image=image_path, split_dir=feature_dir, 
+# split_image(image=image_path, split_dir=split_dir, 
 #             spot_coordinates = spot_coordinates,
 #             w=3000, h=3000, margin=100, x_scale=1 )
 
 run_imageJ_plugin(
         imageJ = "/archive/SCCC/Hoshida_lab/s184554/Code/github/ImageJ/Fiji.app/ImageJ-linux64",
         plugin_macro = NULL,
-        split_image_dir = feature_dir, 
+        split_image_dir = split_dir, 
         pattern="jpg$" )
 
-cell_info <- merge_feature( feature_dir )
+cell_info <- merge_feature( split_dir )
 morphology_fts <- cell_info$cell_feature
 cell_contour <- cell_info$cell_contour
 morphology_fts$pixel_x <- morphology_fts$X
@@ -91,7 +91,7 @@ morphology_fts$pixel_y <- morphology_fts$Y
 
 ## merge_feature may take some time, so, it is recommended to save it,
 ## and load it once the users rerun the STIE later on
-save(cell_info, file=paste0(feature_dir,"/cell_info.RData"))
+save(cell_info, file=paste0(split_dir,"/cell_info.RData"))
 ```
 > [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
 
