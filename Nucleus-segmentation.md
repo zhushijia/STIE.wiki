@@ -10,7 +10,7 @@ which works for Linux with X11.
 The above file has included the following installments:
 1. download and install [ImageJ/Fiji](https://imagej.net/software/fiji/)
 1. install imageJ plugin [deepImageJ](https://deepimagej.github.io/deepimagej/download.html)
-1. install imageJ plugin [starDist](https://imagej.net/plugins/stardist), if not yet
+1. install imageJ plugin [starDist](https://imagej.net/plugins/stardist)
 1. install ["Multi-Organ Nucleus Segmentation model"](https://bioimage.io/#/?type=all&tags=multi-organ) in deepImageJ
 
 Thus, users can go to the folder of "Fiji_MultiOrgan", and run Fiji as a test. Please keep in mind the location of `Fiji_MultiOrgan/ImageJ-linux64`, which will be used to run the imageJ macro below.
