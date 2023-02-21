@@ -28,8 +28,6 @@ Select `Edit > Options > Memory&Threads...` from the menu bar.
 <img width="1637" alt="Screen Shot 2023-02-21 at 1 57 14 AM" src="https://user-images.githubusercontent.com/5418417/220283017-bdb4b165-d8bf-45e7-96e0-7d54d6cbcd08.png">
 
 
-* Figure imageJ/Fiji memory and threads setting.
-
 
 ### 2 Split the large image and segment the nucleus for split images
 
