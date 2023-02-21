@@ -372,7 +372,7 @@ plot_sub_image(im=im, w=9000, h=5000, xoff=15500, yoff=11500,
 ## 6. Spatially resolved cell-cell interaction
 Given the STIE-obtained single cells with spatial information retained, we further investigated the spatially resolved cell-cell interaction on the tissue. We adapted CellChat, a toolkit and a database of interactions among ligands, receptors, and their cofactors, to quantitatively infer the cell-cell interaction, and meanwhile, take into account the cell spatial information.
 
-We first calculate the distance between cells. Here, we use 3nm as a cutoff of cell-cell distance to determine the potential cell-cell interaction. Users can specify other cutoffs depending on the specific biological mechanism.
+We first calculate the distance between cells. Here, we use 20nm as a cutoff of cell-cell distance to determine the potential cell-cell interaction. Users can specify other cutoffs depending on the specific biological mechanism.
 
 ```{r}
 #### get cells within each spot based on cellular coordinates and spot coordinates
@@ -382,7 +382,7 @@ ref_1nm = spot_radius*2/55
 STIE_result = result_deconv
 cell_dist = calculate_cell_dist(cells_on_spot = STIE_result$cells_on_spot, 
                                 dist_type="boundary", 
-                                dist_cutoff=3*ref_1nm,
+                                dist_cutoff=20*ref_1nm,
                                 axis="Major" )
 
 #### convert the distance into the unit of nm
@@ -402,15 +402,16 @@ ht2 <- netAnalysis_signalingRole_heatmap(cellchat, color.use=colors, pattern = "
 ht1[1:30,] + ht2[1:30,]
 ```
 
-![2](https://user-images.githubusercontent.com/5418417/168784486-a6ef9f26-3ca8-4614-a64b-83937eb7cd65.jpg)
+<img width="1619" alt="Screen Shot 2023-02-20 at 7 14 29 PM" src="https://user-images.githubusercontent.com/5418417/220223459-6c44dd4e-7a6b-4e49-84d0-1fa935dbf088.png">
+
 
 ```{r}
 ## draw the Circos plot of static cell-cell interaction weights/strength 
 ## and spatially resolved cell-cell interaction weights/strength
 netVisual_STcellchat(cellchat, cell_dist, STIE_result$cell_types, color_use=colors)
 ```
-![3](https://user-images.githubusercontent.com/5418417/170847285-b0b50e68-e77c-4c44-be75-fb63e1640231.jpg)
 
+<img width="1393" alt="Screen Shot 2023-02-20 at 7 14 28 PM" src="https://user-images.githubusercontent.com/5418417/220223508-463f8a45-0f61-4d9d-9ea0-7e4583addf2b.png">
 
 To simplify the interpretation of complex intercellular interactions, we used non-negative matrix factorization (NMF) implemented by CellChat to identify the global interaction patterns beyond only exploring individual pathways. Both Cophenetic and Silhouette metrics begin to drop suddenly when the number of sending and receiving patterns are 5, suggesting the suitable number of patterns .
 
@@ -422,8 +423,8 @@ selectK(cellchat, pattern = "outgoing")
 selectK(cellchat, pattern = "incoming")
 ```
 
-![Cop1](https://user-images.githubusercontent.com/5418417/168798921-25d0f3d5-0bc0-4a95-ba30-5022f1bd828e.jpg)
-![Cop2](https://user-images.githubusercontent.com/5418417/168798956-3cc29143-72fe-44f0-892b-3cb9e801eda4.jpg)
+
+<img width="1434" alt="Screen Shot 2023-02-20 at 7 18 59 PM" src="https://user-images.githubusercontent.com/5418417/220223857-9fa00ea1-158f-4478-bc68-0722348aba61.png">
 
 The heatmap of contribution of pathways (up) and cell types (bottom) to the pattern of sender and receiver. 
 
@@ -433,7 +434,8 @@ plot.new()
 cellchat <- identifyCommunicationPatterns(cellchat, pattern = "outgoing", k = 5, color.use=colors)
 ```
 
-![4](https://user-images.githubusercontent.com/5418417/168784506-a2be2183-aeef-46c2-beca-9580f4871b19.jpg)
+
+<img width="1636" alt="Screen Shot 2023-02-20 at 7 19 01 PM" src="https://user-images.githubusercontent.com/5418417/220223841-99ad0ed9-2269-4524-9e06-127f8c7d6f00.png">
 
 ```{r}
 ## The receiving patterns at k=5
@@ -441,7 +443,7 @@ plot.new()
 cellchat <- identifyCommunicationPatterns(cellchat, pattern = "incoming", k = 5, color.use=colors)
 ```
 
-![5](https://user-images.githubusercontent.com/5418417/168784513-66b62855-eeca-40ea-a025-0169d33bd46c.jpg)
+<img width="1624" alt="Screen Shot 2023-02-20 at 7 19 01 PM 1" src="https://user-images.githubusercontent.com/5418417/220223824-ce1b974a-261e-47b4-b8af-36f4edb977c5.png">
 
 We plot the global sending and receiving patterns. Of note, 
 
@@ -465,12 +467,11 @@ for(i in 1:c(4,3,2,1,5))
 }
 ```
 
-![6](https://user-images.githubusercontent.com/5418417/168784527-3f9f9370-6abf-490f-aea0-149e2175e215.jpg)
-
+<img width="1543" alt="Screen Shot 2023-02-20 at 7 04 49 PM" src="https://user-images.githubusercontent.com/5418417/220224103-00d6df70-ad34-45ff-8fc1-64bcf230a14c.png">
 
 ```{r}
 ## We plot the sending and receiving signals for specific pathways of interest. 
-pathway.show <- c("NRXN", "CNTN", "PSAP")
+pathway.show <- c("NRXN", "CADM", "PTN")
 
 ## sending pathway signal
 for(i in 1:length(pathway.show))
@@ -491,9 +492,7 @@ for(i in 1:length(pathway.show))
                     direction="outgoing", color_use=colors)
 }
 ```
-
-![7](https://user-images.githubusercontent.com/5418417/168799451-2f7228df-f757-49c9-a9d5-62112855c5b2.jpg)
-> [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
+<img width="1018" alt="Screen Shot 2023-02-20 at 7 04 51 PM" src="https://user-images.githubusercontent.com/5418417/220222733-78c2d5a8-ee51-4360-8065-b1fb1ed587b4.png">
 
 ## 6 Bona fide spot size `𝝲`
 
