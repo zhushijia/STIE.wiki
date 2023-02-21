@@ -43,14 +43,13 @@ library(ggalluvial)
 ## 2. STIE input
 
 STIE has two hyperparameters, 𝝺 and 𝝲, representing the shrinkage penalty for nuclear morphology, and the area surrounding the center of the spot, respectively. 
-1. `𝝺` this parameter penalizes the difference between gene expression- and nuclear morphology-predicted cell type proportion. STIE chooses 𝝺 to tweak the contribution of gene expression and cellular morphology to the final model fitting. 
-1. `𝝲` by modulating this parameter, STIE aims to find the group of cells which are covered by the spot and can best fit the gene expression of the spot.
+1. `𝝺` this parameter penalizes the difference between gene expression- and nuclear morphology-predicted cell type proportion. STIE chooses 𝝺 to tweak the contribution of gene expression and cellular morphology to the final model fitting. Please see its selection from [here]().
+1. `𝝲` by modulating this parameter, STIE aims to find the group of cells which are covered by the spot and can best fit the gene expression of the spot. Please see its selection from [here]().
 
 STIE takes the follows as input:  
-* `nuclear coordinates` the spatial coordinates of nuclei
-* `nuclear morphology` the nuclear morphological features of nuclei
+* `nuclear coordinates and morphology` the spatial coordinates and morphological features of the nuclei
 * `spot-level gene expression` the gene expression on spots
-* `cell-type transcriptomic signature` the cell-type signature derived from scRNA-seq data
+* `cell-type transcriptomic signature` the cell-type transcriptomic signature derived from scRNA-seq data
 
 > [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
 
@@ -62,7 +61,7 @@ STIE takes the follows as input:
 ## 3. Nucleus segmentation based on H&E image
 STIE takes as input (but is not limited to) the nucleus segmentation implemented in the DeepImageJ, called “Multi-Organ Nucleus Segmentation model.” Please see [here](https://github.com/zhushijia/STIE/wiki/Nucleus-segmentation) for the installation.
 
-The installation location of `ImageJ/Fiji.app/ImageJ-linux64` in above steps will be used in the `run_imageJ_plugin()` function to run the imageJ macro. Moreover, the user should specify a folder `split_dir` to save the intermediate results. 
+The location of `ImageJ/Fiji.app/ImageJ-linux64` in the above installation will be used in the `run_imageJ_plugin()` function to run the imageJ macro. Moreover, the user should specify a folder `split_dir` to save the intermediate results. 
 
 ```{r}
 library(magick)
@@ -97,7 +96,7 @@ save(cell_info, file=paste0(split_dir,"/cell_info.RData"))
 
 ## 4. Single-cell level deconvolution in spatial transcriptomics
 We take the mouse brain hippocampus as an example. The 10X CytAssist Spatial Gene Expression (V2 Chemistry) FFPE data is downloaded from the 10x Genomics public dataset [section 1](https://www.10xgenomics.com/resources/datasets/mouse-brain-coronal-section-1-ffpe-2-standard) and [section 2](https://www.10xgenomics.com/resources/datasets/mouse-brain-coronal-section-2-ffpe-2-standard). 
-The raw data 10X Visium FFPE is preprocessed using [spaceranger (>=2.0)](https://support.10xgenomics.com/spatial-gene-expression/software/pipelines/latest/using/count). The preprocessed data will be generated in the count/sample/outs directory. We used the following code to load the spot gene expression and spot coordinates. 
+The raw data 10X Visium FFPE has been preprocessed using [spaceranger (>=2.0)](https://support.10xgenomics.com/spatial-gene-expression/software/pipelines/latest/using/count). The preprocessed data will be generated in the count/sample/outs directory. As a testing, we have saved the spot-level gene expression, nuclear morphological information, and the cell-type transcriptomic signature in the STIE package. 
 
 ```{r}
 STIE.dir = system.file(package = "STIE")
@@ -171,7 +170,7 @@ head(cells_on_spot, 3)
 #> -1.1569367 0.6528751 CTGGTGATCGCCGTAG-1 2.1746697
 ```
 
-Load mouse brain hippocampus scRNA-seq derived cell type transcriptomic signatures. We run STIE deconvolution by setting `known_signature=TRUE` and `known_cell_types=FALSE`. We set `lambda=0` and `steps=30` for EM algorithm iteration. 
+Load mouse brain hippocampus scRNA-seq-derived cell type transcriptomic signatures. We run STIE deconvolution by setting `known_signature=TRUE` and `known_cell_types=FALSE`. We set `lambda=0` and `steps=30` for EM algorithm iteration. 
 
 ```{r}
 #### here, we use two morphological features
@@ -194,7 +193,7 @@ names(result_deconv2)
 #> [6] "PME_uni_cell"   "cell_types"     "uni_cell_types" "Signature"      "cells_on_spot" 
 ```
 
-Users can use the `plot_sub_image()` function to overlay the single cells along with their cell types onto the image (downloaded from [10x Genomic public dataset](https://www.10xgenomics.com/resources/datasets/adult-mouse-brain-ffpe-1-standard-1-3-0)). Some of the useful visualization parameters are listed as following: 
+Users can use the `plot_sub_image()` function to overlay the single cells along with their cell types onto the image (downloaded from [section 1](https://www.10xgenomics.com/resources/datasets/mouse-brain-coronal-section-1-ffpe-2-standard) and [section 2](https://www.10xgenomics.com/resources/datasets/mouse-brain-coronal-section-2-ffpe-2-standard)). Some of the useful visualization parameters are listed as following: 
 
 * `x_scale` a numeric value from 0 to 1, representing the scaling factor for resizing image
 * `w` a numeric value representing the width for image cropping
@@ -228,15 +227,17 @@ contour = cell_contour[ match(names(cell_types), names(cell_contour)) ]
 #### plot the single cells along with their cell types onto the image
 colors = c("magenta", "blue", "green", "black", "orange")
 
+# plot spot coordinates
 plot_sub_image(im=im, w=9000, h=5000, xoff=15500, yoff=11500, x_scale=0.2, spot_coordinates=spot_coordinates,
                contour=contour, cell_types=cell_types, color_use=colors, plot_spot=T, plot_cell=F)
+# plot single cells
 plot_sub_image(im=im, w=9000, h=5000, xoff=15500, yoff=11500, x_scale=0.2, spot_coordinates=spot_coordinates,
                contour=contour, cell_types=cell_types, color_use=colors, plot_spot=F, plot_cell=T)
 
 ```
 
 
-Plot the mouse brain consecutive section
+Plot the mouse brain section2
 ```{r}
 #### read image
 # setwd("/archive/SCCC/Hoshida_lab/shared/fastq/SpatialTranscriptome/10X_public_dataset/V2_MouseBrainCoronalSection2_FFPE/")
@@ -251,9 +252,10 @@ contour_s2 = cell_contour_s2[ match(names(cell_types_s2), names(cell_contour_s2)
 
 #### plot the single cells along with their cell types onto the image
 colors = c("magenta", "blue", "green", "black", "orange")
-
+# plot spot coordinates
 plot_sub_image(im=im_s2, w=8200, h=4500, xoff=11000, yoff=7300, x_scale=0.2, spot_coordinates=spot_coordinates_s2, 
                contour=contour_s2, cell_types=cell_types_s2, color_use=colors, plot_spot=T, plot_cell=F)
+# plot single cells
 plot_sub_image(im=im_s2, w=8200, h=4500, xoff=11000, yoff=7300, x_scale=0.2, spot_coordinates=spot_coordinates, 
                contour=contour_s2, cell_types=cell_types_s2, color_use=colors, plot_spot=F, plot_cell=T)
 ```
@@ -308,11 +310,11 @@ lapply( fs, function(f) {
 
 ## 5. Single-cell level clustering in spatial transcriptomics
 Given no cell type transcriptomic signature, STIE can perform cell type clustering at the single-cell level, and meanwhile, estimate the gene expression signature for clusters. 
-The initial values of clusters are first given using the spot level clustering, e.g., K-means and Louvain clustering, the cells within the spot are assigned the same initial cluster, and the initial value of cluster signature was set to be the average gene expression of spots belonging to the cluster. In each iteration, the cluster signature was re-estimated in the M-step, and the cluster of each single cell was re-assigned in the E-step. 
-In the following example, we take the spot level Kmeans cluster at k=5 as initial value, and run STIE with by setting `known_signature` and `known_cell_types` as `FALSE`.
+The initial values of clusters are first given using the spot-level clustering, e.g., K-means, Louvain clustering, or SpaGCN, the cells within the spot are assigned the same initial cluster, and the initial value of cluster signature was set to be the average gene expression of spots belonging to the cluster. In each iteration, the cluster signature was re-estimated in the M-step, and the cluster of each single cell was re-assigned in the E-step. 
+In the following example, we take the spot-level cluster at k=5 as the initial value and run STIE with by setting `known_signature` and `known_cell_types` as `FALSE`.
 
 ```{r}
-#### choose Kmeans (k=5) on spot level gene expression
+#### choose Kmeans (k=5) on spot-level gene expression
 pc = prcomp(ST_expr)$x[,1:10]
 set.seed(1234)
 cluster = kmeans(pc,5)$cluster
@@ -320,15 +322,15 @@ cluster = data.frame( Barcode=names(cluster), Cluster=cluster )
 cluster = cluster[ match( as.character(spot_coordinates$barcode), as.character(cluster$Barcode)), ]
 
 head(cluster)
-#>                Barcode Cluster
-                              Barcode Cluster
-CTGGTGATCGCCGTAG-1 CTGGTGATCGCCGTAG-1       3
-CACTCAATAAGCCGAA-1 CACTCAATAAGCCGAA-1       3
-GCTATGCGTGAACGGT-1 GCTATGCGTGAACGGT-1       3
-CAGTTGCTCACGTGTC-1 CAGTTGCTCACGTGTC-1       3
-TCAGTATGTAGGACAA-1 TCAGTATGTAGGACAA-1       3
-ACCAAGTGATGGTGAG-1 ACCAAGTGATGGTGAG-1       3
+#>            Barcode Cluster
+#> CTGGTGATCGCCGTAG-1       3
+#> CACTCAATAAGCCGAA-1       3
+#> GCTATGCGTGAACGGT-1       3
+#> CAGTTGCTCACGTGTC-1       3
+#> TCAGTATGTAGGACAA-1       3
+#> ACCAAGTGATGGTGAG-1       3
 ```
+
 ```{r}              
 #### plot the Kmeans clustering on the spot
 colors2 = c("green", "black", "magenta", "orange", "blue")
@@ -338,13 +340,12 @@ plot_sub_image(im=im, w=9000, h=5000, xoff=15500, yoff=11500,
                plot_spot=T, plot_cell=F, spot_cols=spot_cols, fill_spot=T  )
 ```
 
-
 ```{r}
 #### take the cluster average gene expression as the initial value of the cluster signature
 ST_expr_ini = ST_expr[ match(as.character(cluster[,1]),rownames(ST_expr)), ]
 Signature_ini = t(apply(ST_expr_ini, 2, function(x) tapply(x,cluster[,2],mean) ))
 
-#### run STIE using "Signature_ini" as initial value and iteratively refine "Signature" 
+#### run STIE using "Signature_ini" as an initial value and iteratively refine "Signature" 
 #### by setting both "known_signature=FALSE" and "known_cell_types=FALSE"
 result_cluster = STIE(ST_expr, Signature_ini, cells_on_spot, features, lambda=0, steps=30, 
               known_signature=FALSE, known_cell_types=FALSE)
@@ -373,7 +374,7 @@ plot_sub_image(im=im, w=9000, h=5000, xoff=15500, yoff=11500,
 ## 6. Spatially resolved cell-cell interaction
 Given the STIE-obtained single cells with spatial information retained, we further investigated the spatially resolved cell-cell interaction on the tissue. We adapted CellChat, a toolkit and a database of interactions among ligands, receptors, and their cofactors, to quantitatively infer the cell-cell interaction, and meanwhile, take into account the cell spatial information.
 
-We first calculate the distance between cells. Here, we use 20nm as a cutoff of cell-cell distance to determine the potential cell-cell interaction. Users can specify other cutoffs depending on the specific biological mechanism.
+We first calculate the distance between cells. Here, since the cells were detected very sparsely, we use a relatively large cutoff, 20um to incorporate more potential cell-cell interactions. Users can specify other cutoffs depending on the specific biological mechanism.
 
 ```{r}
 #### get cells within each spot based on cellular coordinates and spot coordinates
@@ -389,7 +390,7 @@ cell_dist = calculate_cell_dist(cells_on_spot = STIE_result$cells_on_spot,
 #### convert the distance into the unit of nm
 cell_dist$d_nm = cell_dist$d/ref_1nm
 ```
-We adapt the cellchat to fit the spatial transcriptomics data to determine the spatially resolved cell type interaction. Here, we set `database="mouse"`, to specify both mouse STRINGdb protein-protein interaction database and mouse CellChat ligand-receptor database.
+We adapted the cellchat to fit the spatial transcriptomics data to determine the spatially resolved cell type interaction. Here, we set `database="mouse"`, to specify both the mouse STRINGdb protein-protein interaction database and the mouse CellChat ligand-receptor database.
 
 ```{r}
 library(CellChat)
@@ -414,7 +415,7 @@ netVisual_STcellchat(cellchat, cell_dist, STIE_result$cell_types, color_use=colo
 
 <img width="1393" alt="Screen Shot 2023-02-20 at 7 14 28 PM" src="https://user-images.githubusercontent.com/5418417/220223508-463f8a45-0f61-4d9d-9ea0-7e4583addf2b.png">
 
-To simplify the interpretation of complex intercellular interactions, we used non-negative matrix factorization (NMF) implemented by CellChat to identify the global interaction patterns beyond only exploring individual pathways. Both Cophenetic and Silhouette metrics begin to drop suddenly when the number of sending and receiving patterns are 5, suggesting the suitable number of patterns .
+To simplify the interpretation of complex intercellular interactions, we used non-negative matrix factorization (NMF) implemented by CellChat to identify the global interaction patterns beyond only exploring individual pathways. Both Cophenetic and Silhouette metrics begin to drop suddenly when the number of sending and receiving patterns are 5, suggesting the suitable number of patterns.
 
 ```{r}
 library(NMF)
@@ -427,7 +428,7 @@ selectK(cellchat, pattern = "incoming")
 
 <img width="1434" alt="Screen Shot 2023-02-20 at 7 18 59 PM" src="https://user-images.githubusercontent.com/5418417/220223857-9fa00ea1-158f-4478-bc68-0722348aba61.png">
 
-The heatmap of contribution of pathways (up) and cell types (bottom) to the pattern of sender and receiver. 
+The heatmap of the contribution of pathways (up) and cell types (bottom) to the pattern of sender and receiver. 
 
 ```{r}
 ## The sending patterns at k=5
