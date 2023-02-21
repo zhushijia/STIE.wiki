@@ -59,7 +59,8 @@ STIE takes the follows as input:
 
 
 ## 3. Nucleus segmentation based on H&E image
-STIE takes as input (but is not limited to) the nucleus segmentation implemented in the DeepImageJ, called “Multi-Organ Nucleus Segmentation model.” Please see [here](https://github.com/zhushijia/STIE/wiki/Nucleus-segmentation) for the installation.
+STIE takes as input (but is not limited to) the nucleus segmentation implemented in the DeepImageJ, called “Multi-Organ Nucleus Segmentation model.” Please see [here](https://github.com/zhushijia/STIE/wiki/Nucleus-segmentation) for the installation. The high-resolution images CytAssist_FFPE_Mouse_Brain_Rep1_tissue_image.tif and CytAssist_FFPE_Mouse_Brain_Rep2_tissue_image.tif are downloaded from the 10X Genomics public data:
+[section 1](https://www.10xgenomics.com/resources/datasets/mouse-brain-coronal-section-1-ffpe-2-standard) and [section 2](https://www.10xgenomics.com/resources/datasets/mouse-brain-coronal-section-2-ffpe-2-standard). 
 
 The location of `ImageJ/Fiji.app/ImageJ-linux64` in the above installation will be used in the `run_imageJ_plugin()` function to run the imageJ macro. Moreover, the user should specify a folder `split_dir` to save the intermediate results. 
 
@@ -95,7 +96,7 @@ save(cell_info, file=paste0(split_dir,"/cell_info.RData"))
 > [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
 
 ## 4. Single-cell level deconvolution in spatial transcriptomics
-We take the mouse brain hippocampus as an example. The 10X CytAssist Spatial Gene Expression (V2 Chemistry) FFPE data is downloaded from the 10x Genomics public dataset [section 1](https://www.10xgenomics.com/resources/datasets/mouse-brain-coronal-section-1-ffpe-2-standard) and [section 2](https://www.10xgenomics.com/resources/datasets/mouse-brain-coronal-section-2-ffpe-2-standard). 
+We take the mouse brain hippocampus as an example. The 10X CytAssist Spatial Gene Expression (V2 Chemistry) FFPE data is downloaded from the 10x Genomics public dataset: [section 1](https://www.10xgenomics.com/resources/datasets/mouse-brain-coronal-section-1-ffpe-2-standard) and [section 2](https://www.10xgenomics.com/resources/datasets/mouse-brain-coronal-section-2-ffpe-2-standard). 
 The raw data 10X Visium FFPE has been preprocessed using [spaceranger (>=2.0)](https://support.10xgenomics.com/spatial-gene-expression/software/pipelines/latest/using/count). The preprocessed data will be generated in the count/sample/outs directory. As a testing, we have saved the spot-level gene expression, nuclear morphological information, and the cell-type transcriptomic signature in the STIE package. 
 
 ```{r}
