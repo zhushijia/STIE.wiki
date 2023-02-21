@@ -589,7 +589,8 @@ names(paths)
 
 ```
 
-<img width="1162" alt="Screen Shot 2023-02-21 at 12 04 59 AM" src="https://user-images.githubusercontent.com/5418417/220261518-1b880fc6-7065-48ae-a894-f7954009b304.png">
+<img width="1068" alt="Screen Shot 2023-02-21 at 12 12 44 AM" src="https://user-images.githubusercontent.com/5418417/220262242-2f83e60d-d78b-43dc-9415-b5eb08a13a3e.png">
+
 
 > [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
 
