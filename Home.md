@@ -500,8 +500,8 @@ for(i in 1:length(pathway.show))
 The hyperparameter `𝝲` aims to model the actual area covered by the spot, which may differ from the reported spot size. The difference might result from the sample leaking from the spot area to the surroundings. We select `𝝲` as the area giving the best concordance between the prediction and true spatial gene expression, which is measured by the RMSE. We evaluated `𝝲` on the 10X Visium V2 Chemistry CytAssist mouse brain hippocampus spatial transcriptomics, and observed the similar patterns across all different `λ`, all of which reach the minimum around γ=2.5x reported spot size (55 μm in diameter). 
 
 ```{r}
-ratios = seq(0.5,5,0.5) # range of 𝝲
-lambdas = c(0,1e3,1e6)  # range of λ
+ratios = seq(0.5,5,0.5)               # range of 𝝲
+lambdas=c(0,1e1,1e2,1e3,1e4,1e5,1e6)  # range of λ
 
 scores_las = list()
 for(i in 1:length(lambdas)) 
