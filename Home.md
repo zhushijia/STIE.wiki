@@ -300,7 +300,8 @@ lapply( fs, function(f) {
     vioplot(cells_on_spot[,f]~result_deconv$cell_types, col=colors, main=f, xlab=f, rectCol="darkgrey", las=3)
 })
 ```
-![wiki_figure2](https://user-images.githubusercontent.com/5418417/170846157-38d8b2a0-f5a1-488d-9b86-403914771522.jpg)
+
+<img width="1661" alt="Screen Shot 2023-02-20 at 8 39 35 PM" src="https://user-images.githubusercontent.com/5418417/220233722-f5f5d0b0-9a99-4736-8e9d-128d1b54af49.png">
 
 
 > [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
