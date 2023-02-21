@@ -96,8 +96,8 @@ save(cell_info, file=paste0(feature_dir,"/cell_info.RData"))
 > [Back to above](https://github.com/zhushijia/STIE/wiki#contents)
 
 ## 4. Single-cell level deconvolution in spatial transcriptomics
-We take the mouse brain hippocampus as an example. The 10X spatial transcriptome FFPE data is downloaded from the [10x Genomics public dataset](https://www.10xgenomics.com/resources/datasets/adult-mouse-brain-ffpe-1-standard-1-3-0). 
-The raw data 10X Visium FFPE is preprocessed using [spaceranger (>=1.3.0)](https://support.10xgenomics.com/spatial-gene-expression/software/pipelines/latest/using/count). The preprocessed data will be generated in the count/sample/outs directory. We used the following code to load the spot gene expression and spot coordinates. 
+We take the mouse brain hippocampus as an example. The 10X CytAssist Spatial Gene Expression (V2 Chemistry) FFPE data is downloaded from the 10x Genomics public dataset [section 1](https://www.10xgenomics.com/resources/datasets/mouse-brain-coronal-section-1-ffpe-2-standard) and [section 2](https://www.10xgenomics.com/resources/datasets/mouse-brain-coronal-section-2-ffpe-2-standard). 
+The raw data 10X Visium FFPE is preprocessed using [spaceranger (>=2.0)](https://support.10xgenomics.com/spatial-gene-expression/software/pipelines/latest/using/count). The preprocessed data will be generated in the count/sample/outs directory. We used the following code to load the spot gene expression and spot coordinates. 
 
 ```{r}
 STIE.dir = system.file(package = "STIE")
