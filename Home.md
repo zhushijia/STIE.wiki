@@ -557,16 +557,14 @@ We select the best combination of the morphological feature and λ simultaneousl
 
 
 ```{r}
-# set RMSE as the criterion to rank the morphological features
-criterion = "rmse"
-
 # searching range 
 lambdas=c(0,1e1,1e2,1e3,1e4,1e5,1e6)
 
+# set RMSE as the criterion to rank the morphological features
 # grid search for STIE deconvolution
 paths = STIE_search(ST_expr, Signature, cells_on_spot, 
                     steps=30, known_signature=TRUE, known_cell_types=FALSE, 
-                    lambdas=lambdas, min_cells=5, criterion = criterion )    
+                    lambdas=lambdas, criterion = "rmse" )    
 
 names(paths)
 #> [1] "0" "10" "100" "1000" "10000" "1e+05" "1e+06"
