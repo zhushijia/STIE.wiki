@@ -36,7 +36,7 @@ Following up, the deepImageJ “Multi-Organ Nucleus Segmentation model” is run
 The absolute path of `Fiji_MultiOrgan/ImageJ-linux64` in the above installation will be used in the `run_imageJ_plugin()` function to run the imageJ macro. Moreover, the user should specify a folder `split_dir` to save the intermediate results. 
 
 
-Two high-resolution images used as examples, `CytAssist_FFPE_Mouse_Brain_Rep1_tissue_image.tif` and 'CytAssist_FFPE_Mouse_Brain_Rep2_tissue_image.tif' of two mouse brain consecutive sections are downloaded from the 10X Genomics public data: [section 1](https://www.10xgenomics.com/resources/datasets/mouse-brain-coronal-section-1-ffpe-2-standard) and  for the mouse brain [section 2](https://www.10xgenomics.com/resources/datasets/mouse-brain-coronal-section-2-ffpe-2-standard). 
+Two high-resolution images used as examples, [CytAssist_FFPE_Mouse_Brain_Rep1_tissue_image.tif](https://cf.10xgenomics.com/samples/spatial-exp/2.0.0/CytAssist_FFPE_Mouse_Brain_Rep1/CytAssist_FFPE_Mouse_Brain_Rep1_tissue_image.tif) and [CytAssist_FFPE_Mouse_Brain_Rep2_tissue_image.tif](https://cf.10xgenomics.com/samples/spatial-exp/2.0.0/CytAssist_FFPE_Mouse_Brain_Rep2/CytAssist_FFPE_Mouse_Brain_Rep2_tissue_image.tif) of two mouse brain consecutive sections are downloaded from the 10X Genomics public data: [section 1](https://www.10xgenomics.com/resources/datasets/mouse-brain-coronal-section-1-ffpe-2-standard) and [section 2](https://www.10xgenomics.com/resources/datasets/mouse-brain-coronal-section-2-ffpe-2-standard). 
 
 ```{r}
 library(STIE)
